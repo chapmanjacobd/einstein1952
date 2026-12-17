@@ -10,8 +10,8 @@ A single self-contained HTML file: no external images, fonts, libraries, build s
 - **Length:** 19 chapters, 22,000+ narrative words, 35 decisions per playthrough — comfortably 1–2 hours, plus the Archive and the viva.
 - **Interwoven threads:** 12 state files at the President's desk and 7 Sabbaths at Kibbutz Tel Or (30 field notes, 28 explorable vignettes, 2 bonus stops, and an evening meeting each visit). The kibbutz thread has 8,500+ narrative words of its own.
 - **History:** 21 true-history cards with sources (12 state files, 7 kibbutz Sabbaths, 2 bonus cards) and an open-book viva of 10 questions. Every card is unlocked as you play and readable in the Archive.
-- **Sound:** four original loops ("Rehovot, 1952", "The President's Desk", "Beneath the Galilee Sky", "The Unified Field") composed as real Standard MIDI Files, embedded as base64, parsed at runtime and synthesized live with Web Audio. The MIDI panel can pause, adjust volume, and download the current `.mid`.
-- **Art:** all original inline SVG — an ink-and-halftone poster portrait, geometric woodcut-style adviser portraits, and a kibbutz panorama in a deliberately weathered comic-ink / rust-and-teal style. Plus an affectionate 1993 tentacle cameo in the outhouse.
+- **Sound:** four original MIDI loops ("Jerusalem, 1952", "The President's Desk", "Beneath the Galilee Sky", "The Unified Field"). The MIDI panel can pause, adjust volume, and download the current track.
+- **Art:** all original inline SVG — an ink-and-halftone poster portrait, geometric woodcut-style adviser portraits, and a kibbutz panorama in a deliberately weathered comic-ink / rust-and-teal style. Plus an unexpected outhouse visit.
 - **Endings:** 7 full endings plus 4 early-collapse endings, selected from the four dimensions, four kibbutz values, and the viva; the epilogue lists the traces your specific choices left in the record.
 - **Conveniences:** autosave to `localStorage`, continue/new term, archive modal, how-to-play, keyboard shortcuts, responsive layout down to phones.
 
@@ -22,7 +22,6 @@ Open `einstein-1952.html` (double-click or serve statically). Audio begins after
 - **The four dimensions:** Heart, State, Peace, Wonder. Any one reaching zero ends the term early.
 - **Kibbutz Tel Or values:** Table, Children, Solidarity, Open Gate. These move separately and shape the kibbutz epilogue.
 - **Reframe:** once per file/meeting, *Change the Frame of Reference* reveals a second angle and a fourth response marked **Frame 2**.
-- **The Relativity Clause:** once per term, rewind a decision after reading its outcome. True-history cards stay unlocked.
 - **Sabbaths:** explore two places in the yard (click pins), then ring the evening bell for the meeting. Bonus pins (the atomic chicken coop and the outhouse) are optional and do not count toward the two.
 - **Open-book viva:** after the last file, answer 10 questions on the real history. The Archive stays available. 8+ correct is needed for the best ending, *The Unified Field*.
 - **Keys:** `1`–`4` choose, `R` reframe, `Enter` continue, `A` archive, `M` mute, `Esc` close.
@@ -39,7 +38,7 @@ The point of divergence is the offer of November 1952. In reality:
 - Yitzhak Ben-Zvi was elected on 8 December 1952 and took office on 16 December.
 - Einstein died in Princeton on 18 April 1955, aged 76.
 
-Kibbutz Tel Or is fictional. The chickens are fictional. The 1946 radiation trefoil and the 1993 tentacle are both real in the only sense that matters here: they are period-appropriate.
+Kibbutz Tel Or is fictional. The chickens are fictional. The 1946 radiation trefoil is period-appropriate.
 
 ## Project layout
 
@@ -51,7 +50,7 @@ einstein/
 ├── src/
 │   ├── template.html    HTML shell with injection points
 │   ├── style.css        all presentation, responsive rules, animations
-│   ├── svg.js           icons, portraits, poster, kibbutz panorama, tentacle art, radar
+│   ├── svg.js           icons, portraits, poster, kibbutz panorama, outhouse art, radar
 │   ├── midi.js          SMF parser, Web Audio synth, transport, SFX
 │   ├── midi_data.js     generated: base64 Standard MIDI Files + metadata
 │   ├── data_advisors.js advisers, quips, stat metadata
@@ -78,10 +77,10 @@ The build is a plain placeholder replacement; there is no npm/pip dependency. `b
 
 ## Architecture notes
 
-- **State:** a single JSON object (stats, kibbutz values, unlocked cards, scene/phase, history, snapshot, quiz state) is saved after every transition to `localStorage` under `einstein1952_save_v1`. Sound preference and volume are stored separately.
+- **State:** a single JSON object (stats, kibbutz values, unlocked cards, scene/phase, history, quiz state) is saved after every transition to `localStorage` under `einstein1952_save_v1`. Sound preference and volume are stored separately.
 - **Scene schedule:** `SCHEDULE` in `data_end.js` interleaves `f1, k1, f2, f3, k2, f4, k3, f5, k4, f6, k5, f7, f8, k6, f9, f10, k7, f11, f12`, then the viva and verdict.
 - **Options:** files and meetings each have four options (`a`, `b`, `c`, and hidden `d` with `frame: 2`). Outcome text, headline, FX, and fact card live beside each option.
-- **Kibbutz hub:** normal hotspots are vignettes with small FX. `k4` adds two free special pins: `lab` and `tentacle`, each a three-option bonus scene with its own art.
+- **Kibbutz hub:** normal hotspots are vignettes with small FX. `k4` adds two free special pins: `lab` and `outhouse`, each a three-option bonus scene with its own art.
 - **Audio:** `midi.js` parses format-1 SMF (tempo map, running status, note on/off pairing), then schedules voices (FM-ish piano, FM bell, bass, plucked synth, detuned-saw strings, clarinet, drums/noise) through a compressor and convolution reverb. The four tracks are 400–600 notes each.
 - **Art:** everything is inline SVG generated in `svg.js`; the kibbutz panorama has seven sky palettes keyed to the visit number and a conditional outhouse for the fourth Sabbath.
 - **Accessibility:** real buttons, aria labels on icon-only controls, keyboard shortcuts, reduced-motion support, responsive stacking under 1040px and phone refinements under 640px.
@@ -90,6 +89,5 @@ The build is a plain placeholder replacement; there is no npm/pip dependency. `b
 
 - The MIDI synth is deliberately lightweight; instrument timbres are approximations, not General MIDI soundfont quality.
 - The audio unlock listener is one-shot; if a browser creates a suspended context without a recognised gesture, toggling Sound off/on resumes it.
-- Reframe, bonus stops, and field notes are intentionally not rewindable.
 - Mobile pin labels can crowd the panorama on very narrow screens; a future pass could replace overlay labels with a numbered legend below 420px.
 - No automated browser test suite is checked in; `shots/` documents the smoke path: start → accept letter → reframe → Frame 2 choice → outcome → kibbutz hub → two pins → evening meeting.

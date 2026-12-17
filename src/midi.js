@@ -475,16 +475,6 @@ const MidiAudio = (() => {
         });
         noiseSource(t, 0.06, "highpass", 3800, 0.5, 0.05, out);
         break;
-      case "rewind":
-        {
-          const when = t;
-          const o = ctx.createOscillator(); o.type = "sawtooth";
-          o.frequency.setValueAtTime(180, when); o.frequency.exponentialRampToValueAtTime(1100, when + 0.32);
-          const f = ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 800; f.Q.value = 2;
-          const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, when); g.gain.exponentialRampToValueAtTime(0.08, when + 0.1); g.gain.exponentialRampToValueAtTime(0.0001, when + 0.38);
-          o.connect(f); f.connect(g); g.connect(out); o.start(when); o.stop(when + 0.42);
-        }
-        break;
       case "gloop":
         blip(140, 540, 0.22, 0.12, "sine");
         blip(520, 110, 0.3, 0.1, "sine", 0.22);

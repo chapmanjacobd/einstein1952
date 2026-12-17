@@ -13,8 +13,8 @@ const BONUS_FACTS = {
     ]
   },
   trefoil: {
-    id: "trefoil", tag: "BONUS FACT", title: "The trefoil, 1946 (and a time-traveling outhouse)",
-    body: "The three-bladed radiation warning symbol was designed at the University of California Radiation Laboratory in Berkeley in 1946 — six years before this scene. The first signs were magenta on blue, chosen because the color was distinctive and clashed with existing safety codes. The purple tentacle from 1993, the time-travelling portable toilet and the fish pond are fictional flourishes, not a documented episode in Einstein’s presidency. In this timeline, the trefoil is period-appropriate; the tentacle is a visitor.",
+    id: "trefoil", tag: "BONUS FACT", title: "The trefoil, 1946",
+    body: "The three-bladed radiation warning symbol was designed at the University of California Radiation Laboratory in Berkeley in 1946 — six years before this scene. The first signs were magenta on blue, chosen because the color was distinctive and clashed with existing safety codes. The trefoil on the outhouse door is period-appropriate; the rest of the scene is not a documented episode in Einstein’s presidency.",
     sources: [
       { label: "ORAU: Origin of the Radiation Warning Symbol", url: "https://www.orau.org/health-physics-museum/articles/radiation-warning-symbol.html" }
     ]
@@ -94,7 +94,7 @@ const ENDINGS = {
     ]
   },
   prophet: {
-    kicker: "THE VERDICT · THE MAN WHO WOULD NOT STOP ASKING", title: "The Prophet of Rehovot",
+    kicker: "THE VERDICT · THE MAN WHO WOULD NOT STOP ASKING", title: "The Prophet of Jerusalem",
     sub: "They did not always do what he said. They could not stop hearing it.",
     body: [
       "The presidency became a pulpit without a party, a laboratory without a budget line, a conscience with an open door. Ministers learned to ask first what Einstein would say, and then to do what they had already decided — but they asked.",
@@ -186,7 +186,7 @@ const LEGACY_NOTES = [
   { s: "f10", c: "d", text: "Your charter for war committed the army to restraint even in victory." },
   { s: "f10", c: "b", text: "You called the Sinai campaign a trap while the paratroopers were still in the air." },
   { s: "f11", c: "d", text: "You traded withdrawal from Gaza for an international science station in Gaza." },
-  { s: "f12", c: "d", text: "You ended your term by founding the Rehovot Roundtable, and then stepping down." },
+  { s: "f12", c: "d", text: "You ended your term by founding the Jerusalem Roundtable, and then stepping down." },
   { s: "k1", c: "d", text: "At Tel Or, the water tower kept its number and the clinic and school got their money." },
   { s: "k2", c: "d", text: "The question box at Tel Or became a radio hour and a waiting list." },
   { s: "k3", c: "d", text: "The Well of Two Sons still carries water between Tel Or and its neighbours." },

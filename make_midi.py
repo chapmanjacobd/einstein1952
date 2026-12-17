@@ -108,10 +108,10 @@ def arp_bar(bar, chord, pattern, step=0.5, vel=56, dur=None, accents=()):
     return out
 
 # ============================================================================
-# 1. TITLE — "Rehovot, 1952" — 3/4, 84 BPM, 24 bars, D Freygish
+# 1. TITLE — "Jerusalem, 1952" — 3/4, 84 BPM, 24 bars, D Freygish
 # ============================================================================
 def make_title():
-    s = Song("Rehovot, 1952", 84, 3)
+    s = Song("Jerusalem, 1952", 84, 3)
     bpb = 3
     chords = {
         "Dm":  [N["D2"], N["A2"], N["D3"], N["F3"], N["A3"], N["D4"]],

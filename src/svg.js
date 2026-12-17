@@ -187,7 +187,7 @@ const EINSTEIN_POSTER = `
   </g>
   <text x="540" y="66" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="27" fill="${INK}">E = mc²</text>
   <text x="38" y="78" font-family="'Courier New', monospace" font-weight="700" font-size="13" letter-spacing="2" fill="${INK}">ALT. HIST. 1952</text>
-  <text x="38" y="98" font-family="'Courier New', monospace" font-size="11" letter-spacing="1.5" fill="${INK}">REHOVOT · PRINTED IN A HURRY</text>
+  <text x="38" y="98" font-family="'Courier New', monospace" font-size="11" letter-spacing="1.5" fill="${INK}">JERUSALEM · PRINTED IN A HURRY</text>
   <text x="560" y="606" text-anchor="end" font-family="Georgia, serif" font-style="italic" font-size="22" fill="${INK}">G = 8πT</text>
   <text x="40" y="604" font-family="'Courier New', monospace" font-weight="700" font-size="12" letter-spacing="2" fill="${INK}">THE PRESIDENT'S OWN PORTRAIT</text>
 
@@ -457,9 +457,9 @@ function kibbutzPanorama(scene, showOuthouse) {
 </svg>`;
 }
 
-/* --------------------------- TENTACLE COMIC ART -------------------------- */
-const TENTACLE_ART = `
-<svg class="tentacle-svg" viewBox="0 0 420 250" role="img" aria-label="A purple tentacle peeks out of a kibbutz outhouse marked with a radiation trefoil">
+/* --------------------------- OUTHOUSE COMIC ART -------------------------- */
+const OUTHOUSE_ART = `
+<svg class="outhouse-svg" viewBox="0 0 420 250" role="img" aria-label="A purple visitor peeks out of a kibbutz outhouse marked with a radiation trefoil">
   <defs>
     <linearGradient id="tt-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07161e"/><stop offset=".7" stop-color="#163e49"/><stop offset="1" stop-color="#b85f32"/></linearGradient>
     <pattern id="tt-dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.6" fill="#f4ead6"/></pattern>
@@ -478,7 +478,7 @@ const TENTACLE_ART = `
     ${trefoilPath(207, 171, 1.15, "#e35a86", 0)}
     <g fill="none" stroke="#17140f" stroke-width="4" opacity=".55"><path d="M288 168 300 228M296 156 308 224"/></g>
   </g>
-  <!-- the tentacle -->
+  <!-- the visitor -->
   <g>
     <path d="M262 214c-16-28 8-50 20-72 10-19 2-42-12-44-17-2-24 15-18 27 5 10 19 9 22-3" fill="none" stroke="#17140f" stroke-width="42" stroke-linecap="round"/>
     <path d="M262 214c-16-28 8-50 20-72 10-19 2-42-12-44-17-2-24 15-18 27 5 10 19 9 22-3" fill="none" stroke="#7a3fb5" stroke-width="30" stroke-linecap="round"/>
@@ -495,8 +495,8 @@ const TENTACLE_ART = `
   <!-- comic starburst -->
   <g transform="translate(54 56)">
     <path d="m0-42 10 24 22-20-8 28 30-6-20 22 28 12-30 4 14 26-26-14-4 30-12-28-20 22 6-30-30 6 24-20-22-16 30 2Z" fill="#f4d35e" stroke="#17140f" stroke-width="5" stroke-linejoin="round"/>
-    <text x="0" y="-2" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="19" fill="#17140f">1993?!</text>
-    <text x="0" y="14" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="10" letter-spacing="1" fill="#17140f">WRONG DECADE</text>
+    <text x="0" y="-2" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="24" fill="#17140f">?!</text>
+    <text x="0" y="14" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="10" letter-spacing="1" fill="#17140f">WRONG EXIT</text>
   </g>
   <rect width="420" height="250" fill="none" stroke="#17140f" stroke-width="12"/>
 </svg>`;
@@ -528,8 +528,8 @@ function radarSVG(stats) {
   return `<svg class="radar-svg" viewBox="0 0 200 204" role="img" aria-label="Radar chart of the four dimensions: heart, state, peace and wonder">${rings}${spokes}<polygon points="${poly}" fill="rgba(227,164,58,.28)" stroke="#e3a43a" stroke-width="2.5" stroke-linejoin="round"/>${dots}${labels}</svg>`;
 }
 
-/* ------------------------- TINY TENTACLE STINGER ------------------------- */
-const TENTACLE_STINGER = `
+/* ------------------------- TINY OUTHOUSE STINGER ------------------------- */
+const OUTHOUSE_STINGER = `
 <svg viewBox="0 0 120 90" class="stinger-svg" aria-hidden="true">
   <rect width="120" height="90" fill="#1e4e79"/>
   <g fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"><path d="M72 86c-12-20 8-30 8-48 0-10-10-14-16-6"/></g>

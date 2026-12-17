@@ -48,12 +48,10 @@
       phase: "choice",
       stats: { heart: 68, state: 56, peace: 48, wonder: 62 },
       k: { table: 50, children: 52, solidarity: 55, gate: 42 },
-      rewinds: 1,
       reframed: false,
       choice: null,
       history: [],
       unlocked: [],
-      snapshot: null,
       lastDeltas: null,
       collapsed: null,
       visited: [],
@@ -61,7 +59,7 @@
       bonusStage: null,
       bonusChoice: null,
       labChoice: null,
-      tentacle: null,
+      outhouseVisitor: null,
       quiz: { i: 0, score: 0, picked: null, answered: false },
       quizDone: false,
       startedAt: Date.now(),
@@ -82,7 +80,7 @@
     out.unlocked = Array.isArray(s.unlocked) ? s.unlocked.filter((id) => FACTS_BY_ID[id]) : [];
     out.visited = Array.isArray(s.visited) ? s.visited : [];
     out.scene = Math.max(0, Math.min(SCENES.length, Number(s.scene) || 0));
-    out.rewinds = Math.max(0, Number.isFinite(s.rewinds) ? s.rewinds : 1);
+    out.outhouseVisitor = s.outhouseVisitor || null;
     return out;
   }
 
@@ -279,7 +277,7 @@
     "BEN-GURION: “WE ARE IN TROUBLE”",
     "KIBBUTZ TEL OR BUILDS CHICKEN COOP WITH A TREFOIL ON THE DOOR",
     "TREFOIL HAS EXISTED SINCE 1946",
-    "PURPLE TENTACLE SPOTTED NEAR OUTHOUSE, 1993",
+    "STRANGE LIGHT SEEN NEAR OUTHOUSE",
     "21 TRUE-HISTORY CARDS INSIDE",
     "MIDI SCORE: FOUR ORIGINAL TRACKS"
   ];
@@ -306,15 +304,14 @@
     const tick = TICKER.map((t) => `<span class="tick-item">${t}</span><span class="tick-star">✦</span>`).join("");
     const savedLine = save
       ? `Saved term: <b>${titleSaveLabel(save)}</b> · Archive <b>${(save.unlocked || []).length}/${TOTAL_FACTS}</b>. <button class="link-btn" data-action="archive">Read the archive</button>`
-      : `More than 22,000 words of alternate history, true facts and one chicken coop — comfortably an evening’s play (about 1–2 hours), all in one HTML file. Autosaves between chapters.`;
+      : `Alternate history, true facts and one chicken coop, all in one HTML file. Autosaves between chapters.`;
 
     titleRoot.innerHTML = `
       <div class="title-screen">
         <header class="masthead">
-          <div class="mast-left"><span>VOL. I · NO. 2</span><span>REHOVOT · 1952</span></div>
+          <div class="mast-left"><span>VOL. I · NO. 2</span><span>JERUSALEM · 1952</span></div>
           <div class="mast-title">THE SECOND PRESIDENT</div>
           <div class="mast-right">
-            <span class="mast-price">PRICE: ONE TRUE FACT</span>
             <button class="mast-link" data-action="music" title="Open the MIDI player">${icon("music")} MIDI</button>
             <button class="mast-link" data-action="sound" title="Toggle all sound">${icon(ui.soundOn ? "volume" : "mute")} SOUND ${ui.soundOn ? "ON" : "OFF"}</button>
           </div>
@@ -325,14 +322,13 @@
             <div class="kicker-row">
               <span class="kicker-tag red">AN ALTERNATE HISTORY</span>
               <span class="kicker-tag">THE HTML GAME</span>
-              <span class="kicker-tag outline">${icon("trefoil")} 1946 → 1993</span>
             </div>
             <h1 class="title-logo"><span class="tl-einstein">EINSTEIN</span><span class="tl-year">1952</span></h1>
             <p class="title-tagline">The Second President</p>
             <p class="title-lede">Chaim Weizmann is dead. David Ben-Gurion has sent the letter to Princeton. This time, the answer is <em>yes</em>.</p>
-            <p class="title-body">A physically improbable presidency in twelve state files and seven Sabbaths at Kibbutz Tel Or — thirty field notes, a chicken coop with a trefoil on its door, and an evening meeting each time the bell rings. Answer the letters. Keep your heart beating. Change the frame of reference. Learn what really happened. Meet the chickens.</p>
+            <p class="title-body">A presidency in twelve state files and seven Sabbaths at Kibbutz Tel Or — thirty field notes, a chicken coop with a trefoil on its door, and an evening meeting each time the bell rings. Answer the letters. Change the frame. Meet the chickens.</p>
             <div class="feature-chips">
-              <span>19 chapters</span><span>7 kibbutz Sabbaths</span><span>30 field notes</span><span>21 true-history cards</span><span>4 original MIDI tracks</span><span>1 tentacle (1993)</span>
+              <span>19 chapters</span><span>7 kibbutz Sabbaths</span><span>30 field notes</span><span>21 true-history cards</span><span>4 original MIDI tracks</span>
             </div>
             <div class="title-actions">
               <button class="btn btn-primary btn-big" data-action="${primaryAction}">${primaryLabel} ${icon("arrow")}</button>
@@ -349,7 +345,7 @@
             </div>
             <div class="poster-caption">
               <span>FIG. 1 — THE PRESIDENT, UNLIKELY.</span>
-              <span>Ink, halftone and wishful thinking.</span>
+              <span>Ink and halftone.</span>
             </div>
           </div>
         </main>
@@ -358,20 +354,12 @@
 
         <footer class="title-foot">
           <span>An alternate-history game · dialogue imagined, history sourced in the Archive</span>
-          <span>${icon("trefoil")} The trefoil has existed since 1946. The tentacle is from 1993. Keep up.</span>
+          <span>${icon("trefoil")} The trefoil has existed since 1946.</span>
         </footer>
       </div>`;
   }
 
   /* ============================== GAME UI ============================== */
-  function statCell(key, val) {
-    const m = META[key];
-    return `<div class="stat ${val <= 15 ? "critical" : ""}" title="${m.desc}">
-      <div class="stat-head"><span class="stat-name">${icon(m.icon)} ${m.label}</span><b class="stat-val">${val}</b></div>
-      <div class="stat-track"><i style="width:${val}%;background:var(--c-${key})"></i></div>
-    </div>`;
-  }
-
   function renderHeader() {
     const st = ui.state;
     let progLabel, dateLabel;
@@ -392,7 +380,7 @@
           <div class="brand-seal" aria-hidden="true">${icon("trefoil")}</div>
           <div>
             <div class="brand-title">THE SECOND PRESIDENT</div>
-            <div class="brand-sub">OFFICE OF ALBERT EINSTEIN · REHOVOT</div>
+            <div class="brand-sub">OFFICE OF ALBERT EINSTEIN · JERUSALEM</div>
           </div>
         </div>
         <div class="progress">
@@ -406,11 +394,7 @@
           <button class="chip-btn" data-action="help" title="How to play">?</button>
           <button class="chip-btn danger" data-action="restart-ask" title="Start a new term">↺</button>
         </div>
-      </header>
-      <div class="statbar">
-        ${MAIN_KEYS.map((k) => statCell(k, st.stats[k])).join("")}
-        <div class="rewind-pill ${st.rewinds ? "" : "spent"}" title="The Relativity Clause lets you rewind one decision, once per term.">${icon("rewind")} RELATIVITY CLAUSE <b>${st.rewinds ? "×" + st.rewinds : "USED"}</b></div>
-      </div>`;
+      </header>`;
   }
 
   function renderLeft() {
@@ -420,14 +404,6 @@
         <div class="kbar-head"><span>${icon(KMETA[k].icon)} ${KMETA[k].label}</span><b>${st.k[k]}</b></div>
         <div class="kbar-track"><i style="width:${st.k[k]}%;background:var(--c-${k})"></i></div>
       </div>`).join("");
-    const recent = st.history.slice(-5).reverse();
-    const histHtml = recent.length ? recent.map((h) => {
-      const sc = SCENE_BY_ID[h.s];
-      if (!sc) return "";
-      const opt = (sc.kind === "file" ? sc.options : sc.meeting.options).find((o) => o.id === h.c);
-      return `<li><span class="hist-tag">${sc.kind === "file" ? "FILE " + pad2(sc.fileNo) : "TEL OR " + sc.visitNo}</span><span class="hist-title">${opt ? opt.title : ""}</span></li>`;
-    }).join("") : `<li class="empty">No decisions filed yet. The desk is very tidy.</li>`;
-
     return `
       <div class="panel">
         <h3>${icon("wonder")} THE FIELD</h3>
@@ -439,10 +415,7 @@
         ${kbars}
         <p class="panel-note">${visits ? `Sabbaths kept: ${visits} of 7. The Galilee is keeping count.` : "Seven Sabbaths await in the Galilee. Bring work clothes."}</p>
       </div>
-      <div class="panel">
-        <h3>${icon("rewind")} THE RED THREAD</h3>
-        <ul class="hist-list">${histHtml}</ul>
-      </div>`;
+      `;
   }
 
   function renderRight() {
@@ -543,7 +516,7 @@
       wonder: "The presidency has become a decoration. There is nothing left to say."
     }[collapsed] : "";
     const headNo = isMeeting ? `KIBBUTZ TEL OR · EVENING MEETING · ${pad2(kscene.visitNo)} / 07` : `PRESIDENTIAL BRIEF · No. ${pad2(ev.fileNo)} / 12`;
-    const stamp = `<div class="stamp" aria-hidden="true"><span>DECISION</span><strong>FILED</strong><span>${isMeeting ? "TEL OR" : "REHOVOT"}</span></div>`;
+    const stamp = `<div class="stamp" aria-hidden="true"><span>DECISION</span><strong>FILED</strong><span>${isMeeting ? "TEL OR" : "JERUSALEM"}</span></div>`;
 
     return `<article class="dossier outcome">
         ${stamp}
@@ -553,7 +526,7 @@
           <h2 class="chosen-title">${choice.title}</h2>
         </div>
         <div class="body outcome-body">${choice.outcome.map((p) => `<p>${p}</p>`).join("")}</div>
-        ${collapsed ? `<div class="alert-card danger"><b>${icon("heart")} THE TERM IS ENDING.</b> ${collapseCopy}${st.rewinds ? " You may still use the Relativity Clause to rewind this decision." : ""}</div>` : ""}
+        ${collapsed ? `<div class="alert-card danger"><b>${icon("heart")} THE TERM IS ENDING.</b> ${collapseCopy}</div>` : ""}
         <div class="outcome-block">
           <div class="block-label">WHAT MOVED</div>
           <div class="fx-deltas">${fxDeltas(st.lastDeltas) || `<span class="muted">Nothing measurable moved.</span>`}</div>
@@ -568,7 +541,6 @@
         </div>
         ${renderFactCard(ev.fact, { outcome: true, extraClass: "after" })}
         <div class="outcome-actions">
-          ${st.rewinds > 0 && st.snapshot ? `<button class="btn btn-ghost rewind-btn" data-action="rewind" title="Return to the moment before this decision. Once per term.">${icon("rewind")} REWIND THIS FRAME <span class="pill">${st.rewinds} LEFT</span></button>` : ""}
           <button class="btn btn-primary btn-big" data-action="next" data-keynext="1">${nextLabel} ${icon("arrow")}</button>
         </div>
       </article>`;
@@ -612,7 +584,7 @@
           </div>
           <button class="btn btn-amber bell-btn" data-action="ring-bell" ${ready ? "" : "disabled"} data-keynext="${ready ? "1" : ""}">${icon("bell")} ${bellLabel}</button>
         </div>
-        <p class="comic-footnote">${icon("info")} <b>Beneath a Galilee Sky.</b> A deliberate splash of comic-book ink and rust: thick outlines, bad weather, a small orange sun, power lines, and a chicken coop with a trefoil on the door. The history inside is real; the chickens are fictional.</p>
+        <p class="comic-footnote">${icon("info")} <b>Beneath a Galilee Sky.</b> Comic-book ink, rust, bad weather, power lines, and a chicken coop with a trefoil on the door.</p>
       </div>`;
   }
 
@@ -637,11 +609,11 @@
             <h2>${h.title}</h2>
             ${h.body.map((p) => `<p>${p}</p>`).join("")}
             <div class="fx-deltas">${fxDeltas(st.lastDeltas) || `<span class="muted">Nothing measurable moved.</span>`}</div>
-            ${collapsed ? `<div class="alert-card danger"><b>${icon("heart")} THE TERM IS ENDING.</b> This visit has pushed one of your dimensions to zero. There is no rewinding a field note — face the verdict.</div>` : ""}
+            ${collapsed ? `<div class="alert-card danger"><b>${icon("heart")} THE TERM IS ENDING.</b> This visit has pushed one of your dimensions to zero. Face the verdict.</div>` : ""}
             <button class="btn btn-amber" data-action="hotspot-next" data-keynext="1">${collapsed ? "FACE THE VERDICT" : "BACK TO THE YARD"} ${icon("arrow")}</button>
           </div>
         </div>
-        <p class="comic-footnote">${icon("info")} Field notes do not count as decisions and cannot be rewound. They do feed the two of you: the President and the kibbutz.</p>
+        <p class="comic-footnote">${icon("info")} Field notes feed both the President and the kibbutz.</p>
       </div>`;
   }
 
@@ -649,9 +621,9 @@
     const st = ui.state;
     const h = sc.hotspots.find((x) => x.id === st.hotspot);
     if (!h || !h.options) return renderHub(sc);
-    const isTentacle = h.special === "tentacle";
-    const art = isTentacle
-      ? `<div class="tentacle-wrap">${TENTACLE_ART}<div class="adv-verbs"><span>PUSH</span><span>PULL</span><span>TALK TO</span><span>USE</span><span>GIVE</span><span class="verb-note">a 1993 interface, in 1954</span></div></div>`
+    const isOuthouse = h.special === "outhouse";
+    const art = isOuthouse
+      ? `<div class="outhouse-wrap">${OUTHOUSE_ART}<div class="adv-verbs"><span>PUSH</span><span>PULL</span><span>TALK TO</span><span>USE</span><span>GIVE</span><span class="verb-note">an interface from elsewhere</span></div></div>`
       : `<div class="lab-art"><span class="art-halftone" aria-hidden="true"></span>${icon("flask", "big-ico")}${icon("trefoil", "big-trefoil")}<small>THE OLD CHICKEN COOP · EST. 1954 · POULTRY DEPT.</small></div>`;
     const captions = h.caption.map((c) => `<div class="caption inline-cap">${c}</div>`).join("");
 
@@ -660,12 +632,12 @@
       if (!opt) return renderHub(sc);
       const fact = FACTS_BY_ID[h.special === "lab" ? "lab" : "trefoil"];
       return `<div class="chapter-head">
-          <div class="chapter-line"><span class="kicker-chip">${isTentacle ? "BONUS INTERLUDE · 1993" : "BONUS FACT · THE CHICKEN COOP"}</span><span class="chapter-title">${h.title}</span></div>
+          <div class="chapter-line"><span class="kicker-chip">${isOuthouse ? "BONUS INTERLUDE" : "BONUS FACT · THE CHICKEN COOP"}</span><span class="chapter-title">${h.title}</span></div>
         </div>
-        <div class="comic-panel bonus-panel ${isTentacle ? "tentacle-panel" : "lab-panel"}">
+        <div class="comic-panel bonus-panel ${isOuthouse ? "outhouse-panel" : "lab-panel"}">
           <div class="bonus-art-col">${art}</div>
           <div class="bonus-text-col">
-            <div class="field-kicker">${isTentacle ? "A CAMEO FROM THE WRONG DECADE" : "BONUS FIELD NOTE · DOES NOT COUNT TOWARD YOUR TWO"}</div>
+            <div class="field-kicker">${isOuthouse ? "THE OUTHOUSE · BEYOND THE FISH POND" : "BONUS FIELD NOTE · DOES NOT COUNT TOWARD YOUR TWO"}</div>
             <h2>${opt.title}</h2>
             ${opt.outcome.map((p) => `<p>${p}</p>`).join("")}
             <div class="fx-deltas">${fxDeltas(st.lastDeltas)}</div>
@@ -673,12 +645,12 @@
             <button class="btn btn-amber" data-action="back-hub" data-keynext="1">BACK TO THE YARD ${icon("arrow")}</button>
           </div>
         </div>
-        <p class="comic-footnote">${icon("info")} ${isTentacle ? "The trefoil is period-appropriate (1946). The tentacle is from 1993. It does not count as one of your two visits, and it cannot be rewound — time travel is hard enough already." : "The bonus lab pin does not count toward your two visits. The science is real; the coop is fiction."}</p>`;
+        <p class="comic-footnote">${icon("info")} ${isOuthouse ? "This bonus stop does not count toward your two visits." : "The bonus lab pin does not count toward your two visits."}</p>`;
     }
 
     const opts = h.options.map((o, i) => {
       const letter = ["A", "B", "C", "D"][i] || "?";
-      return `<button class="option ${isTentacle ? "tentacle-option" : ""}" data-action="bonus-choose" data-id="${o.id}" data-option-index="${i}">
+      return `<button class="option ${isOuthouse ? "outhouse-option" : ""}" data-action="bonus-choose" data-id="${o.id}" data-option-index="${i}">
           <span class="opt-letter">${letter}</span>
           <span class="opt-body">
             <span class="opt-top"><span class="opt-kind">${o.label}</span><span class="frame-tag">BONUS</span></span>
@@ -690,22 +662,22 @@
     }).join("");
 
     return `<div class="chapter-head">
-        <div class="chapter-line"><span class="kicker-chip">${isTentacle ? "BONUS INTERLUDE · 1993" : "BONUS FACT · ATOMIC LAB"}</span><span class="chapter-title">${h.title}</span></div>
+        <div class="chapter-line"><span class="kicker-chip">${isOuthouse ? "BONUS INTERLUDE" : "BONUS FACT · ATOMIC LAB"}</span><span class="chapter-title">${h.title}</span></div>
       </div>
-      <div class="comic-panel bonus-panel ${isTentacle ? "tentacle-panel" : "lab-panel"}">
+      <div class="comic-panel bonus-panel ${isOuthouse ? "outhouse-panel" : "lab-panel"}">
         <div class="bonus-panels">
           <div class="bonus-captions">${captions}</div>
           <div class="bonus-art-col">${art}</div>
           <div class="bonus-text-col">
-            <div class="field-kicker">${isTentacle ? "OUTHOUSE · BEYOND THE FISH POND · LATE" : "THE OLD CHICKEN COOP · 2:15 P.M."}</div>
+            <div class="field-kicker">${isOuthouse ? "OUTHOUSE · BEYOND THE FISH POND · LATE" : "THE OLD CHICKEN COOP · 2:15 P.M."}</div>
             <h2>${h.title}</h2>
             ${h.intro.map((p) => `<p>${p}</p>`).join("")}
-            <p class="bonus-caveat">${icon("info")} Bonus stop: it does not count toward your two visits, and it cannot be rewound. Reply carefully.</p>
+            <p class="bonus-caveat">${icon("info")} Bonus stop: it does not count toward your two visits.</p>
           </div>
         </div>
         <div class="options bonus-options">${opts}</div>
       </div>
-      <p class="comic-footnote">${icon("info")} ${isTentacle ? "The trefoil has existed since 1946, which makes this cameo technically period-appropriate. The 1993 tentacle is an affectionate fan visit." : "Radioisotopes are real; the chicken coop laboratory is fiction. Choosing a sample unlocks a bonus true-history card."}</p>`;
+      <p class="comic-footnote">${icon("info")} ${isOuthouse ? "The door is best left to its own devices." : "Choosing a sample unlocks a bonus true-history card."}</p>`;
   }
 
   function renderQuiz() {
@@ -734,7 +706,7 @@
     return `<article class="dossier quiz">
         <div class="dossier-topline"><span class="file-no">THE OPEN-BOOK VIVA · QUESTION ${pad2(qz.i + 1)} / ${total}</span><span class="dossier-date">THE HISTORICAL RECORD · NOVEMBER 1957</span></div>
         <div class="quiz-progress">${pips}<span class="quiz-score">SCORE <b>${qz.score}</b> / ${total}</span></div>
-        <p class="deck">One last examination before the verdict — of the <em>real</em> history, not the alternate one. You may consult the Archive at any time (button above). Historians do.</p>
+        <p class="deck">One last examination before the verdict. You may consult the Archive at any time.</p>
         <h2 class="quiz-question">${q.q}</h2>
         <div class="quiz-opts">${opts}</div>
         ${explanation}
@@ -748,11 +720,11 @@
 
   function renderStinger(mode) {
     const copy = mode === "a"
-      ? "Somewhere in 1993, a purple tentacle still owes you a favour. It has not forgotten. There is a postcard on your desk from a town that will not be founded for forty years; the stamp is a trefoil."
+      ? "Somewhere beyond the fish pond, the visitor still owes you a favour. There is a postcard on your desk from a town that will not be founded for forty years; the stamp is a trefoil."
       : mode === "b"
-        ? "The purple tentacle went home with a jar of pickles and a story about an old physicist who asked too many questions. In 1993, it tells the story at parties. Nobody believes the part about the fish pond."
-        : "The trefoil on the outhouse door remains. Occasionally it glows. The government has classified it as “irrigation.” In 1993, a purple tentacle tells its therapist that it was once impounded by the President of Israel. The therapist says that sounds like a rich fantasy.";
-    return `<div class="stinger">${TENTACLE_STINGER}<div><div class="stinger-kicker">${icon("trefoil")} AFTER-CREDITS STINGER · 1993</div><p>${copy}</p><small>A fan cameo from 1993. The trefoil, at least, is period-appropriate: 1946.</small></div></div>`;
+        ? "The visitor went home with a jar of pickles and a story about an old physicist who asked too many questions. Nobody believes the part about the fish pond."
+        : "The trefoil on the outhouse door remains. Occasionally it glows. The government has classified it as “irrigation.” The visitor tells its therapist that it was once impounded by the President of Israel. The therapist says that sounds like a rich fantasy.";
+    return `<div class="stinger">${OUTHOUSE_STINGER}<div><div class="stinger-kicker">${icon("trefoil")} AFTER-CREDITS STINGER</div><p>${copy}</p></div></div>`;
   }
 
   function renderVerdict() {
@@ -768,7 +740,7 @@
     const realLink = `<div class="sources"><a href="https://www.history.com/articles/albert-einstein-presidency-israel" target="_blank" rel="noopener noreferrer">History.com: When Einstein Was Asked to Become President of Israel ↗</a><a href="https://www.gov.il/en/pages/ben_zvi_elections" target="_blank" rel="noopener noreferrer">Gov.il: Ben-Zvi’s election, 8 December 1952 ↗</a></div>`;
 
     return `<article class="dossier verdict">
-        <div class="dossier-topline"><span class="file-no">THE VERDICT · 1952–1957</span><span class="dossier-date">REHOVOT · AFTER THE LAST FRAME</span></div>
+        <div class="dossier-topline"><span class="file-no">THE VERDICT · 1952–1957</span><span class="dossier-date">JERUSALEM · AFTER THE LAST FRAME</span></div>
         <div class="verdict-kicker">${e.kicker}</div>
         <h2 class="verdict-title">${e.title}</h2>
         <p class="verdict-sub">${e.sub}</p>
@@ -797,7 +769,7 @@
             : `<p><b>${viva} / ${QUIZ.length}</b> correct. ${seal.line} Your archive holds <b>${archiveCount} / ${TOTAL_FACTS}</b> true-history cards.</p>`}
         </div>
 
-        ${st.tentacle ? renderStinger(st.tentacle) : ""}
+        ${st.outhouseVisitor ? renderStinger(st.outhouseVisitor) : ""}
 
         <div class="verdict-real">
           <div class="fact-head"><span class="fact-tag">${icon("book")} THE REAL HISTORY</span><span class="fact-num">${archiveCount} / ${TOTAL_FACTS} CARDS COLLECTED</span></div>
@@ -809,7 +781,7 @@
           <button class="btn btn-primary btn-big" data-action="new-term">BEGIN A NEW TERM</button>
           <button class="btn btn-ghost btn-big" data-action="archive">${icon("book")} OPEN THE ARCHIVE</button>
         </div>
-        <p class="fineprint">A work of alternate-history fiction. Dialogue and inner lives are imagined; historical facts are sourced in the Archive. The purple visitor is an affectionate fan cameo. MIDI score: four original loops composed for this game, embedded as Standard MIDI Files and synthesized live in your browser.</p>
+        <p class="fineprint">Historical facts are sourced in the Archive. The score has four original MIDI loops.</p>
       </article>`;
   }
 
@@ -906,8 +878,6 @@
           <p><b>Heart</b> (body and spirit), <b>State</b> (confidence of the government, Knesset and army), <b>Peace</b> (calm on the borders) and <b>Wonder</b> (public imagination and moral authority). Choices move them. If any reaches zero, your term ends early. Arrows on the buttons show direction, not size; exact changes appear after you decide.</p>
           <h4>Change the frame of reference</h4>
           <p>On every file and evening meeting you may click <b>Change the Frame of Reference</b> once. It reveals a second angle on the problem and opens a fourth response marked <b>Frame 2</b>. Frame 2 options are usually subtler and stronger, but they are not free.</p>
-          <h4>The Relativity Clause</h4>
-          <p>Once per term you may <b>rewind</b> a decision after reading its outcome and try a different response. Your true-history cards stay learned. Field notes, bonus stops and the viva cannot be rewound.</p>
           <h4>Kibbutz Tel Or</h4>
           <p>Sabbaths are explored in two steps. First, click <b>two</b> places in the yard: each gives a short vignette and small changes to both the President and one of the kibbutz’s four values (<b>Table, Children, Solidarity, Open Gate</b>). Then ring the evening bell for a full decision with the members. On the fourth Sabbath, two glowing <b>BONUS</b> pins appear; they do not count toward your two places.</p>
           <h4>True-history cards</h4>
@@ -915,11 +885,11 @@
           <h4>The Open-Book Viva</h4>
           <p>After the last file, a ten-question examination on the real history. It is open-book: open the Archive whenever you like. A score of 8 or more is a condition for the game’s best ending, <em>The Unified Field</em>.</p>
           <h4>Sound &amp; MIDI</h4>
-          <p>The score is four original loops embedded as real Standard MIDI Files and synthesized live in your browser. Click <b>MIDI</b> to pause, change volume, or download the current <code>.mid</code>. Click <b>Sound</b> to mute everything. (Browsers require one click before audio can begin.)</p>
+          <p>The score has four original MIDI loops. Click <b>MIDI</b> to pause, change volume, or download the current track. Click <b>Sound</b> to mute everything.</p>
           <h4>Keys</h4>
           <p><kbd>1</kbd>–<kbd>4</kbd> choose a response · <kbd>R</kbd> change the frame · <kbd>Enter</kbd> continue · <kbd>A</kbd> archive · <kbd>M</kbd> mute/unmute · <kbd>Esc</kbd> close.</p>
           <h4>History and fiction</h4>
-          <p>This is alternate history. Real people appear as characters; their dialogue and inner lives are imagined. Real events are summarised on the cards with links to sources. Kibbutz Tel Or is fictional; kibbutz life, the ma’abarot, Qibya, Dimona, the Lavon Affair and the 1953 Education Law are not. The purple tentacle is a fan cameo from 1993. The trefoil has existed since 1946.</p>
+          <p>This is alternate history. Real people appear as characters; their dialogue and inner lives are imagined. Real events are summarised on the cards with links to sources. Kibbutz Tel Or is fictional; kibbutz life, the ma’abarot, Qibya, Dimona, the Lavon Affair and the 1953 Education Law are not.</p>
         </div>
         <div class="modal-actions"><button class="btn btn-primary" data-action="close-modal">BACK TO THE TERM</button></div>
       </div>`;
@@ -990,7 +960,7 @@
         <div class="music-head"><span class="file-no">${icon("music")} ORIGINAL MIDI SCORE</span><button class="modal-close small" data-action="music-close" aria-label="Close MIDI player">${icon("close")}</button></div>
         <div class="music-now">
           <div class="eq ${playing ? "on" : ""}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div><div class="music-track">${meta.name}</div><div class="music-sub">${meta.bpm} BPM · ${Math.round(meta.duration)}s loop · ${key}.mid · Standard MIDI File</div></div>
+          <div><div class="music-track">${meta.name}</div><div class="music-sub">${meta.bpm} BPM · ${Math.round(meta.duration)}s loop · ${key}.mid</div></div>
         </div>
         <div class="music-controls">
           <button class="btn btn-ghost" data-action="music-pause">${icon(paused ? "play" : "pause")} ${paused ? "PLAY MUSIC" : "PAUSE MUSIC"}</button>
@@ -998,7 +968,7 @@
         </div>
         <label class="vol-row" for="music-vol"><span>VOLUME</span><input id="music-vol" type="range" min="0" max="100" value="${Math.round(ui.vol * 100)}"></label>
         <button class="btn btn-amber" data-action="music-download">${icon("download")} SAVE ${key}.mid</button>
-        <p class="music-note">Real Standard MIDI Files are embedded in this page. The browser parses them and synthesizes every note live with Web Audio — no samples, no network. Tracks change with the scene.</p>
+        <p class="music-note">Four original loops follow the term. Tracks change with the scene.</p>
         <div class="music-tracks">${tracks}</div>
       </div>`;
   }
@@ -1020,7 +990,6 @@
     const sc = currentScene();
     st.reframed = false;
     st.choice = null;
-    st.snapshot = null;
     st.lastDeltas = null;
     st.visited = [];
     st.hotspot = null;
@@ -1048,10 +1017,6 @@
     const opt = ev.options.find((o) => o.id === id);
     if (!opt) return;
     if (opt.frame === 2 && !st.reframed) return;
-    st.snapshot = {
-      stats: clone(st.stats), k: clone(st.k), history: clone(st.history), unlocked: clone(st.unlocked),
-      rewinds: st.rewinds, collapsed: null, phaseOnRewind: expectedPhase
-    };
     applyFx(opt.fx);
     st.history.push({ s: sc.id, c: opt.id });
     st.choice = opt.id;
@@ -1068,36 +1033,12 @@
     }
   }
 
-  function doRewind() {
-    const st = ui.state;
-    if (!st || !st.snapshot || st.rewinds <= 0) return;
-    const snap = st.snapshot;
-    const keepUnlocked = clone(st.unlocked);
-    st.stats = clampStats(snap.stats);
-    st.k = clampStats(snap.k);
-    st.history = clone(snap.history);
-    st.rewinds = Math.max(0, snap.rewinds - 1);
-    st.collapsed = null;
-    st.snapshot = null;
-    st.reframed = false;
-    st.choice = null;
-    st.lastDeltas = null;
-    st.unlocked = keepUnlocked;
-    st.phase = snap.phaseOnRewind || "choice";
-    saveState();
-    syncMusic();
-    MidiAudio.sfx("rewind");
-    renderGameRoot();
-    showToast("The frame rewinds. Choose again — the true-history card stays learned.", "rewind");
-  }
-
   function enterEarlyVerdict() {
     const st = ui.state;
     st.scene = SCENES.length;
     st.phase = "verdict";
     st.quizDone = false;
     st.finishedAt = Date.now();
-    st.snapshot = null;
     st.choice = null;
     st.lastDeltas = null;
     st.visited = [];
@@ -1107,7 +1048,7 @@
     syncMusic();
     MidiAudio.sfx("bell");
     renderGameRoot();
-    if (st.collapsed) showToast("The term has ended early. The verdict is ready.", "rewind");
+    if (st.collapsed) showToast("The term has ended early. The verdict is ready.", "seal");
   }
 
   function enterQuiz() {
@@ -1116,7 +1057,6 @@
     st.phase = "quiz";
     st.quiz = { i: 0, score: 0, picked: null, answered: false };
     st.quizDone = false;
-    st.snapshot = null;
     st.choice = null;
     st.lastDeltas = null;
     st.visited = [];
@@ -1169,7 +1109,7 @@
       st.bonusChoice = null;
       st.lastDeltas = null;
       saveState();
-      MidiAudio.sfx(h.special === "tentacle" ? "gloop" : "click");
+      MidiAudio.sfx(h.special === "outhouse" ? "gloop" : "click");
       renderGameRoot();
       return;
     }
@@ -1195,11 +1135,11 @@
     st.bonusChoice = id;
     st.bonusStage = "outcome";
     if (h.special === "lab") st.labChoice = id;
-    if (h.special === "tentacle") st.tentacle = id;
+    if (h.special === "outhouse") st.outhouseVisitor = id;
     const factId = h.special === "lab" ? "lab" : "trefoil";
     const newly = unlockFact(factId);
     saveState();
-    MidiAudio.sfx(h.special === "tentacle" ? "gloop" : "chime");
+    MidiAudio.sfx(h.special === "outhouse" ? "gloop" : "chime");
     renderGameRoot();
     if (newly) {
       showToast(`Bonus fact unlocked · ${FACTS_BY_ID[factId].title}`, "fact");
@@ -1214,7 +1154,6 @@
     if (done < 2) return;
     st.phase = "meeting";
     st.reframed = false;
-    st.snapshot = null;
     st.choice = null;
     st.lastDeltas = null;
     saveState();
@@ -1304,7 +1243,7 @@
       case "music-download": {
         const key = MidiAudio.currentTrack() || (ui.screen === "game" ? musicForState() : "title");
         MidiAudio.downloadTrack(key);
-        showToast(`Saved ${key}.mid — a real Standard MIDI File.`, "fact");
+        showToast(`Saved ${key}.mid.`, "fact");
         break;
       }
       case "reframe": {
@@ -1321,7 +1260,6 @@
         break;
       }
       case "choose": chooseOption(el.dataset.id); break;
-      case "rewind": doRewind(); break;
       case "next": doNext(); break;
       case "hotspot": openHotspot(el.dataset.id); break;
       case "bonus-choose": chooseBonus(el.dataset.id); break;

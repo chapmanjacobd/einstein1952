@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Einstein 1952: The Second President — an alternate-history HTML game in twelve state files and seven Sabbaths at Kibbutz Tel Or. True-history cards, an open-book viva, four original MIDI tracks and one time-traveling tentacle.">
+<meta name="description" content="Einstein 1952: The Second President — an alternate-history HTML game in twelve state files and seven Sabbaths at Kibbutz Tel Or. True-history cards, an open-book viva and four original MIDI tracks.">
 <title>Einstein 1952 — The Second President</title>
 <style>
 /* ==========================================================================
@@ -266,32 +266,6 @@ a { color: inherit; }
 .chip-btn.off { color: rgba(244, 234, 214, .45); border-color: rgba(244, 234, 214, .15); }
 .chip-btn.danger:hover { border-color: #ef5d4c; color: #ffb4a8; }
 .chip-btn .ico { width: 14px; height: 14px; }
-.statbar {
-  flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 7px 0 10px;
-  border-top: 1px solid rgba(244, 234, 214, .13); border-bottom: 1px solid rgba(244, 234, 214, .13); margin-bottom: 12px;
-}
-.stat { flex: 1; min-width: 0; --c: var(--amber); }
-.stat:nth-child(1) { --c: var(--c-heart); }
-.stat:nth-child(2) { --c: var(--c-state); }
-.stat:nth-child(3) { --c: var(--c-peace); }
-.stat:nth-child(4) { --c: var(--c-wonder); }
-.stat-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: .1em; }
-.stat-name { display: inline-flex; align-items: center; gap: 5px; color: var(--c); white-space: nowrap; }
-.stat-name .ico { width: 14px; height: 14px; }
-.stat-val { color: var(--c); font-size: 13px; }
-.stat-track { height: 9px; background: rgba(244, 234, 214, .12); border: 1px solid rgba(244, 234, 214, .2); overflow: hidden; }
-.stat-track i { display: block; height: 100%; transition: width .55s cubic-bezier(.2, .8, .2, 1); position: relative; }
-.stat-track i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 255, 255, .28), transparent 55%); }
-.stat.critical .stat-val { color: #ff9c8c; animation: pulse 1.2s ease-in-out infinite; }
-.stat.critical .stat-track { border-color: rgba(255, 130, 112, .7); }
-.rewind-pill {
-  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px;
-  border: 1px dashed rgba(244, 234, 214, .28); font-family: var(--font-mono); font-size: 9px; font-weight: 700;
-  letter-spacing: .07em; color: rgba(244, 234, 214, .7); white-space: nowrap;
-}
-.rewind-pill b { color: var(--amber); }
-.rewind-pill.spent { opacity: .45; }
-.rewind-pill .ico { width: 13px; height: 13px; }
 
 .board { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(200px, 250px) minmax(0, 1fr) minmax(220px, 282px); gap: 14px; padding-bottom: 14px; }
 .side { overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-right: 2px; scrollbar-width: thin; scrollbar-color: rgba(227, 164, 58, .45) transparent; }
@@ -317,10 +291,6 @@ a { color: inherit; }
 .kbar-head b { color: var(--kc); font-size: 11.5px; }
 .kbar-track { height: 8px; background: rgba(244, 234, 214, .1); border: 1px solid rgba(244, 234, 214, .15); }
 .kbar-track i { display: block; height: 100%; transition: width .55s cubic-bezier(.2, .8, .2, 1); }
-.hist-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
-.hist-list li { display: flex; flex-direction: column; gap: 2px; border-left: 2px solid rgba(227, 164, 58, .55); padding-left: 8px; font-family: var(--font-serif); font-size: 13px; line-height: 1.32; color: rgba(244, 234, 214, .9); }
-.hist-tag { font-family: var(--font-mono); font-size: 8.5px; font-weight: 700; letter-spacing: .11em; color: var(--amber); }
-.hist-list li.empty { border-left-color: rgba(244, 234, 214, .16); font-family: var(--font-mono); font-size: 9.5px; line-height: 1.55; color: rgba(244, 234, 214, .45); }
 .advisor { padding: 8px; margin-bottom: 6px; border: 1px solid transparent; border-radius: 2px; transition: background .15s ease, border-color .15s ease; }
 .advisor:last-child { margin-bottom: 0; }
 .advisor.active { background: rgba(244, 234, 214, .07); border-color: rgba(227, 164, 58, .42); }
@@ -454,7 +424,6 @@ a { color: inherit; }
 .news-headline { font-family: var(--font-display); font-weight: 900; font-size: clamp(23px, 2.9vw, 35px); line-height: .98; letter-spacing: .005em; text-transform: uppercase; color: var(--ink); }
 .outcome-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
 .outcome-actions .btn-primary { margin-left: auto; }
-.rewind-btn .pill { margin-left: 2px; }
 .fineprint { margin: 16px 0 0; padding-top: 10px; border-top: 1px dashed rgba(23, 20, 15, .35); font-family: var(--font-mono); font-size: 9px; line-height: 1.62; color: #6d5f4c; }
 
 /* ------------------------------ KIBBUTZ HUB ------------------------------ */
@@ -543,8 +512,8 @@ a { color: inherit; }
 .bonus-text-col { min-width: 0; padding-top: 2px; }
 .bonus-options { grid-column: 1 / -1; margin: 2px 0 0; padding: 0; }
 .bonus-options .option { background: #f7eedb; }
-.tentacle-wrap { overflow: hidden; background: #07161b; border: 3px solid #000; box-shadow: 6px 6px 0 rgba(0, 0, 0, .55); }
-.tentacle-svg { display: block; width: 100%; height: auto; }
+.outhouse-wrap { overflow: hidden; background: #07161b; border: 3px solid #000; box-shadow: 6px 6px 0 rgba(0, 0, 0, .55); }
+.outhouse-svg { display: block; width: 100%; height: auto; }
 .adv-verbs { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 7px 8px; background: #0b2026; border-top: 2px solid #000; font-family: var(--font-mono); font-weight: 700; font-size: 8.5px; letter-spacing: .08em; color: var(--amber); }
 .adv-verbs span { padding: 3px 6px; border: 1px solid rgba(227, 164, 58, .45); }
 .adv-verbs .verb-note { margin-left: auto; border: none; font-weight: 400; letter-spacing: .02em; color: rgba(244, 234, 214, .45); }
@@ -722,7 +691,6 @@ a { color: inherit; }
 .toast.show { opacity: 1; transform: translateY(0); }
 .toast.fact { border-color: #86ecc5; color: #dff7ee; }
 .toast.seal { border-color: var(--amber); color: #fff3d6; }
-.toast.rewind { border-color: #c08be8; }
 
 /* ------------------------------ ANIMATIONS ------------------------------ */
 @keyframes paperIn { from { opacity: 0; transform: translateY(12px) rotate(.25deg); } to { opacity: 1; transform: translateY(0) rotate(0); } }
@@ -757,15 +725,11 @@ a { color: inherit; }
   .top-actions { margin-left: auto; }
   .progress { order: 3; flex-basis: 100%; padding: 0; }
   .progress-date { display: block; font-size: 9px; }
-  .statbar { flex-wrap: wrap; gap: 9px 12px; }
-  .stat { flex: 1 1 40%; min-width: 130px; }
-  .rewind-pill { flex: 1 1 100%; justify-content: center; }
   .board { display: flex; flex-direction: column; gap: 12px; padding-bottom: 10px; }
   .side { overflow: visible; padding-right: 0; }
   .side-right { order: 1; }
   .stage { order: 2; overflow: visible; padding: 0 0 10px; }
   .side-left { order: 3; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .side-left .panel:last-child { grid-column: 1 / -1; }
   .side-right .panel.quote-panel { display: none; }
   .side-right .advisor { display: none; margin-bottom: 0; }
   .side-right .advisor.active { display: block; }
@@ -827,9 +791,6 @@ a { color: inherit; }
   .chip-btn .ico { width: 15px; height: 15px; }
   .progress-top { flex-direction: column; align-items: flex-start; gap: 2px; }
   .progress-date { font-size: 8.5px; white-space: normal; line-height: 1.4; }
-  .statbar { padding: 7px 0 9px; margin-bottom: 10px; }
-  .stat { flex: 1 1 44%; min-width: 124px; }
-  .stat-name { font-size: 9px; }
   .dossier { padding: 20px 14px 20px 21px; box-shadow: 5px 5px 0 rgba(0, 0, 0, .45); }
   .dossier-topline { gap: 5px 8px; font-size: 8.5px; padding-bottom: 7px; margin-bottom: 11px; }
   .file-no { font-size: 8px; padding: 3px 6px; letter-spacing: .08em; }
@@ -930,7 +891,6 @@ a { color: inherit; }
   .confirm-card h3 { font-size: 30px; }
   .music-pop { top: 54px; right: 10px; width: calc(100vw - 20px); }
   .side-left { grid-template-columns: 1fr; }
-  .side-left .panel:last-child { grid-column: auto; }
   .side-right.no-active .advisors { grid-template-columns: 1fr; }
   .title-screen { padding: 0 16px; }
   .masthead { gap: 6px 12px; padding: 10px 0; }
@@ -978,10 +938,10 @@ a { color: inherit; }
 <script>
 const MIDI_TRACKS = {
   "title": {
-    "name": "Rehovot, 1952",
+    "name": "Jerusalem, 1952",
     "bpm": 84,
     "duration": 51.39,
-    "b64": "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"
+    "b64": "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"
   },
   "desk": {
     "name": "The President's Desk",
@@ -1194,7 +1154,7 @@ const EINSTEIN_POSTER = `
   </g>
   <text x="540" y="66" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="27" fill="${INK}">E = mc²</text>
   <text x="38" y="78" font-family="'Courier New', monospace" font-weight="700" font-size="13" letter-spacing="2" fill="${INK}">ALT. HIST. 1952</text>
-  <text x="38" y="98" font-family="'Courier New', monospace" font-size="11" letter-spacing="1.5" fill="${INK}">REHOVOT · PRINTED IN A HURRY</text>
+  <text x="38" y="98" font-family="'Courier New', monospace" font-size="11" letter-spacing="1.5" fill="${INK}">JERUSALEM · PRINTED IN A HURRY</text>
   <text x="560" y="606" text-anchor="end" font-family="Georgia, serif" font-style="italic" font-size="22" fill="${INK}">G = 8πT</text>
   <text x="40" y="604" font-family="'Courier New', monospace" font-weight="700" font-size="12" letter-spacing="2" fill="${INK}">THE PRESIDENT'S OWN PORTRAIT</text>
 
@@ -1464,9 +1424,9 @@ function kibbutzPanorama(scene, showOuthouse) {
 </svg>`;
 }
 
-/* --------------------------- TENTACLE COMIC ART -------------------------- */
-const TENTACLE_ART = `
-<svg class="tentacle-svg" viewBox="0 0 420 250" role="img" aria-label="A purple tentacle peeks out of a kibbutz outhouse marked with a radiation trefoil">
+/* --------------------------- OUTHOUSE COMIC ART -------------------------- */
+const OUTHOUSE_ART = `
+<svg class="outhouse-svg" viewBox="0 0 420 250" role="img" aria-label="A purple visitor peeks out of a kibbutz outhouse marked with a radiation trefoil">
   <defs>
     <linearGradient id="tt-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07161e"/><stop offset=".7" stop-color="#163e49"/><stop offset="1" stop-color="#b85f32"/></linearGradient>
     <pattern id="tt-dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.6" fill="#f4ead6"/></pattern>
@@ -1485,7 +1445,7 @@ const TENTACLE_ART = `
     ${trefoilPath(207, 171, 1.15, "#e35a86", 0)}
     <g fill="none" stroke="#17140f" stroke-width="4" opacity=".55"><path d="M288 168 300 228M296 156 308 224"/></g>
   </g>
-  <!-- the tentacle -->
+  <!-- the visitor -->
   <g>
     <path d="M262 214c-16-28 8-50 20-72 10-19 2-42-12-44-17-2-24 15-18 27 5 10 19 9 22-3" fill="none" stroke="#17140f" stroke-width="42" stroke-linecap="round"/>
     <path d="M262 214c-16-28 8-50 20-72 10-19 2-42-12-44-17-2-24 15-18 27 5 10 19 9 22-3" fill="none" stroke="#7a3fb5" stroke-width="30" stroke-linecap="round"/>
@@ -1502,8 +1462,8 @@ const TENTACLE_ART = `
   <!-- comic starburst -->
   <g transform="translate(54 56)">
     <path d="m0-42 10 24 22-20-8 28 30-6-20 22 28 12-30 4 14 26-26-14-4 30-12-28-20 22 6-30-30 6 24-20-22-16 30 2Z" fill="#f4d35e" stroke="#17140f" stroke-width="5" stroke-linejoin="round"/>
-    <text x="0" y="-2" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="19" fill="#17140f">1993?!</text>
-    <text x="0" y="14" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="10" letter-spacing="1" fill="#17140f">WRONG DECADE</text>
+    <text x="0" y="-2" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="24" fill="#17140f">?!</text>
+    <text x="0" y="14" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="10" letter-spacing="1" fill="#17140f">WRONG EXIT</text>
   </g>
   <rect width="420" height="250" fill="none" stroke="#17140f" stroke-width="12"/>
 </svg>`;
@@ -1535,8 +1495,8 @@ function radarSVG(stats) {
   return `<svg class="radar-svg" viewBox="0 0 200 204" role="img" aria-label="Radar chart of the four dimensions: heart, state, peace and wonder">${rings}${spokes}<polygon points="${poly}" fill="rgba(227,164,58,.28)" stroke="#e3a43a" stroke-width="2.5" stroke-linejoin="round"/>${dots}${labels}</svg>`;
 }
 
-/* ------------------------- TINY TENTACLE STINGER ------------------------- */
-const TENTACLE_STINGER = `
+/* ------------------------- TINY OUTHOUSE STINGER ------------------------- */
+const OUTHOUSE_STINGER = `
 <svg viewBox="0 0 120 90" class="stinger-svg" aria-hidden="true">
   <rect width="120" height="90" fill="#1e4e79"/>
   <g fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"><path d="M72 86c-12-20 8-30 8-48 0-10-10-14-16-6"/></g>
@@ -2026,16 +1986,6 @@ const MidiAudio = (() => {
         });
         noiseSource(t, 0.06, "highpass", 3800, 0.5, 0.05, out);
         break;
-      case "rewind":
-        {
-          const when = t;
-          const o = ctx.createOscillator(); o.type = "sawtooth";
-          o.frequency.setValueAtTime(180, when); o.frequency.exponentialRampToValueAtTime(1100, when + 0.32);
-          const f = ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 800; f.Q.value = 2;
-          const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, when); g.gain.exponentialRampToValueAtTime(0.08, when + 0.1); g.gain.exponentialRampToValueAtTime(0.0001, when + 0.38);
-          o.connect(f); f.connect(g); g.connect(out); o.start(when); o.stop(when + 0.42);
-        }
-        break;
       case "gloop":
         blip(140, 540, 0.22, 0.12, "sine");
         blip(520, 110, 0.3, 0.1, "sine", 0.22);
@@ -2440,7 +2390,7 @@ const MAIN_FILES = [
 
   {
     kind: "file", id: "f5", fileNo: 5, act: "ACT II — THE TIGHTROPE", actShort: "II",
-    title: "The Atom", dateline: "DECEMBER 1953 · TEL AVIV AND REHOVOT", place: "The President’s Residence, Rehovot",
+    title: "The Atom", dateline: "DECEMBER 1953 · TEL AVIV AND JERUSALEM", place: "The President’s Residence, Jerusalem",
     deck: "Eisenhower has just proposed Atoms for Peace. In a closed room in Tel Aviv, a small group has a much less peaceful question for you.",
     body: [
       "On 8 December 1953, President Eisenhower told the UN General Assembly that the atom need not be only a sword. He proposed pooling fissile material for peaceful use and creating an international atomic agency. The world applauded. Here, a small circle of officials and scientists has read the speech and drawn a different conclusion: if the Arabs will someday have the bomb, Israel must have one first — or at least the reactor that could make one.",
@@ -2508,7 +2458,7 @@ const MAIN_FILES = [
 
   {
     kind: "file", id: "f6", fileNo: 6, act: "ACT II — THE TIGHTROPE", actShort: "II",
-    title: "The Affair", dateline: "JULY 1954 · TEL AVIV", place: "The President’s Residence, Rehovot",
+    title: "The Affair", dateline: "JULY 1954 · TEL AVIV", place: "The President’s Residence, Jerusalem",
     deck: "Bombs have gone off in Cairo — at British and American targets. The trail runs back to Israeli intelligence, and the file is now on your desk.",
     body: [
       "On 2 July, bombs exploded in Cairo and Alexandria at American and British cultural centres and cinemas; two weeks later, more devices followed. Nobody was killed by the bombs. Egyptian police arrested eleven Egyptian Jews, and two more operatives died in custody. The trail soon ran back to Israeli military intelligence and a covert operation code-named Susannah: a false-flag scheme meant to poison Egypt’s relations with the West and keep British troops by the Suez Canal.",
@@ -2642,7 +2592,7 @@ const MAIN_FILES = [
 
   {
     kind: "file", id: "f8", fileNo: 8, act: "ACT II — THE TIGHTROPE", actShort: "II",
-    title: "The Heart", dateline: "APRIL 1955 · REHOVOT", place: "The President’s Residence, Rehovot",
+    title: "The Heart", dateline: "APRIL 1955 · JERUSALEM", place: "The President’s Residence, Jerusalem",
     deck: "In real history, Albert Einstein died on 18 April 1955. In this one, the date is four days away and his body has sent a bill.",
     body: [
       "The pain wakes you at three in the morning, a hard fist under the ribs. In 1948 a surgeon in New York repaired an aneurysm in your abdominal aorta; now the doctors say the old repair is bulging again and one more push could rupture it. They prescribe complete rest. No stairs, no briefs, no long speeches, no lifting so much as a suitcase of mail.",
@@ -2653,7 +2603,7 @@ const MAIN_FILES = [
     advice: "You are not a machine, Albert. Even the universe rests on the seventh day. If you will not do it for yourself, do it for the people who still need you alive.",
     fact: {
       id: "f8", tag: "TRUE HISTORY", title: "Einstein’s real heart — and the last signature",
-      body: "In 1948 Einstein underwent surgery for an abdominal aortic aneurysm. On 18 April 1955, at the age of 76, he died at Princeton Hospital after the aneurysm ruptured; he had refused further surgery. On 11 April 1955 he had signed the Russell–Einstein Manifesto with Bertrand Russell and nine other scientists, warning that a nuclear war could destroy humanity. It was released on 9 July 1955, after his death. In this alternate timeline, the President rests — and 18 April passes quietly at Rehovot.",
+      body: "In 1948 Einstein underwent surgery for an abdominal aortic aneurysm. On 18 April 1955, at the age of 76, he died at Princeton Hospital after the aneurysm ruptured; he had refused further surgery. On 11 April 1955 he had signed the Russell–Einstein Manifesto with Bertrand Russell and nine other scientists, warning that a nuclear war could destroy humanity. It was released on 9 July 1955, after his death. In this alternate timeline, the President rests — and 18 April passes quietly in Jerusalem.",
       sources: [
         { label: "Columbia Surgery: The surgery that saved Einstein", url: "https://columbiasurgery.org/news/2015/08/27/history-medicine-ingenious-surgery-saved-world-s-smartest-man" },
         { label: "Atomic Heritage Foundation: Russell–Einstein Manifesto", url: "https://ahf.nuclearmuseum.org/ahf/key-documents/russell-einstein-manifesto/" }
@@ -2913,7 +2863,7 @@ const MAIN_FILES = [
 
   {
     kind: "file", id: "f12", fileNo: 12, act: "ACT III — THE LONG SHADOW", actShort: "III",
-    title: "The Last Frame", dateline: "NOVEMBER 1957 · REHOVOT", place: "The President’s Residence, Rehovot",
+    title: "The Last Frame", dateline: "NOVEMBER 1957 · JERUSALEM", place: "The President’s Residence, Jerusalem",
     deck: "Five years since the oath. The Knesset will give you another term if you want it. Outside, a photographer waits.",
     body: [
       "November 1957. Five years since you stood in the Knesset and asked to be heard. Israel’s population has passed two million; the ma’abarot are slowly giving way to housing estates; the Sinai is behind us; the Open Notebook has a waiting list; a hand-painted question box at Tel Or is filled twice a week. The Presidency has become something the founders did not quite plan for: a laboratory of reasons.",
@@ -2966,15 +2916,15 @@ const MAIN_FILES = [
         headline: "EINSTEIN RESIGNS; SAILS FROM HAIFA: “THE REST BELONGS TO THE SEA”"
       },
       {
-        id: "d", kind: "THE UNIFIED FIELD", title: "The Rehovot Roundtable", frame: 2,
-        text: "Do not choose between the desk and the world. Convene a permanent Rehovot Roundtable — scientists, teachers, kibbutzniks, Arab and Jewish students — to work on water, disarmament and the question box. Then step down and let it outlive you.",
+        id: "d", kind: "THE UNIFIED FIELD", title: "The Jerusalem Roundtable", frame: 2,
+        text: "Do not choose between the desk and the world. Convene a permanent Jerusalem Roundtable — scientists, teachers, kibbutzniks, Arab and Jewish students — to work on water, disarmament and the question box. Then step down and let it outlive you.",
         fx: { wonder: 9, peace: 4, heart: 2, state: 1 },
         outcome: [
           "The first Roundtable meets in December in a converted citrus packing house: physicists and farmers, a Danish hydrologist, a Jaffa teacher, an Arab engineer from Nazareth, four kibbutzniks from Tel Or, and a nine-year-old named Miriam who is invited to ask the opening question. You open with her letter. “A term is a period of time,” you say. “This is ours.”",
           "Then you do the hardest thing a famous man can do: you step down. The Roundtable is endowed, chartered, and given the right to publish whatever it finds. The Knesset grumbles; the newspapers mourn; Ben-Gurion calls it “the only committee you ever joined that can survive you.” You go back to sailing, violin and the uncorrected proofs of a paper you have been not-quite-finishing for thirty years.",
           "The Roundtable outlasts every government that tried to close it. It meets every December. There is always an empty chair at the table, with a small card that reads: “For the next question.”"
         ],
-        headline: "THE REHOVOT ROUNDTABLE: EINSTEIN’S LAST GREAT EXPERIMENT"
+        headline: "THE JERUSALEM ROUNDTABLE: EINSTEIN’S LAST GREAT EXPERIMENT"
       }
     ]
   }
@@ -3394,40 +3344,40 @@ const KIBBUTZ_SCENES = [
         ]
       },
       {
-        id: "k4-outhouse", label: "OUTHOUSE", icon: "trefoil", x: 94, y: 75, free: true, special: "tentacle", edge: true,
+        id: "k4-outhouse", label: "OUTHOUSE", icon: "trefoil", x: 94, y: 75, free: true, special: "outhouse", edge: true,
         title: "The Outhouse at the End of the Universe",
         caption: ["KIBBUTZ TEL OR. THE OUTHOUSE BEYOND THE FISH POND. LATE.", "Someone has painted a trefoil on the door and written underneath: “DANGER — DO NOT FLUSH.”"],
         intro: [
-          "The door swings open before you touch it. A purple tentacle is squeezed into the outhouse, wearing what appears to be a very small lab coat. It looks at you the way a commuter looks at a train that has just left without him.",
-          "“Finally! A human with tenure. Listen carefully: I am a tentacle from the year 1993. I borrowed a time-travelling portable toilet to stop a sludge machine, missed by thirty-nine years, and landed in your outhouse. It was supposed to be a portable toilet. You people have added a fish pond.”",
-          "It waves a sucker at the trefoil on the door. “The radiation trefoil has existed since 1946, so technically I am period-appropriate. Are you going to stand there doing physics, or are you going to help?”"
+          "The door swings open before you touch it. Something purple is squeezed into the outhouse, wearing what appears to be a very small lab coat. It looks at you the way a commuter looks at a train that has just left without him.",
+          "“Finally! A human with tenure. Listen carefully: I borrowed a portable toilet to stop a sludge machine, missed by several decades, and landed in your outhouse. It was supposed to be a portable toilet. You people have added a fish pond.”",
+          "It gestures at the trefoil on the door. “The symbol is period-appropriate. Are you going to stand there doing physics, or are you going to help?”"
         ],
         options: [
           {
             id: "a", label: "HELP IT HOME", title: "Give it a map, a compass and a letter of transit",
-            text: "“Wrong century, right paperwork.” Sign a presidential letter asking any Israeli official to extend “every courtesy to the bearer, a visiting tentacle of good character.”",
+            text: "“Wrong century, right paperwork.” Sign a presidential letter asking any Israeli official to extend “every courtesy to the bearer, a visiting person of good character.”",
             fx: { wonder: 2, heart: 1, gate: 1 },
             outcome: [
-              "The tentacle reads the letter twice, folds it into a pocket of its lab coat, and produces a purple calling card from somewhere that is probably not a pocket. “Right. 1993. If you ever need a favour from a tentacle with a time machine — and you will, everybody does — flush twice.”",
-              "It squeezes back into the outhouse. There is a sound like a bath emptying. The door closes. On the floor is the calling card, a faint smell of plums, and a single grape-flavoured sweet wrapped in foil stamped “1993.” You put the card in your notebook. Nobody in Jerusalem will believe a word of this, which is probably for the best."
+              "The visitor reads the letter twice, folds it into a pocket of its lab coat, and produces a violet calling card from somewhere that is probably not a pocket. “Right. If you ever need a favour from a person with a machine — and you will, everybody does — flush twice.”",
+              "It squeezes back into the outhouse. There is a sound like a bath emptying. The door closes. On the floor is the calling card, a faint smell of plums, and a grape-flavoured sweet. You put the card in your notebook. Nobody in Jerusalem will believe a word of this, which is probably for the best."
             ]
           },
           {
-            id: "b", label: "ASK ABOUT 1993", title: "While it’s here — what is 1993 like?",
-            text: "You have a time traveller in an outhouse. You are a physicist. Ask better questions.",
+            id: "b", label: "ASK ABOUT THE FUTURE", title: "While it’s here — what is the future like?",
+            text: "You have an unexpected visitor in an outhouse. You are a physicist. Ask better questions.",
             fx: { wonder: 2, heart: 1, children: 1 },
             outcome: [
-              "“1993? Great, if you like television. Bad, if you like privacy. There’s a president named Clinton, a thing called the Internet that is mostly libraries and shouting, and a film about dinosaurs that will ruin weekends for a decade. Also, everyone has a portable telephone and uses it mostly to say they are on the train.”",
-              "You understand perhaps one word in five. You ask whether the unified field theory has been solved. The tentacle looks shifty. “Define ‘solved.’” It slips back into the outhouse, leaving behind a jar of pickles from 1993 and a strong sense that the future is going to be very noisy."
+              "“The future is excellent, if you like television. Bad, if you like privacy. There are presidents, a thing called the Internet that is mostly libraries and shouting, and a film about dinosaurs that will ruin weekends for a decade. Also, everyone has a portable telephone and uses it mostly to say they are on the train.”",
+              "You understand perhaps one word in five. You ask whether the unified field theory has been solved. The visitor looks shifty. “Define ‘solved.’” It slips back into the outhouse, leaving behind a jar of pickles and a strong sense that the future is going to be very noisy."
             ]
           },
           {
             id: "c", label: "IMPOUND THE TIME MACHINE", title: "This outhouse is now a national laboratory",
-            text: "A working time machine, on Israeli soil, unattended? You are the President. You confiscate it for the good of the state.",
+            text: "A working engine, on Israeli soil, unattended? You are the President. You confiscate it for the good of the state.",
             fx: { state: 1, wonder: 1, heart: 1 },
             outcome: [
-              "You announce, with as much dignity as a man can muster outside an outhouse, that the vehicle is impounded in the name of the State of Israel. The tentacle stares at you. Then it laughs so hard the door rattles.",
-              "“You people! That’s not a time machine, it’s an outhouse with a trefoil painted on it. I’m parked around the corner in a portable toilet. But congratulations on the paperwork.” It vanishes with a wet pop, leaving a note: “P.S. You’ll get a ministry for this by Thursday.” You do not mention the incident to the Cabinet."
+              "You announce, with as much dignity as a man can muster outside an outhouse, that the vehicle is impounded in the name of the State of Israel. The visitor stares at you. Then it laughs so hard the door rattles.",
+              "“You people! That’s not what you think, it’s an outhouse with a trefoil painted on it. I’m parked around the corner in a portable toilet. But congratulations on the paperwork.” It vanishes with a wet pop, leaving a note: “P.S. You’ll get a ministry for this by Thursday.” You do not mention the incident to the Cabinet."
             ]
           }
         ]
@@ -3840,8 +3790,8 @@ const BONUS_FACTS = {
     ]
   },
   trefoil: {
-    id: "trefoil", tag: "BONUS FACT", title: "The trefoil, 1946 (and a time-traveling outhouse)",
-    body: "The three-bladed radiation warning symbol was designed at the University of California Radiation Laboratory in Berkeley in 1946 — six years before this scene. The first signs were magenta on blue, chosen because the color was distinctive and clashed with existing safety codes. The purple tentacle from 1993, the time-travelling portable toilet and the fish pond are fictional flourishes, not a documented episode in Einstein’s presidency. In this timeline, the trefoil is period-appropriate; the tentacle is a visitor.",
+    id: "trefoil", tag: "BONUS FACT", title: "The trefoil, 1946",
+    body: "The three-bladed radiation warning symbol was designed at the University of California Radiation Laboratory in Berkeley in 1946 — six years before this scene. The first signs were magenta on blue, chosen because the color was distinctive and clashed with existing safety codes. The trefoil on the outhouse door is period-appropriate; the rest of the scene is not a documented episode in Einstein’s presidency.",
     sources: [
       { label: "ORAU: Origin of the Radiation Warning Symbol", url: "https://www.orau.org/health-physics-museum/articles/radiation-warning-symbol.html" }
     ]
@@ -3921,7 +3871,7 @@ const ENDINGS = {
     ]
   },
   prophet: {
-    kicker: "THE VERDICT · THE MAN WHO WOULD NOT STOP ASKING", title: "The Prophet of Rehovot",
+    kicker: "THE VERDICT · THE MAN WHO WOULD NOT STOP ASKING", title: "The Prophet of Jerusalem",
     sub: "They did not always do what he said. They could not stop hearing it.",
     body: [
       "The presidency became a pulpit without a party, a laboratory without a budget line, a conscience with an open door. Ministers learned to ask first what Einstein would say, and then to do what they had already decided — but they asked.",
@@ -4013,7 +3963,7 @@ const LEGACY_NOTES = [
   { s: "f10", c: "d", text: "Your charter for war committed the army to restraint even in victory." },
   { s: "f10", c: "b", text: "You called the Sinai campaign a trap while the paratroopers were still in the air." },
   { s: "f11", c: "d", text: "You traded withdrawal from Gaza for an international science station in Gaza." },
-  { s: "f12", c: "d", text: "You ended your term by founding the Rehovot Roundtable, and then stepping down." },
+  { s: "f12", c: "d", text: "You ended your term by founding the Jerusalem Roundtable, and then stepping down." },
   { s: "k1", c: "d", text: "At Tel Or, the water tower kept its number and the clinic and school got their money." },
   { s: "k2", c: "d", text: "The question box at Tel Or became a radio hour and a waiting list." },
   { s: "k3", c: "d", text: "The Well of Two Sons still carries water between Tel Or and its neighbours." },
@@ -4075,12 +4025,10 @@ const LEGACY_NOTES = [
       phase: "choice",
       stats: { heart: 68, state: 56, peace: 48, wonder: 62 },
       k: { table: 50, children: 52, solidarity: 55, gate: 42 },
-      rewinds: 1,
       reframed: false,
       choice: null,
       history: [],
       unlocked: [],
-      snapshot: null,
       lastDeltas: null,
       collapsed: null,
       visited: [],
@@ -4088,7 +4036,7 @@ const LEGACY_NOTES = [
       bonusStage: null,
       bonusChoice: null,
       labChoice: null,
-      tentacle: null,
+      outhouseVisitor: null,
       quiz: { i: 0, score: 0, picked: null, answered: false },
       quizDone: false,
       startedAt: Date.now(),
@@ -4109,7 +4057,7 @@ const LEGACY_NOTES = [
     out.unlocked = Array.isArray(s.unlocked) ? s.unlocked.filter((id) => FACTS_BY_ID[id]) : [];
     out.visited = Array.isArray(s.visited) ? s.visited : [];
     out.scene = Math.max(0, Math.min(SCENES.length, Number(s.scene) || 0));
-    out.rewinds = Math.max(0, Number.isFinite(s.rewinds) ? s.rewinds : 1);
+    out.outhouseVisitor = s.outhouseVisitor || null;
     return out;
   }
 
@@ -4306,7 +4254,7 @@ const LEGACY_NOTES = [
     "BEN-GURION: “WE ARE IN TROUBLE”",
     "KIBBUTZ TEL OR BUILDS CHICKEN COOP WITH A TREFOIL ON THE DOOR",
     "TREFOIL HAS EXISTED SINCE 1946",
-    "PURPLE TENTACLE SPOTTED NEAR OUTHOUSE, 1993",
+    "STRANGE LIGHT SEEN NEAR OUTHOUSE",
     "21 TRUE-HISTORY CARDS INSIDE",
     "MIDI SCORE: FOUR ORIGINAL TRACKS"
   ];
@@ -4333,15 +4281,14 @@ const LEGACY_NOTES = [
     const tick = TICKER.map((t) => `<span class="tick-item">${t}</span><span class="tick-star">✦</span>`).join("");
     const savedLine = save
       ? `Saved term: <b>${titleSaveLabel(save)}</b> · Archive <b>${(save.unlocked || []).length}/${TOTAL_FACTS}</b>. <button class="link-btn" data-action="archive">Read the archive</button>`
-      : `More than 22,000 words of alternate history, true facts and one chicken coop — comfortably an evening’s play (about 1–2 hours), all in one HTML file. Autosaves between chapters.`;
+      : `Alternate history, true facts and one chicken coop, all in one HTML file. Autosaves between chapters.`;
 
     titleRoot.innerHTML = `
       <div class="title-screen">
         <header class="masthead">
-          <div class="mast-left"><span>VOL. I · NO. 2</span><span>REHOVOT · 1952</span></div>
+          <div class="mast-left"><span>VOL. I · NO. 2</span><span>JERUSALEM · 1952</span></div>
           <div class="mast-title">THE SECOND PRESIDENT</div>
           <div class="mast-right">
-            <span class="mast-price">PRICE: ONE TRUE FACT</span>
             <button class="mast-link" data-action="music" title="Open the MIDI player">${icon("music")} MIDI</button>
             <button class="mast-link" data-action="sound" title="Toggle all sound">${icon(ui.soundOn ? "volume" : "mute")} SOUND ${ui.soundOn ? "ON" : "OFF"}</button>
           </div>
@@ -4352,14 +4299,13 @@ const LEGACY_NOTES = [
             <div class="kicker-row">
               <span class="kicker-tag red">AN ALTERNATE HISTORY</span>
               <span class="kicker-tag">THE HTML GAME</span>
-              <span class="kicker-tag outline">${icon("trefoil")} 1946 → 1993</span>
             </div>
             <h1 class="title-logo"><span class="tl-einstein">EINSTEIN</span><span class="tl-year">1952</span></h1>
             <p class="title-tagline">The Second President</p>
             <p class="title-lede">Chaim Weizmann is dead. David Ben-Gurion has sent the letter to Princeton. This time, the answer is <em>yes</em>.</p>
-            <p class="title-body">A physically improbable presidency in twelve state files and seven Sabbaths at Kibbutz Tel Or — thirty field notes, a chicken coop with a trefoil on its door, and an evening meeting each time the bell rings. Answer the letters. Keep your heart beating. Change the frame of reference. Learn what really happened. Meet the chickens.</p>
+            <p class="title-body">A presidency in twelve state files and seven Sabbaths at Kibbutz Tel Or — thirty field notes, a chicken coop with a trefoil on its door, and an evening meeting each time the bell rings. Answer the letters. Change the frame. Meet the chickens.</p>
             <div class="feature-chips">
-              <span>19 chapters</span><span>7 kibbutz Sabbaths</span><span>30 field notes</span><span>21 true-history cards</span><span>4 original MIDI tracks</span><span>1 tentacle (1993)</span>
+              <span>19 chapters</span><span>7 kibbutz Sabbaths</span><span>30 field notes</span><span>21 true-history cards</span><span>4 original MIDI tracks</span>
             </div>
             <div class="title-actions">
               <button class="btn btn-primary btn-big" data-action="${primaryAction}">${primaryLabel} ${icon("arrow")}</button>
@@ -4376,7 +4322,7 @@ const LEGACY_NOTES = [
             </div>
             <div class="poster-caption">
               <span>FIG. 1 — THE PRESIDENT, UNLIKELY.</span>
-              <span>Ink, halftone and wishful thinking.</span>
+              <span>Ink and halftone.</span>
             </div>
           </div>
         </main>
@@ -4385,20 +4331,12 @@ const LEGACY_NOTES = [
 
         <footer class="title-foot">
           <span>An alternate-history game · dialogue imagined, history sourced in the Archive</span>
-          <span>${icon("trefoil")} The trefoil has existed since 1946. The tentacle is from 1993. Keep up.</span>
+          <span>${icon("trefoil")} The trefoil has existed since 1946.</span>
         </footer>
       </div>`;
   }
 
   /* ============================== GAME UI ============================== */
-  function statCell(key, val) {
-    const m = META[key];
-    return `<div class="stat ${val <= 15 ? "critical" : ""}" title="${m.desc}">
-      <div class="stat-head"><span class="stat-name">${icon(m.icon)} ${m.label}</span><b class="stat-val">${val}</b></div>
-      <div class="stat-track"><i style="width:${val}%;background:var(--c-${key})"></i></div>
-    </div>`;
-  }
-
   function renderHeader() {
     const st = ui.state;
     let progLabel, dateLabel;
@@ -4419,7 +4357,7 @@ const LEGACY_NOTES = [
           <div class="brand-seal" aria-hidden="true">${icon("trefoil")}</div>
           <div>
             <div class="brand-title">THE SECOND PRESIDENT</div>
-            <div class="brand-sub">OFFICE OF ALBERT EINSTEIN · REHOVOT</div>
+            <div class="brand-sub">OFFICE OF ALBERT EINSTEIN · JERUSALEM</div>
           </div>
         </div>
         <div class="progress">
@@ -4433,11 +4371,7 @@ const LEGACY_NOTES = [
           <button class="chip-btn" data-action="help" title="How to play">?</button>
           <button class="chip-btn danger" data-action="restart-ask" title="Start a new term">↺</button>
         </div>
-      </header>
-      <div class="statbar">
-        ${MAIN_KEYS.map((k) => statCell(k, st.stats[k])).join("")}
-        <div class="rewind-pill ${st.rewinds ? "" : "spent"}" title="The Relativity Clause lets you rewind one decision, once per term.">${icon("rewind")} RELATIVITY CLAUSE <b>${st.rewinds ? "×" + st.rewinds : "USED"}</b></div>
-      </div>`;
+      </header>`;
   }
 
   function renderLeft() {
@@ -4447,14 +4381,6 @@ const LEGACY_NOTES = [
         <div class="kbar-head"><span>${icon(KMETA[k].icon)} ${KMETA[k].label}</span><b>${st.k[k]}</b></div>
         <div class="kbar-track"><i style="width:${st.k[k]}%;background:var(--c-${k})"></i></div>
       </div>`).join("");
-    const recent = st.history.slice(-5).reverse();
-    const histHtml = recent.length ? recent.map((h) => {
-      const sc = SCENE_BY_ID[h.s];
-      if (!sc) return "";
-      const opt = (sc.kind === "file" ? sc.options : sc.meeting.options).find((o) => o.id === h.c);
-      return `<li><span class="hist-tag">${sc.kind === "file" ? "FILE " + pad2(sc.fileNo) : "TEL OR " + sc.visitNo}</span><span class="hist-title">${opt ? opt.title : ""}</span></li>`;
-    }).join("") : `<li class="empty">No decisions filed yet. The desk is very tidy.</li>`;
-
     return `
       <div class="panel">
         <h3>${icon("wonder")} THE FIELD</h3>
@@ -4466,10 +4392,7 @@ const LEGACY_NOTES = [
         ${kbars}
         <p class="panel-note">${visits ? `Sabbaths kept: ${visits} of 7. The Galilee is keeping count.` : "Seven Sabbaths await in the Galilee. Bring work clothes."}</p>
       </div>
-      <div class="panel">
-        <h3>${icon("rewind")} THE RED THREAD</h3>
-        <ul class="hist-list">${histHtml}</ul>
-      </div>`;
+      `;
   }
 
   function renderRight() {
@@ -4570,7 +4493,7 @@ const LEGACY_NOTES = [
       wonder: "The presidency has become a decoration. There is nothing left to say."
     }[collapsed] : "";
     const headNo = isMeeting ? `KIBBUTZ TEL OR · EVENING MEETING · ${pad2(kscene.visitNo)} / 07` : `PRESIDENTIAL BRIEF · No. ${pad2(ev.fileNo)} / 12`;
-    const stamp = `<div class="stamp" aria-hidden="true"><span>DECISION</span><strong>FILED</strong><span>${isMeeting ? "TEL OR" : "REHOVOT"}</span></div>`;
+    const stamp = `<div class="stamp" aria-hidden="true"><span>DECISION</span><strong>FILED</strong><span>${isMeeting ? "TEL OR" : "JERUSALEM"}</span></div>`;
 
     return `<article class="dossier outcome">
         ${stamp}
@@ -4580,7 +4503,7 @@ const LEGACY_NOTES = [
           <h2 class="chosen-title">${choice.title}</h2>
         </div>
         <div class="body outcome-body">${choice.outcome.map((p) => `<p>${p}</p>`).join("")}</div>
-        ${collapsed ? `<div class="alert-card danger"><b>${icon("heart")} THE TERM IS ENDING.</b> ${collapseCopy}${st.rewinds ? " You may still use the Relativity Clause to rewind this decision." : ""}</div>` : ""}
+        ${collapsed ? `<div class="alert-card danger"><b>${icon("heart")} THE TERM IS ENDING.</b> ${collapseCopy}</div>` : ""}
         <div class="outcome-block">
           <div class="block-label">WHAT MOVED</div>
           <div class="fx-deltas">${fxDeltas(st.lastDeltas) || `<span class="muted">Nothing measurable moved.</span>`}</div>
@@ -4595,7 +4518,6 @@ const LEGACY_NOTES = [
         </div>
         ${renderFactCard(ev.fact, { outcome: true, extraClass: "after" })}
         <div class="outcome-actions">
-          ${st.rewinds > 0 && st.snapshot ? `<button class="btn btn-ghost rewind-btn" data-action="rewind" title="Return to the moment before this decision. Once per term.">${icon("rewind")} REWIND THIS FRAME <span class="pill">${st.rewinds} LEFT</span></button>` : ""}
           <button class="btn btn-primary btn-big" data-action="next" data-keynext="1">${nextLabel} ${icon("arrow")}</button>
         </div>
       </article>`;
@@ -4639,7 +4561,7 @@ const LEGACY_NOTES = [
           </div>
           <button class="btn btn-amber bell-btn" data-action="ring-bell" ${ready ? "" : "disabled"} data-keynext="${ready ? "1" : ""}">${icon("bell")} ${bellLabel}</button>
         </div>
-        <p class="comic-footnote">${icon("info")} <b>Beneath a Galilee Sky.</b> A deliberate splash of comic-book ink and rust: thick outlines, bad weather, a small orange sun, power lines, and a chicken coop with a trefoil on the door. The history inside is real; the chickens are fictional.</p>
+        <p class="comic-footnote">${icon("info")} <b>Beneath a Galilee Sky.</b> Comic-book ink, rust, bad weather, power lines, and a chicken coop with a trefoil on the door.</p>
       </div>`;
   }
 
@@ -4664,11 +4586,11 @@ const LEGACY_NOTES = [
             <h2>${h.title}</h2>
             ${h.body.map((p) => `<p>${p}</p>`).join("")}
             <div class="fx-deltas">${fxDeltas(st.lastDeltas) || `<span class="muted">Nothing measurable moved.</span>`}</div>
-            ${collapsed ? `<div class="alert-card danger"><b>${icon("heart")} THE TERM IS ENDING.</b> This visit has pushed one of your dimensions to zero. There is no rewinding a field note — face the verdict.</div>` : ""}
+            ${collapsed ? `<div class="alert-card danger"><b>${icon("heart")} THE TERM IS ENDING.</b> This visit has pushed one of your dimensions to zero. Face the verdict.</div>` : ""}
             <button class="btn btn-amber" data-action="hotspot-next" data-keynext="1">${collapsed ? "FACE THE VERDICT" : "BACK TO THE YARD"} ${icon("arrow")}</button>
           </div>
         </div>
-        <p class="comic-footnote">${icon("info")} Field notes do not count as decisions and cannot be rewound. They do feed the two of you: the President and the kibbutz.</p>
+        <p class="comic-footnote">${icon("info")} Field notes feed both the President and the kibbutz.</p>
       </div>`;
   }
 
@@ -4676,9 +4598,9 @@ const LEGACY_NOTES = [
     const st = ui.state;
     const h = sc.hotspots.find((x) => x.id === st.hotspot);
     if (!h || !h.options) return renderHub(sc);
-    const isTentacle = h.special === "tentacle";
-    const art = isTentacle
-      ? `<div class="tentacle-wrap">${TENTACLE_ART}<div class="adv-verbs"><span>PUSH</span><span>PULL</span><span>TALK TO</span><span>USE</span><span>GIVE</span><span class="verb-note">a 1993 interface, in 1954</span></div></div>`
+    const isOuthouse = h.special === "outhouse";
+    const art = isOuthouse
+      ? `<div class="outhouse-wrap">${OUTHOUSE_ART}<div class="adv-verbs"><span>PUSH</span><span>PULL</span><span>TALK TO</span><span>USE</span><span>GIVE</span><span class="verb-note">an interface from elsewhere</span></div></div>`
       : `<div class="lab-art"><span class="art-halftone" aria-hidden="true"></span>${icon("flask", "big-ico")}${icon("trefoil", "big-trefoil")}<small>THE OLD CHICKEN COOP · EST. 1954 · POULTRY DEPT.</small></div>`;
     const captions = h.caption.map((c) => `<div class="caption inline-cap">${c}</div>`).join("");
 
@@ -4687,12 +4609,12 @@ const LEGACY_NOTES = [
       if (!opt) return renderHub(sc);
       const fact = FACTS_BY_ID[h.special === "lab" ? "lab" : "trefoil"];
       return `<div class="chapter-head">
-          <div class="chapter-line"><span class="kicker-chip">${isTentacle ? "BONUS INTERLUDE · 1993" : "BONUS FACT · THE CHICKEN COOP"}</span><span class="chapter-title">${h.title}</span></div>
+          <div class="chapter-line"><span class="kicker-chip">${isOuthouse ? "BONUS INTERLUDE" : "BONUS FACT · THE CHICKEN COOP"}</span><span class="chapter-title">${h.title}</span></div>
         </div>
-        <div class="comic-panel bonus-panel ${isTentacle ? "tentacle-panel" : "lab-panel"}">
+        <div class="comic-panel bonus-panel ${isOuthouse ? "outhouse-panel" : "lab-panel"}">
           <div class="bonus-art-col">${art}</div>
           <div class="bonus-text-col">
-            <div class="field-kicker">${isTentacle ? "A CAMEO FROM THE WRONG DECADE" : "BONUS FIELD NOTE · DOES NOT COUNT TOWARD YOUR TWO"}</div>
+            <div class="field-kicker">${isOuthouse ? "THE OUTHOUSE · BEYOND THE FISH POND" : "BONUS FIELD NOTE · DOES NOT COUNT TOWARD YOUR TWO"}</div>
             <h2>${opt.title}</h2>
             ${opt.outcome.map((p) => `<p>${p}</p>`).join("")}
             <div class="fx-deltas">${fxDeltas(st.lastDeltas)}</div>
@@ -4700,12 +4622,12 @@ const LEGACY_NOTES = [
             <button class="btn btn-amber" data-action="back-hub" data-keynext="1">BACK TO THE YARD ${icon("arrow")}</button>
           </div>
         </div>
-        <p class="comic-footnote">${icon("info")} ${isTentacle ? "The trefoil is period-appropriate (1946). The tentacle is from 1993. It does not count as one of your two visits, and it cannot be rewound — time travel is hard enough already." : "The bonus lab pin does not count toward your two visits. The science is real; the coop is fiction."}</p>`;
+        <p class="comic-footnote">${icon("info")} ${isOuthouse ? "This bonus stop does not count toward your two visits." : "The bonus lab pin does not count toward your two visits."}</p>`;
     }
 
     const opts = h.options.map((o, i) => {
       const letter = ["A", "B", "C", "D"][i] || "?";
-      return `<button class="option ${isTentacle ? "tentacle-option" : ""}" data-action="bonus-choose" data-id="${o.id}" data-option-index="${i}">
+      return `<button class="option ${isOuthouse ? "outhouse-option" : ""}" data-action="bonus-choose" data-id="${o.id}" data-option-index="${i}">
           <span class="opt-letter">${letter}</span>
           <span class="opt-body">
             <span class="opt-top"><span class="opt-kind">${o.label}</span><span class="frame-tag">BONUS</span></span>
@@ -4717,22 +4639,22 @@ const LEGACY_NOTES = [
     }).join("");
 
     return `<div class="chapter-head">
-        <div class="chapter-line"><span class="kicker-chip">${isTentacle ? "BONUS INTERLUDE · 1993" : "BONUS FACT · ATOMIC LAB"}</span><span class="chapter-title">${h.title}</span></div>
+        <div class="chapter-line"><span class="kicker-chip">${isOuthouse ? "BONUS INTERLUDE" : "BONUS FACT · ATOMIC LAB"}</span><span class="chapter-title">${h.title}</span></div>
       </div>
-      <div class="comic-panel bonus-panel ${isTentacle ? "tentacle-panel" : "lab-panel"}">
+      <div class="comic-panel bonus-panel ${isOuthouse ? "outhouse-panel" : "lab-panel"}">
         <div class="bonus-panels">
           <div class="bonus-captions">${captions}</div>
           <div class="bonus-art-col">${art}</div>
           <div class="bonus-text-col">
-            <div class="field-kicker">${isTentacle ? "OUTHOUSE · BEYOND THE FISH POND · LATE" : "THE OLD CHICKEN COOP · 2:15 P.M."}</div>
+            <div class="field-kicker">${isOuthouse ? "OUTHOUSE · BEYOND THE FISH POND · LATE" : "THE OLD CHICKEN COOP · 2:15 P.M."}</div>
             <h2>${h.title}</h2>
             ${h.intro.map((p) => `<p>${p}</p>`).join("")}
-            <p class="bonus-caveat">${icon("info")} Bonus stop: it does not count toward your two visits, and it cannot be rewound. Reply carefully.</p>
+            <p class="bonus-caveat">${icon("info")} Bonus stop: it does not count toward your two visits.</p>
           </div>
         </div>
         <div class="options bonus-options">${opts}</div>
       </div>
-      <p class="comic-footnote">${icon("info")} ${isTentacle ? "The trefoil has existed since 1946, which makes this cameo technically period-appropriate. The 1993 tentacle is an affectionate fan visit." : "Radioisotopes are real; the chicken coop laboratory is fiction. Choosing a sample unlocks a bonus true-history card."}</p>`;
+      <p class="comic-footnote">${icon("info")} ${isOuthouse ? "The door is best left to its own devices." : "Choosing a sample unlocks a bonus true-history card."}</p>`;
   }
 
   function renderQuiz() {
@@ -4761,7 +4683,7 @@ const LEGACY_NOTES = [
     return `<article class="dossier quiz">
         <div class="dossier-topline"><span class="file-no">THE OPEN-BOOK VIVA · QUESTION ${pad2(qz.i + 1)} / ${total}</span><span class="dossier-date">THE HISTORICAL RECORD · NOVEMBER 1957</span></div>
         <div class="quiz-progress">${pips}<span class="quiz-score">SCORE <b>${qz.score}</b> / ${total}</span></div>
-        <p class="deck">One last examination before the verdict — of the <em>real</em> history, not the alternate one. You may consult the Archive at any time (button above). Historians do.</p>
+        <p class="deck">One last examination before the verdict. You may consult the Archive at any time.</p>
         <h2 class="quiz-question">${q.q}</h2>
         <div class="quiz-opts">${opts}</div>
         ${explanation}
@@ -4775,11 +4697,11 @@ const LEGACY_NOTES = [
 
   function renderStinger(mode) {
     const copy = mode === "a"
-      ? "Somewhere in 1993, a purple tentacle still owes you a favour. It has not forgotten. There is a postcard on your desk from a town that will not be founded for forty years; the stamp is a trefoil."
+      ? "Somewhere beyond the fish pond, the visitor still owes you a favour. There is a postcard on your desk from a town that will not be founded for forty years; the stamp is a trefoil."
       : mode === "b"
-        ? "The purple tentacle went home with a jar of pickles and a story about an old physicist who asked too many questions. In 1993, it tells the story at parties. Nobody believes the part about the fish pond."
-        : "The trefoil on the outhouse door remains. Occasionally it glows. The government has classified it as “irrigation.” In 1993, a purple tentacle tells its therapist that it was once impounded by the President of Israel. The therapist says that sounds like a rich fantasy.";
-    return `<div class="stinger">${TENTACLE_STINGER}<div><div class="stinger-kicker">${icon("trefoil")} AFTER-CREDITS STINGER · 1993</div><p>${copy}</p><small>A fan cameo from 1993. The trefoil, at least, is period-appropriate: 1946.</small></div></div>`;
+        ? "The visitor went home with a jar of pickles and a story about an old physicist who asked too many questions. Nobody believes the part about the fish pond."
+        : "The trefoil on the outhouse door remains. Occasionally it glows. The government has classified it as “irrigation.” The visitor tells its therapist that it was once impounded by the President of Israel. The therapist says that sounds like a rich fantasy.";
+    return `<div class="stinger">${OUTHOUSE_STINGER}<div><div class="stinger-kicker">${icon("trefoil")} AFTER-CREDITS STINGER</div><p>${copy}</p></div></div>`;
   }
 
   function renderVerdict() {
@@ -4795,7 +4717,7 @@ const LEGACY_NOTES = [
     const realLink = `<div class="sources"><a href="https://www.history.com/articles/albert-einstein-presidency-israel" target="_blank" rel="noopener noreferrer">History.com: When Einstein Was Asked to Become President of Israel ↗</a><a href="https://www.gov.il/en/pages/ben_zvi_elections" target="_blank" rel="noopener noreferrer">Gov.il: Ben-Zvi’s election, 8 December 1952 ↗</a></div>`;
 
     return `<article class="dossier verdict">
-        <div class="dossier-topline"><span class="file-no">THE VERDICT · 1952–1957</span><span class="dossier-date">REHOVOT · AFTER THE LAST FRAME</span></div>
+        <div class="dossier-topline"><span class="file-no">THE VERDICT · 1952–1957</span><span class="dossier-date">JERUSALEM · AFTER THE LAST FRAME</span></div>
         <div class="verdict-kicker">${e.kicker}</div>
         <h2 class="verdict-title">${e.title}</h2>
         <p class="verdict-sub">${e.sub}</p>
@@ -4824,7 +4746,7 @@ const LEGACY_NOTES = [
             : `<p><b>${viva} / ${QUIZ.length}</b> correct. ${seal.line} Your archive holds <b>${archiveCount} / ${TOTAL_FACTS}</b> true-history cards.</p>`}
         </div>
 
-        ${st.tentacle ? renderStinger(st.tentacle) : ""}
+        ${st.outhouseVisitor ? renderStinger(st.outhouseVisitor) : ""}
 
         <div class="verdict-real">
           <div class="fact-head"><span class="fact-tag">${icon("book")} THE REAL HISTORY</span><span class="fact-num">${archiveCount} / ${TOTAL_FACTS} CARDS COLLECTED</span></div>
@@ -4836,7 +4758,7 @@ const LEGACY_NOTES = [
           <button class="btn btn-primary btn-big" data-action="new-term">BEGIN A NEW TERM</button>
           <button class="btn btn-ghost btn-big" data-action="archive">${icon("book")} OPEN THE ARCHIVE</button>
         </div>
-        <p class="fineprint">A work of alternate-history fiction. Dialogue and inner lives are imagined; historical facts are sourced in the Archive. The purple visitor is an affectionate fan cameo. MIDI score: four original loops composed for this game, embedded as Standard MIDI Files and synthesized live in your browser.</p>
+        <p class="fineprint">Historical facts are sourced in the Archive. The score has four original MIDI loops.</p>
       </article>`;
   }
 
@@ -4933,8 +4855,6 @@ const LEGACY_NOTES = [
           <p><b>Heart</b> (body and spirit), <b>State</b> (confidence of the government, Knesset and army), <b>Peace</b> (calm on the borders) and <b>Wonder</b> (public imagination and moral authority). Choices move them. If any reaches zero, your term ends early. Arrows on the buttons show direction, not size; exact changes appear after you decide.</p>
           <h4>Change the frame of reference</h4>
           <p>On every file and evening meeting you may click <b>Change the Frame of Reference</b> once. It reveals a second angle on the problem and opens a fourth response marked <b>Frame 2</b>. Frame 2 options are usually subtler and stronger, but they are not free.</p>
-          <h4>The Relativity Clause</h4>
-          <p>Once per term you may <b>rewind</b> a decision after reading its outcome and try a different response. Your true-history cards stay learned. Field notes, bonus stops and the viva cannot be rewound.</p>
           <h4>Kibbutz Tel Or</h4>
           <p>Sabbaths are explored in two steps. First, click <b>two</b> places in the yard: each gives a short vignette and small changes to both the President and one of the kibbutz’s four values (<b>Table, Children, Solidarity, Open Gate</b>). Then ring the evening bell for a full decision with the members. On the fourth Sabbath, two glowing <b>BONUS</b> pins appear; they do not count toward your two places.</p>
           <h4>True-history cards</h4>
@@ -4942,11 +4862,11 @@ const LEGACY_NOTES = [
           <h4>The Open-Book Viva</h4>
           <p>After the last file, a ten-question examination on the real history. It is open-book: open the Archive whenever you like. A score of 8 or more is a condition for the game’s best ending, <em>The Unified Field</em>.</p>
           <h4>Sound &amp; MIDI</h4>
-          <p>The score is four original loops embedded as real Standard MIDI Files and synthesized live in your browser. Click <b>MIDI</b> to pause, change volume, or download the current <code>.mid</code>. Click <b>Sound</b> to mute everything. (Browsers require one click before audio can begin.)</p>
+          <p>The score has four original MIDI loops. Click <b>MIDI</b> to pause, change volume, or download the current track. Click <b>Sound</b> to mute everything.</p>
           <h4>Keys</h4>
           <p><kbd>1</kbd>–<kbd>4</kbd> choose a response · <kbd>R</kbd> change the frame · <kbd>Enter</kbd> continue · <kbd>A</kbd> archive · <kbd>M</kbd> mute/unmute · <kbd>Esc</kbd> close.</p>
           <h4>History and fiction</h4>
-          <p>This is alternate history. Real people appear as characters; their dialogue and inner lives are imagined. Real events are summarised on the cards with links to sources. Kibbutz Tel Or is fictional; kibbutz life, the ma’abarot, Qibya, Dimona, the Lavon Affair and the 1953 Education Law are not. The purple tentacle is a fan cameo from 1993. The trefoil has existed since 1946.</p>
+          <p>This is alternate history. Real people appear as characters; their dialogue and inner lives are imagined. Real events are summarised on the cards with links to sources. Kibbutz Tel Or is fictional; kibbutz life, the ma’abarot, Qibya, Dimona, the Lavon Affair and the 1953 Education Law are not.</p>
         </div>
         <div class="modal-actions"><button class="btn btn-primary" data-action="close-modal">BACK TO THE TERM</button></div>
       </div>`;
@@ -5017,7 +4937,7 @@ const LEGACY_NOTES = [
         <div class="music-head"><span class="file-no">${icon("music")} ORIGINAL MIDI SCORE</span><button class="modal-close small" data-action="music-close" aria-label="Close MIDI player">${icon("close")}</button></div>
         <div class="music-now">
           <div class="eq ${playing ? "on" : ""}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div><div class="music-track">${meta.name}</div><div class="music-sub">${meta.bpm} BPM · ${Math.round(meta.duration)}s loop · ${key}.mid · Standard MIDI File</div></div>
+          <div><div class="music-track">${meta.name}</div><div class="music-sub">${meta.bpm} BPM · ${Math.round(meta.duration)}s loop · ${key}.mid</div></div>
         </div>
         <div class="music-controls">
           <button class="btn btn-ghost" data-action="music-pause">${icon(paused ? "play" : "pause")} ${paused ? "PLAY MUSIC" : "PAUSE MUSIC"}</button>
@@ -5025,7 +4945,7 @@ const LEGACY_NOTES = [
         </div>
         <label class="vol-row" for="music-vol"><span>VOLUME</span><input id="music-vol" type="range" min="0" max="100" value="${Math.round(ui.vol * 100)}"></label>
         <button class="btn btn-amber" data-action="music-download">${icon("download")} SAVE ${key}.mid</button>
-        <p class="music-note">Real Standard MIDI Files are embedded in this page. The browser parses them and synthesizes every note live with Web Audio — no samples, no network. Tracks change with the scene.</p>
+        <p class="music-note">Four original loops follow the term. Tracks change with the scene.</p>
         <div class="music-tracks">${tracks}</div>
       </div>`;
   }
@@ -5047,7 +4967,6 @@ const LEGACY_NOTES = [
     const sc = currentScene();
     st.reframed = false;
     st.choice = null;
-    st.snapshot = null;
     st.lastDeltas = null;
     st.visited = [];
     st.hotspot = null;
@@ -5075,10 +4994,6 @@ const LEGACY_NOTES = [
     const opt = ev.options.find((o) => o.id === id);
     if (!opt) return;
     if (opt.frame === 2 && !st.reframed) return;
-    st.snapshot = {
-      stats: clone(st.stats), k: clone(st.k), history: clone(st.history), unlocked: clone(st.unlocked),
-      rewinds: st.rewinds, collapsed: null, phaseOnRewind: expectedPhase
-    };
     applyFx(opt.fx);
     st.history.push({ s: sc.id, c: opt.id });
     st.choice = opt.id;
@@ -5095,36 +5010,12 @@ const LEGACY_NOTES = [
     }
   }
 
-  function doRewind() {
-    const st = ui.state;
-    if (!st || !st.snapshot || st.rewinds <= 0) return;
-    const snap = st.snapshot;
-    const keepUnlocked = clone(st.unlocked);
-    st.stats = clampStats(snap.stats);
-    st.k = clampStats(snap.k);
-    st.history = clone(snap.history);
-    st.rewinds = Math.max(0, snap.rewinds - 1);
-    st.collapsed = null;
-    st.snapshot = null;
-    st.reframed = false;
-    st.choice = null;
-    st.lastDeltas = null;
-    st.unlocked = keepUnlocked;
-    st.phase = snap.phaseOnRewind || "choice";
-    saveState();
-    syncMusic();
-    MidiAudio.sfx("rewind");
-    renderGameRoot();
-    showToast("The frame rewinds. Choose again — the true-history card stays learned.", "rewind");
-  }
-
   function enterEarlyVerdict() {
     const st = ui.state;
     st.scene = SCENES.length;
     st.phase = "verdict";
     st.quizDone = false;
     st.finishedAt = Date.now();
-    st.snapshot = null;
     st.choice = null;
     st.lastDeltas = null;
     st.visited = [];
@@ -5134,7 +5025,7 @@ const LEGACY_NOTES = [
     syncMusic();
     MidiAudio.sfx("bell");
     renderGameRoot();
-    if (st.collapsed) showToast("The term has ended early. The verdict is ready.", "rewind");
+    if (st.collapsed) showToast("The term has ended early. The verdict is ready.", "seal");
   }
 
   function enterQuiz() {
@@ -5143,7 +5034,6 @@ const LEGACY_NOTES = [
     st.phase = "quiz";
     st.quiz = { i: 0, score: 0, picked: null, answered: false };
     st.quizDone = false;
-    st.snapshot = null;
     st.choice = null;
     st.lastDeltas = null;
     st.visited = [];
@@ -5196,7 +5086,7 @@ const LEGACY_NOTES = [
       st.bonusChoice = null;
       st.lastDeltas = null;
       saveState();
-      MidiAudio.sfx(h.special === "tentacle" ? "gloop" : "click");
+      MidiAudio.sfx(h.special === "outhouse" ? "gloop" : "click");
       renderGameRoot();
       return;
     }
@@ -5222,11 +5112,11 @@ const LEGACY_NOTES = [
     st.bonusChoice = id;
     st.bonusStage = "outcome";
     if (h.special === "lab") st.labChoice = id;
-    if (h.special === "tentacle") st.tentacle = id;
+    if (h.special === "outhouse") st.outhouseVisitor = id;
     const factId = h.special === "lab" ? "lab" : "trefoil";
     const newly = unlockFact(factId);
     saveState();
-    MidiAudio.sfx(h.special === "tentacle" ? "gloop" : "chime");
+    MidiAudio.sfx(h.special === "outhouse" ? "gloop" : "chime");
     renderGameRoot();
     if (newly) {
       showToast(`Bonus fact unlocked · ${FACTS_BY_ID[factId].title}`, "fact");
@@ -5241,7 +5131,6 @@ const LEGACY_NOTES = [
     if (done < 2) return;
     st.phase = "meeting";
     st.reframed = false;
-    st.snapshot = null;
     st.choice = null;
     st.lastDeltas = null;
     saveState();
@@ -5331,7 +5220,7 @@ const LEGACY_NOTES = [
       case "music-download": {
         const key = MidiAudio.currentTrack() || (ui.screen === "game" ? musicForState() : "title");
         MidiAudio.downloadTrack(key);
-        showToast(`Saved ${key}.mid — a real Standard MIDI File.`, "fact");
+        showToast(`Saved ${key}.mid.`, "fact");
         break;
       }
       case "reframe": {
@@ -5348,7 +5237,6 @@ const LEGACY_NOTES = [
         break;
       }
       case "choose": chooseOption(el.dataset.id); break;
-      case "rewind": doRewind(); break;
       case "next": doNext(); break;
       case "hotspot": openHotspot(el.dataset.id); break;
       case "bonus-choose": chooseBonus(el.dataset.id); break;

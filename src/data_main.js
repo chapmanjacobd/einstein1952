@@ -275,7 +275,7 @@ const MAIN_FILES = [
 
   {
     kind: "file", id: "f5", fileNo: 5, act: "ACT II — THE TIGHTROPE", actShort: "II",
-    title: "The Atom", dateline: "DECEMBER 1953 · TEL AVIV AND REHOVOT", place: "The President’s Residence, Rehovot",
+    title: "The Atom", dateline: "DECEMBER 1953 · TEL AVIV AND JERUSALEM", place: "The President’s Residence, Jerusalem",
     deck: "Eisenhower has just proposed Atoms for Peace. In a closed room in Tel Aviv, a small group has a much less peaceful question for you.",
     body: [
       "On 8 December 1953, President Eisenhower told the UN General Assembly that the atom need not be only a sword. He proposed pooling fissile material for peaceful use and creating an international atomic agency. The world applauded. Here, a small circle of officials and scientists has read the speech and drawn a different conclusion: if the Arabs will someday have the bomb, Israel must have one first — or at least the reactor that could make one.",
@@ -343,7 +343,7 @@ const MAIN_FILES = [
 
   {
     kind: "file", id: "f6", fileNo: 6, act: "ACT II — THE TIGHTROPE", actShort: "II",
-    title: "The Affair", dateline: "JULY 1954 · TEL AVIV", place: "The President’s Residence, Rehovot",
+    title: "The Affair", dateline: "JULY 1954 · TEL AVIV", place: "The President’s Residence, Jerusalem",
     deck: "Bombs have gone off in Cairo — at British and American targets. The trail runs back to Israeli intelligence, and the file is now on your desk.",
     body: [
       "On 2 July, bombs exploded in Cairo and Alexandria at American and British cultural centres and cinemas; two weeks later, more devices followed. Nobody was killed by the bombs. Egyptian police arrested eleven Egyptian Jews, and two more operatives died in custody. The trail soon ran back to Israeli military intelligence and a covert operation code-named Susannah: a false-flag scheme meant to poison Egypt’s relations with the West and keep British troops by the Suez Canal.",
@@ -477,7 +477,7 @@ const MAIN_FILES = [
 
   {
     kind: "file", id: "f8", fileNo: 8, act: "ACT II — THE TIGHTROPE", actShort: "II",
-    title: "The Heart", dateline: "APRIL 1955 · REHOVOT", place: "The President’s Residence, Rehovot",
+    title: "The Heart", dateline: "APRIL 1955 · JERUSALEM", place: "The President’s Residence, Jerusalem",
     deck: "In real history, Albert Einstein died on 18 April 1955. In this one, the date is four days away and his body has sent a bill.",
     body: [
       "The pain wakes you at three in the morning, a hard fist under the ribs. In 1948 a surgeon in New York repaired an aneurysm in your abdominal aorta; now the doctors say the old repair is bulging again and one more push could rupture it. They prescribe complete rest. No stairs, no briefs, no long speeches, no lifting so much as a suitcase of mail.",
@@ -488,7 +488,7 @@ const MAIN_FILES = [
     advice: "You are not a machine, Albert. Even the universe rests on the seventh day. If you will not do it for yourself, do it for the people who still need you alive.",
     fact: {
       id: "f8", tag: "TRUE HISTORY", title: "Einstein’s real heart — and the last signature",
-      body: "In 1948 Einstein underwent surgery for an abdominal aortic aneurysm. On 18 April 1955, at the age of 76, he died at Princeton Hospital after the aneurysm ruptured; he had refused further surgery. On 11 April 1955 he had signed the Russell–Einstein Manifesto with Bertrand Russell and nine other scientists, warning that a nuclear war could destroy humanity. It was released on 9 July 1955, after his death. In this alternate timeline, the President rests — and 18 April passes quietly at Rehovot.",
+      body: "In 1948 Einstein underwent surgery for an abdominal aortic aneurysm. On 18 April 1955, at the age of 76, he died at Princeton Hospital after the aneurysm ruptured; he had refused further surgery. On 11 April 1955 he had signed the Russell–Einstein Manifesto with Bertrand Russell and nine other scientists, warning that a nuclear war could destroy humanity. It was released on 9 July 1955, after his death. In this alternate timeline, the President rests — and 18 April passes quietly in Jerusalem.",
       sources: [
         { label: "Columbia Surgery: The surgery that saved Einstein", url: "https://columbiasurgery.org/news/2015/08/27/history-medicine-ingenious-surgery-saved-world-s-smartest-man" },
         { label: "Atomic Heritage Foundation: Russell–Einstein Manifesto", url: "https://ahf.nuclearmuseum.org/ahf/key-documents/russell-einstein-manifesto/" }
@@ -748,7 +748,7 @@ const MAIN_FILES = [
 
   {
     kind: "file", id: "f12", fileNo: 12, act: "ACT III — THE LONG SHADOW", actShort: "III",
-    title: "The Last Frame", dateline: "NOVEMBER 1957 · REHOVOT", place: "The President’s Residence, Rehovot",
+    title: "The Last Frame", dateline: "NOVEMBER 1957 · JERUSALEM", place: "The President’s Residence, Jerusalem",
     deck: "Five years since the oath. The Knesset will give you another term if you want it. Outside, a photographer waits.",
     body: [
       "November 1957. Five years since you stood in the Knesset and asked to be heard. Israel’s population has passed two million; the ma’abarot are slowly giving way to housing estates; the Sinai is behind us; the Open Notebook has a waiting list; a hand-painted question box at Tel Or is filled twice a week. The Presidency has become something the founders did not quite plan for: a laboratory of reasons.",
@@ -801,15 +801,15 @@ const MAIN_FILES = [
         headline: "EINSTEIN RESIGNS; SAILS FROM HAIFA: “THE REST BELONGS TO THE SEA”"
       },
       {
-        id: "d", kind: "THE UNIFIED FIELD", title: "The Rehovot Roundtable", frame: 2,
-        text: "Do not choose between the desk and the world. Convene a permanent Rehovot Roundtable — scientists, teachers, kibbutzniks, Arab and Jewish students — to work on water, disarmament and the question box. Then step down and let it outlive you.",
+        id: "d", kind: "THE UNIFIED FIELD", title: "The Jerusalem Roundtable", frame: 2,
+        text: "Do not choose between the desk and the world. Convene a permanent Jerusalem Roundtable — scientists, teachers, kibbutzniks, Arab and Jewish students — to work on water, disarmament and the question box. Then step down and let it outlive you.",
         fx: { wonder: 9, peace: 4, heart: 2, state: 1 },
         outcome: [
           "The first Roundtable meets in December in a converted citrus packing house: physicists and farmers, a Danish hydrologist, a Jaffa teacher, an Arab engineer from Nazareth, four kibbutzniks from Tel Or, and a nine-year-old named Miriam who is invited to ask the opening question. You open with her letter. “A term is a period of time,” you say. “This is ours.”",
           "Then you do the hardest thing a famous man can do: you step down. The Roundtable is endowed, chartered, and given the right to publish whatever it finds. The Knesset grumbles; the newspapers mourn; Ben-Gurion calls it “the only committee you ever joined that can survive you.” You go back to sailing, violin and the uncorrected proofs of a paper you have been not-quite-finishing for thirty years.",
           "The Roundtable outlasts every government that tried to close it. It meets every December. There is always an empty chair at the table, with a small card that reads: “For the next question.”"
         ],
-        headline: "THE REHOVOT ROUNDTABLE: EINSTEIN’S LAST GREAT EXPERIMENT"
+        headline: "THE JERUSALEM ROUNDTABLE: EINSTEIN’S LAST GREAT EXPERIMENT"
       }
     ]
   }

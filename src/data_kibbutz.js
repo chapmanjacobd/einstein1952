@@ -410,40 +410,40 @@ const KIBBUTZ_SCENES = [
         ]
       },
       {
-        id: "k4-outhouse", label: "OUTHOUSE", icon: "trefoil", x: 94, y: 75, free: true, special: "tentacle", edge: true,
+        id: "k4-outhouse", label: "OUTHOUSE", icon: "trefoil", x: 94, y: 75, free: true, special: "outhouse", edge: true,
         title: "The Outhouse at the End of the Universe",
         caption: ["KIBBUTZ TEL OR. THE OUTHOUSE BEYOND THE FISH POND. LATE.", "Someone has painted a trefoil on the door and written underneath: “DANGER — DO NOT FLUSH.”"],
         intro: [
-          "The door swings open before you touch it. A purple tentacle is squeezed into the outhouse, wearing what appears to be a very small lab coat. It looks at you the way a commuter looks at a train that has just left without him.",
-          "“Finally! A human with tenure. Listen carefully: I am a tentacle from the year 1993. I borrowed a time-travelling portable toilet to stop a sludge machine, missed by thirty-nine years, and landed in your outhouse. It was supposed to be a portable toilet. You people have added a fish pond.”",
-          "It waves a sucker at the trefoil on the door. “The radiation trefoil has existed since 1946, so technically I am period-appropriate. Are you going to stand there doing physics, or are you going to help?”"
+          "The door swings open before you touch it. Something purple is squeezed into the outhouse, wearing what appears to be a very small lab coat. It looks at you the way a commuter looks at a train that has just left without him.",
+          "“Finally! A human with tenure. Listen carefully: I borrowed a portable toilet to stop a sludge machine, missed by several decades, and landed in your outhouse. It was supposed to be a portable toilet. You people have added a fish pond.”",
+          "It gestures at the trefoil on the door. “The symbol is period-appropriate. Are you going to stand there doing physics, or are you going to help?”"
         ],
         options: [
           {
             id: "a", label: "HELP IT HOME", title: "Give it a map, a compass and a letter of transit",
-            text: "“Wrong century, right paperwork.” Sign a presidential letter asking any Israeli official to extend “every courtesy to the bearer, a visiting tentacle of good character.”",
+            text: "“Wrong century, right paperwork.” Sign a presidential letter asking any Israeli official to extend “every courtesy to the bearer, a visiting person of good character.”",
             fx: { wonder: 2, heart: 1, gate: 1 },
             outcome: [
-              "The tentacle reads the letter twice, folds it into a pocket of its lab coat, and produces a purple calling card from somewhere that is probably not a pocket. “Right. 1993. If you ever need a favour from a tentacle with a time machine — and you will, everybody does — flush twice.”",
-              "It squeezes back into the outhouse. There is a sound like a bath emptying. The door closes. On the floor is the calling card, a faint smell of plums, and a single grape-flavoured sweet wrapped in foil stamped “1993.” You put the card in your notebook. Nobody in Jerusalem will believe a word of this, which is probably for the best."
+              "The visitor reads the letter twice, folds it into a pocket of its lab coat, and produces a violet calling card from somewhere that is probably not a pocket. “Right. If you ever need a favour from a person with a machine — and you will, everybody does — flush twice.”",
+              "It squeezes back into the outhouse. There is a sound like a bath emptying. The door closes. On the floor is the calling card, a faint smell of plums, and a grape-flavoured sweet. You put the card in your notebook. Nobody in Jerusalem will believe a word of this, which is probably for the best."
             ]
           },
           {
-            id: "b", label: "ASK ABOUT 1993", title: "While it’s here — what is 1993 like?",
-            text: "You have a time traveller in an outhouse. You are a physicist. Ask better questions.",
+            id: "b", label: "ASK ABOUT THE FUTURE", title: "While it’s here — what is the future like?",
+            text: "You have an unexpected visitor in an outhouse. You are a physicist. Ask better questions.",
             fx: { wonder: 2, heart: 1, children: 1 },
             outcome: [
-              "“1993? Great, if you like television. Bad, if you like privacy. There’s a president named Clinton, a thing called the Internet that is mostly libraries and shouting, and a film about dinosaurs that will ruin weekends for a decade. Also, everyone has a portable telephone and uses it mostly to say they are on the train.”",
-              "You understand perhaps one word in five. You ask whether the unified field theory has been solved. The tentacle looks shifty. “Define ‘solved.’” It slips back into the outhouse, leaving behind a jar of pickles from 1993 and a strong sense that the future is going to be very noisy."
+              "“The future is excellent, if you like television. Bad, if you like privacy. There are presidents, a thing called the Internet that is mostly libraries and shouting, and a film about dinosaurs that will ruin weekends for a decade. Also, everyone has a portable telephone and uses it mostly to say they are on the train.”",
+              "You understand perhaps one word in five. You ask whether the unified field theory has been solved. The visitor looks shifty. “Define ‘solved.’” It slips back into the outhouse, leaving behind a jar of pickles and a strong sense that the future is going to be very noisy."
             ]
           },
           {
             id: "c", label: "IMPOUND THE TIME MACHINE", title: "This outhouse is now a national laboratory",
-            text: "A working time machine, on Israeli soil, unattended? You are the President. You confiscate it for the good of the state.",
+            text: "A working engine, on Israeli soil, unattended? You are the President. You confiscate it for the good of the state.",
             fx: { state: 1, wonder: 1, heart: 1 },
             outcome: [
-              "You announce, with as much dignity as a man can muster outside an outhouse, that the vehicle is impounded in the name of the State of Israel. The tentacle stares at you. Then it laughs so hard the door rattles.",
-              "“You people! That’s not a time machine, it’s an outhouse with a trefoil painted on it. I’m parked around the corner in a portable toilet. But congratulations on the paperwork.” It vanishes with a wet pop, leaving a note: “P.S. You’ll get a ministry for this by Thursday.” You do not mention the incident to the Cabinet."
+              "You announce, with as much dignity as a man can muster outside an outhouse, that the vehicle is impounded in the name of the State of Israel. The visitor stares at you. Then it laughs so hard the door rattles.",
+              "“You people! That’s not what you think, it’s an outhouse with a trefoil painted on it. I’m parked around the corner in a portable toilet. But congratulations on the paperwork.” It vanishes with a wet pop, leaving a note: “P.S. You’ll get a ministry for this by Thursday.” You do not mention the incident to the Cabinet."
             ]
           }
         ]
