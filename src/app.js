@@ -491,9 +491,8 @@
         ${ev.deck ? `<p class="deck">${ev.deck}</p>` : ""}
         <div class="body">${ev.body.map((p) => `<p>${p}</p>`).join("")}</div>
         ${renderFactCard(ev.fact, { extraClass: "pre" })}
-        ${!st.albertChosen ? `<button class="albert-btn" data-action="albert">${absentMindedAlbertSVG()}<span><b>LET ABSENT-MINDED ALBERT DECIDE</b><small>No preview. No second opinion. He may be right.</small></span></button>` : ""}
         <div class="options">${optsHtml}</div>
-        <p class="options-note">${icon("info")} Arrows show the direction of an effect, not its size. Exact changes are filed after you decide. Albert’s choice is hidden until it is filed.</p>
+        ${!st.albertChosen ? `<button class="albert-btn" data-action="albert">${absentMindedAlbertSVG()}<span><b>LET ABSENT-MINDED ALBERT DECIDE</b><small>No undo.</small></span></button>` : ""}
       </article>`;
   }
 
