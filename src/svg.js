@@ -9,7 +9,6 @@ const ICONS = {
   peace: '<path d="M3.2 14.2c2.5-4.6 6.7-6 10-3.8l4.9-3.7-1.2 5 4.4 1.1-5.4 1.4c-1.2 3.3-4.4 5.7-8.3 4.9-1.7-.3-3.2-2-4.4-4.9Z"/><path d="M9.2 16.8c.4 1.6.2 3-.8 4.2M11.3 11.2c1.2-.2 2.5.3 3.4 1.2"/><path d="M14.7 5.7 16.5 3l.4 2.4L19.3 5"/>',
   wonder: '<circle cx="12" cy="12" r="2" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="4"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(120 12 12)"/>',
   book: '<path d="M12 6.2C10 4.7 7.4 4.3 3.5 4.7v13.6c3.9-.4 6.5 0 8.5 1.5 2-1.5 4.6-1.9 8.5-1.5V4.7c-3.9-.4-6.5 0-8.5 1.5Z"/><path d="M12 6.2v13.6"/>',
-  rewind: '<path d="M4 9.5h9.2a5.6 5.6 0 0 1 0 11.2H8"/><path d="M8.2 4.5 3.5 9.5l4.7 4.7"/>',
   music: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="16" r="2.6"/>',
   volume: '<path d="M4 9.5v5h3.5l4.5 3.8V5.7L7.5 9.5H4Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
   mute: '<path d="M4 9.5v5h3.5l4.5 3.8V5.7L7.5 9.5H4Z"/><path d="m16 9 5 6M21 9l-5 6"/>',
@@ -153,6 +152,28 @@ function portraitSVG(key) {
     <path d="M43 66c4-2 10-2 14 0" stroke="${INK}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
     <path d="M35 39c3-2 7-2 10 0M55 39c3-2 7-2 10 0" stroke="${INK}" stroke-width="2.2" stroke-linecap="round" fill="none"/>
   ` + `</svg>`;
+}
+
+function absentMindedAlbertSVG() {
+  return `
+    <svg class="albert-svg" viewBox="0 0 72 56" role="img" aria-label="Albert Einstein sticking out his tongue">
+      <rect width="72" height="56" rx="4" fill="#c6532f"/>
+      <circle cx="36" cy="27" r="23" fill="#e3a43a" opacity=".55"/>
+      <path d="M8 56c2-10 12-15 28-15s26 5 28 15Z" fill="#13262c" stroke="${INK}" stroke-width="2"/>
+      <ellipse cx="36" cy="28" rx="16" ry="19" fill="#dfb083" stroke="${INK}" stroke-width="2"/>
+      <circle cx="23" cy="17" r="8" fill="#f5ecd8" stroke="${INK}" stroke-width="2"/>
+      <circle cx="36" cy="12" r="9" fill="#f5ecd8" stroke="${INK}" stroke-width="2"/>
+      <circle cx="49" cy="17" r="8" fill="#f5ecd8" stroke="${INK}" stroke-width="2"/>
+      <circle cx="15" cy="27" r="6" fill="#f5ecd8" stroke="${INK}" stroke-width="2"/>
+      <circle cx="57" cy="27" r="6" fill="#f5ecd8" stroke="${INK}" stroke-width="2"/>
+      <path d="M25 25c2-2 4-2 6 0M41 25c2-2 4-2 6 0" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="29" cy="27" r="1.5" fill="${INK}"/><circle cx="44" cy="27" r="1.5" fill="${INK}"/>
+      <path d="M36 27c-2 4-2 6 1 7" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M28 37c4-4 12-4 16 0-3 3-5 4-8 4s-5-1-8-4Z" fill="#f5ecd8" stroke="${INK}" stroke-width="1.8"/>
+      <path d="M34 39c1 6 3 8 5 0" fill="#d85b70" stroke="${INK}" stroke-width="1.4"/>
+      <path d="M12 10c4-4 8-4 12-2M48 8c4-2 8-1 11 2" fill="none" stroke="#f5ecd8" stroke-width="2.3" stroke-linecap="round"/>
+      <text x="64" y="12" text-anchor="end" font-family="Arial Narrow, Arial, sans-serif" font-size="12" font-weight="900" fill="${INK}">?!</text>
+    </svg>`;
 }
 
 /* ------------------------------ TITLE POSTER ----------------------------- */

@@ -21,10 +21,10 @@ Open `einstein-1952.html` (double-click or serve statically). Audio begins after
 
 - **The four dimensions:** Heart, State, Peace, Wonder. Any one reaching zero ends the term early.
 - **Kibbutz Tel Or values:** Table, Children, Solidarity, Open Gate. These move separately and shape the kibbutz epilogue.
-- **Reframe:** once per file/meeting, *Change the Frame of Reference* reveals a second angle and a fourth response marked **Frame 2**.
+- **Absent-minded Albert:** once per file/meeting, let Albert make a hidden fourth choice. It commits immediately, with no preview and no second opinion.
 - **Sabbaths:** explore two places in the yard (click pins), then ring the evening bell for the meeting. Bonus pins (the atomic chicken coop and the outhouse) are optional and do not count toward the two.
 - **Open-book viva:** after the last file, answer 10 questions on the real history. The Archive stays available. 8+ correct is needed for the best ending, *The Unified Field*.
-- **Keys:** `1`–`4` choose, `R` reframe, `Enter` continue, `A` archive, `M` mute, `Esc` close.
+- **Keys:** `1`–`3` choose, `R` let Albert decide, `Enter` continue, `A` archive, `M` mute, `Esc` close.
 
 ## What is true and what is alternate
 
@@ -90,4 +90,4 @@ The build is a plain placeholder replacement; there is no npm/pip dependency. `b
 - The MIDI synth is deliberately lightweight; instrument timbres are approximations, not General MIDI soundfont quality.
 - The audio unlock listener is one-shot; if a browser creates a suspended context without a recognised gesture, toggling Sound off/on resumes it.
 - Mobile pin labels can crowd the panorama on very narrow screens; a future pass could replace overlay labels with a numbered legend below 420px.
-- No automated browser test suite is checked in; `shots/` documents the smoke path: start → accept letter → reframe → Frame 2 choice → outcome → kibbutz hub → two pins → evening meeting.
+- No automated browser test suite is checked in; `shots/` documents the smoke path: start → accept letter → let Albert decide → outcome → kibbutz hub → two pins → evening meeting.

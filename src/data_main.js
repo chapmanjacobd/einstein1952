@@ -59,7 +59,7 @@ const MAIN_FILES = [
       {
         id: "d", kind: "THE OPEN OFFICE", title: "An open door in the courtyard", frame: 2,
         text: "Take the oath. Then walk out to the courtyard, sit at a plain table, and hold the first President’s Open Hour immediately — for anyone who came: Jew, Arab, new immigrant, old pioneer, children who skipped school.",
-        fx: { state: 5, wonder: 6, peace: 2, heart: -3 },
+        fx: { state: 3, wonder: 3, peace: 1, heart: -5 },
         outcome: [
           "The Knesset ushers are horrified. The courtyard fills anyway: a Yemenite stonemason with a form he cannot read, a teacher from Jaffa, a boy who wants to know if the President has ever seen an atom, and an Arab farmer from the Galilee who has walked two days to ask about a confiscated grove.",
           "You sit for three hours without a prepared speech and answer every question as best you can, writing down the ones you cannot. Ben-Gurion watches from a window and says to an aide: “Well. Now we are in trouble.” But by evening the queues in the courtyard are being compared, favourably, to the queues for the Knesset cafeteria. The presidency has acquired a door.",
@@ -127,7 +127,7 @@ const MAIN_FILES = [
       {
         id: "d", kind: "THE ROOF FUND", title: "The roof fund", frame: 2,
         text: "Back the agreement — then pledge your presidential salary and a charity violin recital to a survivors’ housing fund, and demand that every German shipment carrying steel also carry books, laboratory equipment and scholarships.",
-        fx: { wonder: 7, state: 3, peace: 2, heart: -3 },
+        fx: { wonder: 4, state: 2, peace: 1, heart: -4 },
         outcome: [
           "You stand between the ship and the protesters and do not tell either side what it wants to hear. The goods are a debt, you say, and the dead cannot be paid — but the living can be housed. Then you sign over your salary to a roof fund, and announce a violin recital in Haifa with the proceeds going to the same place.",
           "The recital is not good. Your hands are cold and the hall is a warehouse with chairs. But the tickets sell out, and the first roof goes up in a transit camp before Rosh Hashanah. The government, embarrassed into virtue, adds a clause to the next shipment: every steel order must include schoolbooks and lab equipment. Begin’s paper calls it “a trick with good plumbing.” The plumbing works.",
@@ -195,7 +195,7 @@ const MAIN_FILES = [
       {
         id: "d", kind: "THE SCIENCE CORPS", title: "No miracles: a science corps", frame: 2,
         text: "Listen to the camp first. Then announce a Science Corps — teachers, nurses and engineers sent to the camps for a year, teaching in the morning and building in the afternoon, with a path into technical school for any child who wants it.",
-        fx: { wonder: 7, state: 4, heart: -3 },
+        fx: { wonder: 4, state: 2, heart: -4 },
         outcome: [
           "The idea is almost too practical to make headlines, and then it does. The first corps of sixty volunteers arrives before summer: teachers with chalk, engineers with tools, nurses who know how to listen. They do not “save” anyone; they hold classes in tents and build a proper schoolroom with their own hands. At night they argue about budgets and cockroaches.",
           "The boy who asked about relativity becomes the first pupil to win a place at the Technion. His mother tells a reporter: “They said it was temporary. The school is not temporary.” The government discovers that the scheme costs less than another round of speeches. The President’s reputation now rests, dangerously, on something that can be measured."
@@ -262,7 +262,7 @@ const MAIN_FILES = [
       {
         id: "d", kind: "THE OPEN CHANNEL", title: "A narrow reprisal and a back-channel", frame: 2,
         text: "Approve only a narrow strike on a military target. At the same time, send a private letter through the Hebrew University to Arab academics and notables in Jordan and Egypt, proposing secret talks on border incidents and a hotline.",
-        fx: { state: 4, peace: 6, wonder: 3, heart: -3 },
+        fx: { state: 3, peace: 3, wonder: 2, heart: -5 },
         outcome: [
           "The strike is small and ugly and over in twenty minutes: an army post, a weapons store, no village. Dayan calls it “the minimum that keeps the map from laughing at us.” The same week, a Hebrew University colleague carries a letter across the line to a Jordanian professor in East Jerusalem, and another to a Cairo economist.",
           "Six weeks later, three men meet in a Nicosia hotel under the name of a cultural conference. Nothing is signed. No communiqué is issued. But a telephone in the Prime Minister’s office is quietly connected to a number in Amman, and when the next fedayeen cell crosses the line, a warning comes before the raid — not always, not reliably, but sometimes.",
@@ -398,7 +398,7 @@ const MAIN_FILES = [
       {
         id: "d", kind: "THE COMMISSION", title: "A commission with open windows", frame: 2,
         text: "Appoint an independent commission — a retired judge, a scientist, a mother from the transit camps — with power to subpoena. Publish the report. Pardon the operatives who were used; prosecute the lie.",
-        fx: { wonder: 8, peace: 5, state: -3, heart: -3 },
+        fx: { wonder: 5, peace: 3, state: -4, heart: -4 },
         outcome: [
           "The commission hears testimony in public for six weeks. A mother from the ma’abarot asks the head of military intelligence why her son’s taxes paid for bombs in Cairo cinemas. The question is replayed on the radio for days. The report names names, spares the pawns and refuses to spare the planners.",
           "The Knesset survives a confidence vote by four votes. Ben-Gurion, in retirement at Sde Boker, calls it “the day we chose to be a state of laws rather than a tribe with secrets” — a sentence he will deny saying, and then repeat. No head of state has ever been so unpopular with the security services and so popular with schoolteachers. You are both, and you are still breathing."
@@ -465,7 +465,7 @@ const MAIN_FILES = [
       {
         id: "d", kind: "THE QUESTION BOX", title: "The question box", frame: 2,
         text: "Install a wooden question box in every school in the district — Jewish, Arab and kibbutz. Each week the President answers one hard question on the radio, with the child’s name read aloud. Ask the kibbutz teachers and the village teachers to choose the questions together.",
-        fx: { wonder: 8, peace: 4, state: 1, heart: -3 },
+        fx: { wonder: 6, peace: 3, state: 0, heart: -4 },
         outcome: [
           "The first question comes from Jaffa: “If God does not play dice, who does the throwing?” You answer for nine minutes without once using the word “God,” which annoys the religious papers and delights the children. The second question arrives from a village near Tel Or: “Why is the moon orange at home and white in my grandmother’s stories?”",
           "By spring the question boxes are refilled twice a week. Teachers report that children who would not read aloud will read a question aloud. The Minister of Education is heard to complain that the President has started “a parallel curriculum”; Dvora replies that it is the only curriculum with a waiting list. On the wall of her room, the furious bird now has a companion: a small, patient moon, painted orange."
@@ -668,7 +668,7 @@ const MAIN_FILES = [
       {
         id: "d", kind: "THE EINSTEIN CHARTER", title: "The Einstein Charter for War", frame: 2,
         text: "Support the government only if it publicly commits to three things: withdraw under an international force once peace is secured, spare civilians, and treat prisoners under the Geneva Conventions. Then fly to the front and read the charter to the troops yourself.",
-        fx: { state: 5, peace: 5, wonder: 6, heart: -4 },
+        fx: { state: 3, peace: 3, wonder: 3, heart: -5 },
         outcome: [
           "The Cabinet argues for two hours and accepts, with gritted teeth, because the President will otherwise go on the radio and they will have to explain why they refused. The charter is broadcast at seven. It is four sentences long: the army fights to secure a withdrawal, not an empire; civilians are not targets; prisoners are not trophies; the government accepts an international force when peace is secured.",
           "Dayan reads it aloud to his commanders with an expression of polite disbelief. Then something odd happens: the soldiers take it seriously. There are fewer burned houses than there might have been; an Egyptian prisoner is treated by an Israeli medic and photographed shaking the hand of the officer who captured him. When the UN demands withdrawal, Israel can leave with a record it does not have to be ashamed of. Victory is still followed by retreat. But the retreat is conducted by a country that kept its own rules."

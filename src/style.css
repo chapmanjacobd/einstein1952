@@ -338,22 +338,16 @@ a { color: inherit; }
 .fact-card.after { background: #f0e7d1; border-left-color: var(--rust); }
 .fact-card.after .fact-tag { color: var(--rust-2); }
 
-.reframe-btn {
+.albert-btn {
   display: flex; align-items: center; gap: 12px; width: 100%; margin: 0 0 16px; padding: 10px 14px; text-align: left; cursor: pointer;
   background: #f7e6bd; color: var(--ink); border: 2px dashed var(--ink); box-shadow: 3px 3px 0 rgba(23, 20, 15, .78);
   transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
 }
-.reframe-btn:hover { background: #fcedc6; transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
-.reframe-ico { width: 38px; height: 38px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--amber); }
-.reframe-ico .ico { width: 21px; height: 21px; }
-.reframe-btn b { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; }
-.reframe-btn small { display: block; margin-top: 2px; font-family: var(--font-serif); font-style: italic; font-size: 14px; color: #4a3a24; }
-.reframe-box { margin: 0 0 16px; padding: 10px 14px 12px; background: #f8e7be; border: 1.5px solid var(--ink); border-left: 6px solid var(--rust); box-shadow: 3px 3px 0 rgba(23, 20, 15, .8); transform: rotate(-.25deg); animation: frameIn .28s ease both; }
-.reframe-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; font-family: var(--font-mono); font-weight: 700; font-size: 9.5px; letter-spacing: .1em; color: var(--rust-2); }
-.reframe-head .ico { width: 13px; height: 13px; }
-.reframe-head span { font-weight: 400; letter-spacing: .02em; color: #5c4e3d; }
-.reframe-head span::before { content: "— "; }
-.reframe-box p { margin: 0; font-family: var(--font-serif); font-style: italic; font-size: 16.5px; line-height: 1.5; color: #221a10; }
+.albert-btn:hover { background: #fcedc6; transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+.albert-art { width: 54px; height: 42px; flex: 0 0 auto; overflow: hidden; border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); transform: rotate(-2deg); }
+.albert-svg { display: block; width: 100%; height: 100%; }
+.albert-btn b { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; }
+.albert-btn small { display: block; margin-top: 2px; font-family: var(--font-serif); font-style: italic; font-size: 14px; color: #4a3a24; }
 
 .options { display: flex; flex-direction: column; gap: 11px; margin: 0 0 12px; }
 .option {
@@ -372,9 +366,6 @@ a { color: inherit; }
 .opt-title { font-family: var(--font-serif); font-weight: 800; font-size: 18.5px; line-height: 1.18; color: var(--ink); }
 .opt-text { font-family: var(--font-serif); font-size: 14.8px; line-height: 1.5; color: #352d23; }
 .fx-preview { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
-.option.second-frame { background: #dbeee6; border-color: #0d3b3e; box-shadow: 3px 3px 0 #0d3b3e; animation: frameIn .32s ease; }
-.option.second-frame:hover:not(:disabled) { background: #e8f6ef; box-shadow: 6px 6px 0 #0d3b3e; }
-.option.second-frame .opt-letter { background: #0e5d61; color: #fff7e6; }
 .frame-tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; background: var(--amber); border: 1px solid var(--ink); font-family: var(--font-mono); font-size: 8.5px; font-weight: 700; letter-spacing: .09em; color: #07393c; }
 .frame-tag .ico { width: 11px; height: 11px; }
 .options-note { display: flex; align-items: flex-start; gap: 6px; margin: 4px 0 0; font-family: var(--font-mono); font-size: 9.5px; line-height: 1.55; color: #665744; }
@@ -685,7 +676,6 @@ a { color: inherit; }
 
 /* ------------------------------ ANIMATIONS ------------------------------ */
 @keyframes paperIn { from { opacity: 0; transform: translateY(12px) rotate(.25deg); } to { opacity: 1; transform: translateY(0) rotate(0); } }
-@keyframes frameIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
 @keyframes bonusPulse { 0%, 100% { box-shadow: 4px 4px 0 rgba(0, 0, 0, .65), 0 0 12px rgba(240, 90, 154, .35); } 50% { box-shadow: 4px 4px 0 rgba(0, 0, 0, .65), 0 0 24px rgba(240, 90, 154, .8); } }
 @keyframes eq { 0%, 100% { height: 20%; } 50% { height: 96%; } }
@@ -794,12 +784,10 @@ a { color: inherit; }
   .fact-card p { font-size: 13.5px; line-height: 1.56; }
   .fact-num { font-size: 7.5px; }
   .sources a { font-size: 9px; }
-  .reframe-btn { gap: 9px; padding: 9px 10px; }
-  .reframe-btn b { font-size: 10px; letter-spacing: .06em; }
-  .reframe-btn small { font-size: 13px; }
-  .reframe-ico { width: 32px; height: 32px; }
-  .reframe-box { padding: 9px 11px 11px; }
-  .reframe-box p { font-size: 15.5px; }
+  .albert-btn { gap: 9px; padding: 9px 10px; }
+  .albert-btn b { font-size: 10px; letter-spacing: .06em; }
+  .albert-btn small { font-size: 13px; }
+  .albert-art { width: 46px; height: 36px; }
   .options { gap: 9px; }
   .option { gap: 9px; padding: 10px 10px 9px 9px; box-shadow: 2px 2px 0 var(--ink); }
   .option:hover:not(:disabled) { box-shadow: 4px 4px 0 var(--ink); }

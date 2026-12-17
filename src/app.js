@@ -48,7 +48,7 @@
       phase: "choice",
       stats: { heart: 68, state: 56, peace: 48, wonder: 62 },
       k: { table: 50, children: 52, solidarity: 55, gate: 42 },
-      reframed: false,
+      albertChosen: false,
       choice: null,
       history: [],
       unlocked: [],
@@ -80,6 +80,8 @@
     out.unlocked = Array.isArray(s.unlocked) ? s.unlocked.filter((id) => FACTS_BY_ID[id]) : [];
     out.visited = Array.isArray(s.visited) ? s.visited : [];
     out.scene = Math.max(0, Math.min(SCENES.length, Number(s.scene) || 0));
+    out.albertChosen = Boolean(s.albertChosen);
+    delete out.reframed;
     out.outhouseVisitor = s.outhouseVisitor || null;
     return out;
   }
@@ -468,13 +470,13 @@
     const st = ui.state;
     const isMeeting = type === "meeting";
     const headNo = isMeeting ? `KIBBUTZ TEL OR · EVENING MEETING · ${pad2(kscene.visitNo)} / 07` : `PRESIDENTIAL BRIEF · No. ${pad2(ev.fileNo)} / 12`;
-    const opts = ev.options.filter((o, i) => st.reframed || i < 3);
+    const opts = ev.options.filter((o) => o.frame !== 2);
     const optsHtml = opts.map((o, i) => {
       const letter = ["A", "B", "C", "D"][i] || "?";
-      return `<button class="option ${o.frame === 2 ? "second-frame" : ""}" data-action="choose" data-id="${o.id}" data-option-index="${i}">
+      return `<button class="option" data-action="choose" data-id="${o.id}" data-option-index="${i}">
           <span class="opt-letter">${letter}</span>
           <span class="opt-body">
-            <span class="opt-top"><span class="opt-kind">${o.kind}</span>${o.frame === 2 ? `<span class="frame-tag">${icon("rewind")} FRAME 2</span>` : ""}<span class="opt-key">${i + 1}</span></span>
+            <span class="opt-top"><span class="opt-kind">${o.kind}</span><span class="opt-key">${i + 1}</span></span>
             <span class="opt-title">${o.title}</span>
             <span class="opt-text">${o.text}</span>
             <span class="fx-preview">${fxPreview(o.fx)}</span>
@@ -489,11 +491,9 @@
         ${ev.deck ? `<p class="deck">${ev.deck}</p>` : ""}
         <div class="body">${ev.body.map((p) => `<p>${p}</p>`).join("")}</div>
         ${renderFactCard(ev.fact, { extraClass: "pre" })}
-        ${st.reframed
-          ? `<div class="reframe-box"><div class="reframe-head">${icon("rewind")} SECOND FRAME OF REFERENCE <span>${ev.reframe.attribution}</span></div><p>${ev.reframe.text}</p></div>`
-          : `<button class="reframe-btn" data-action="reframe"><span class="reframe-ico">${icon("rewind")}</span><span><b>CHANGE THE FRAME OF REFERENCE</b><small>Read the same file from another angle. A fourth response will appear.</small></span></button>`}
+        ${!st.albertChosen ? `<button class="albert-btn" data-action="albert">${absentMindedAlbertSVG()}<span><b>LET ABSENT-MINDED ALBERT DECIDE</b><small>No preview. No second opinion. He may be right.</small></span></button>` : ""}
         <div class="options">${optsHtml}</div>
-        <p class="options-note">${icon("info")} Arrows show the direction of an effect, not its size. Exact changes are filed after you decide. ${st.reframed ? "Frame 2 is open." : "You may reframe once before choosing."}</p>
+        <p class="options-note">${icon("info")} Arrows show the direction of an effect, not its size. Exact changes are filed after you decide. Albert’s choice is hidden until it is filed.</p>
       </article>`;
   }
 
@@ -522,7 +522,7 @@
         ${stamp}
         <div class="dossier-topline"><span class="file-no">${headNo} · OUTCOME</span><span class="dossier-date">${ev.dateline}</span></div>
         <div class="chosen-block">
-          <span class="chosen-kind">${choice.kind || "DECISION"}</span>
+          <span class="chosen-kind">${choice.frame === 2 ? "ALBERT'S FRAME" : choice.kind || "DECISION"}</span>
           <h2 class="chosen-title">${choice.title}</h2>
         </div>
         <div class="body outcome-body">${choice.outcome.map((p) => `<p>${p}</p>`).join("")}</div>
@@ -877,7 +877,8 @@
           <h4>Four dimensions</h4>
           <p><b>Heart</b> (body and spirit), <b>State</b> (confidence of the government, Knesset and army), <b>Peace</b> (calm on the borders) and <b>Wonder</b> (public imagination and moral authority). Choices move them. If any reaches zero, your term ends early. Arrows on the buttons show direction, not size; exact changes appear after you decide.</p>
           <h4>Change the frame of reference</h4>
-          <p>On every file and evening meeting you may click <b>Change the Frame of Reference</b> once. It reveals a second angle on the problem and opens a fourth response marked <b>Frame 2</b>. Frame 2 options are usually subtler and stronger, but they are not free.</p>
+          <h4>Absent-minded Albert</h4>
+          <p>On every file and evening meeting you may let Albert decide. His choice is hidden, commits immediately, and may be brilliant or regrettable. There is no preview and no second opinion.</p>
           <h4>Kibbutz Tel Or</h4>
           <p>Sabbaths are explored in two steps. First, click <b>two</b> places in the yard: each gives a short vignette and small changes to both the President and one of the kibbutz’s four values (<b>Table, Children, Solidarity, Open Gate</b>). Then ring the evening bell for a full decision with the members. On the fourth Sabbath, two glowing <b>BONUS</b> pins appear; they do not count toward your two places.</p>
           <h4>True-history cards</h4>
@@ -988,7 +989,7 @@
   function setupScene() {
     const st = ui.state;
     const sc = currentScene();
-    st.reframed = false;
+    st.albertChosen = false;
     st.choice = null;
     st.lastDeltas = null;
     st.visited = [];
@@ -1016,12 +1017,12 @@
     if (st.phase !== expectedPhase) return;
     const opt = ev.options.find((o) => o.id === id);
     if (!opt) return;
-    if (opt.frame === 2 && !st.reframed) return;
+    if (opt.frame === 2 && !st.albertChosen) return;
     applyFx(opt.fx);
     st.history.push({ s: sc.id, c: opt.id });
     st.choice = opt.id;
     st.phase = "outcome";
-    st.reframed = false;
+    st.albertChosen = false;
     const newly = unlockFact(ev.fact.id);
     saveState();
     syncMusic();
@@ -1031,6 +1032,16 @@
       showToast(`True-history card unlocked · ${st.unlocked.length}/${TOTAL_FACTS} in the Archive`, "fact");
       setTimeout(() => MidiAudio.sfx("chime"), 240);
     }
+  }
+
+  function chooseAlbert() {
+    const st = ui.state, sc = currentScene();
+    if (!st || !sc || st.albertChosen) return;
+    const ev = sc.kind === "file" ? sc : sc.meeting;
+    const expectedPhase = sc.kind === "file" ? "choice" : "meeting";
+    if (st.phase !== expectedPhase || !ev.options.some((o) => o.id === "d" && o.frame === 2)) return;
+    st.albertChosen = true;
+    chooseOption("d");
   }
 
   function enterEarlyVerdict() {
@@ -1153,7 +1164,7 @@
     const done = sc.hotspots.filter((x) => !x.free && st.visited.indexOf(x.id) !== -1).length;
     if (done < 2) return;
     st.phase = "meeting";
-    st.reframed = false;
+    st.albertChosen = false;
     st.choice = null;
     st.lastDeltas = null;
     saveState();
@@ -1246,19 +1257,7 @@
         showToast(`Saved ${key}.mid.`, "fact");
         break;
       }
-      case "reframe": {
-        const st = ui.state;
-        if (!st || st.reframed) break;
-        st.reframed = true;
-        saveState();
-        MidiAudio.sfx("page");
-        renderGameRoot({ keepScroll: true });
-        setTimeout(() => {
-          const opt = $(".option.second-frame", gameRoot);
-          if (opt && opt.scrollIntoView) opt.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }, 80);
-        break;
-      }
+      case "albert": chooseAlbert(); break;
       case "choose": chooseOption(el.dataset.id); break;
       case "next": doNext(); break;
       case "hotspot": openHotspot(el.dataset.id); break;
@@ -1295,7 +1294,7 @@
     if (key === "m" || key === "M") { toggleSound(); return; }
     if (ui.screen !== "game" || !ui.state) return;
     if (key === "a" || key === "A") { ui.modal = "archive"; renderModal(); return; }
-    if (key === "r" || key === "R") { const b = $('[data-action="reframe"]', gameRoot); if (b) b.click(); return; }
+    if (key === "r" || key === "R") { const b = $('[data-action="albert"]', gameRoot); if (b) b.click(); return; }
     if (["1", "2", "3", "4"].indexOf(key) !== -1) {
       const idx = Number(key) - 1;
       const btns = $$("button.option:not([disabled])", gameRoot);

@@ -347,22 +347,16 @@ a { color: inherit; }
 .fact-card.after { background: #f0e7d1; border-left-color: var(--rust); }
 .fact-card.after .fact-tag { color: var(--rust-2); }
 
-.reframe-btn {
+.albert-btn {
   display: flex; align-items: center; gap: 12px; width: 100%; margin: 0 0 16px; padding: 10px 14px; text-align: left; cursor: pointer;
   background: #f7e6bd; color: var(--ink); border: 2px dashed var(--ink); box-shadow: 3px 3px 0 rgba(23, 20, 15, .78);
   transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
 }
-.reframe-btn:hover { background: #fcedc6; transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
-.reframe-ico { width: 38px; height: 38px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--amber); }
-.reframe-ico .ico { width: 21px; height: 21px; }
-.reframe-btn b { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; }
-.reframe-btn small { display: block; margin-top: 2px; font-family: var(--font-serif); font-style: italic; font-size: 14px; color: #4a3a24; }
-.reframe-box { margin: 0 0 16px; padding: 10px 14px 12px; background: #f8e7be; border: 1.5px solid var(--ink); border-left: 6px solid var(--rust); box-shadow: 3px 3px 0 rgba(23, 20, 15, .8); transform: rotate(-.25deg); animation: frameIn .28s ease both; }
-.reframe-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; font-family: var(--font-mono); font-weight: 700; font-size: 9.5px; letter-spacing: .1em; color: var(--rust-2); }
-.reframe-head .ico { width: 13px; height: 13px; }
-.reframe-head span { font-weight: 400; letter-spacing: .02em; color: #5c4e3d; }
-.reframe-head span::before { content: "— "; }
-.reframe-box p { margin: 0; font-family: var(--font-serif); font-style: italic; font-size: 16.5px; line-height: 1.5; color: #221a10; }
+.albert-btn:hover { background: #fcedc6; transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+.albert-art { width: 54px; height: 42px; flex: 0 0 auto; overflow: hidden; border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); transform: rotate(-2deg); }
+.albert-svg { display: block; width: 100%; height: 100%; }
+.albert-btn b { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; }
+.albert-btn small { display: block; margin-top: 2px; font-family: var(--font-serif); font-style: italic; font-size: 14px; color: #4a3a24; }
 
 .options { display: flex; flex-direction: column; gap: 11px; margin: 0 0 12px; }
 .option {
@@ -381,9 +375,6 @@ a { color: inherit; }
 .opt-title { font-family: var(--font-serif); font-weight: 800; font-size: 18.5px; line-height: 1.18; color: var(--ink); }
 .opt-text { font-family: var(--font-serif); font-size: 14.8px; line-height: 1.5; color: #352d23; }
 .fx-preview { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
-.option.second-frame { background: #dbeee6; border-color: #0d3b3e; box-shadow: 3px 3px 0 #0d3b3e; animation: frameIn .32s ease; }
-.option.second-frame:hover:not(:disabled) { background: #e8f6ef; box-shadow: 6px 6px 0 #0d3b3e; }
-.option.second-frame .opt-letter { background: #0e5d61; color: #fff7e6; }
 .frame-tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; background: var(--amber); border: 1px solid var(--ink); font-family: var(--font-mono); font-size: 8.5px; font-weight: 700; letter-spacing: .09em; color: #07393c; }
 .frame-tag .ico { width: 11px; height: 11px; }
 .options-note { display: flex; align-items: flex-start; gap: 6px; margin: 4px 0 0; font-family: var(--font-mono); font-size: 9.5px; line-height: 1.55; color: #665744; }
@@ -694,7 +685,6 @@ a { color: inherit; }
 
 /* ------------------------------ ANIMATIONS ------------------------------ */
 @keyframes paperIn { from { opacity: 0; transform: translateY(12px) rotate(.25deg); } to { opacity: 1; transform: translateY(0) rotate(0); } }
-@keyframes frameIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
 @keyframes bonusPulse { 0%, 100% { box-shadow: 4px 4px 0 rgba(0, 0, 0, .65), 0 0 12px rgba(240, 90, 154, .35); } 50% { box-shadow: 4px 4px 0 rgba(0, 0, 0, .65), 0 0 24px rgba(240, 90, 154, .8); } }
 @keyframes eq { 0%, 100% { height: 20%; } 50% { height: 96%; } }
@@ -803,12 +793,10 @@ a { color: inherit; }
   .fact-card p { font-size: 13.5px; line-height: 1.56; }
   .fact-num { font-size: 7.5px; }
   .sources a { font-size: 9px; }
-  .reframe-btn { gap: 9px; padding: 9px 10px; }
-  .reframe-btn b { font-size: 10px; letter-spacing: .06em; }
-  .reframe-btn small { font-size: 13px; }
-  .reframe-ico { width: 32px; height: 32px; }
-  .reframe-box { padding: 9px 11px 11px; }
-  .reframe-box p { font-size: 15.5px; }
+  .albert-btn { gap: 9px; padding: 9px 10px; }
+  .albert-btn b { font-size: 10px; letter-spacing: .06em; }
+  .albert-btn small { font-size: 13px; }
+  .albert-art { width: 46px; height: 36px; }
   .options { gap: 9px; }
   .option { gap: 9px; padding: 10px 10px 9px 9px; box-shadow: 2px 2px 0 var(--ink); }
   .option:hover:not(:disabled) { box-shadow: 4px 4px 0 var(--ink); }
@@ -976,7 +964,6 @@ const ICONS = {
   peace: '<path d="M3.2 14.2c2.5-4.6 6.7-6 10-3.8l4.9-3.7-1.2 5 4.4 1.1-5.4 1.4c-1.2 3.3-4.4 5.7-8.3 4.9-1.7-.3-3.2-2-4.4-4.9Z"/><path d="M9.2 16.8c.4 1.6.2 3-.8 4.2M11.3 11.2c1.2-.2 2.5.3 3.4 1.2"/><path d="M14.7 5.7 16.5 3l.4 2.4L19.3 5"/>',
   wonder: '<circle cx="12" cy="12" r="2" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="4"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(120 12 12)"/>',
   book: '<path d="M12 6.2C10 4.7 7.4 4.3 3.5 4.7v13.6c3.9-.4 6.5 0 8.5 1.5 2-1.5 4.6-1.9 8.5-1.5V4.7c-3.9-.4-6.5 0-8.5 1.5Z"/><path d="M12 6.2v13.6"/>',
-  rewind: '<path d="M4 9.5h9.2a5.6 5.6 0 0 1 0 11.2H8"/><path d="M8.2 4.5 3.5 9.5l4.7 4.7"/>',
   music: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="16" r="2.6"/>',
   volume: '<path d="M4 9.5v5h3.5l4.5 3.8V5.7L7.5 9.5H4Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
   mute: '<path d="M4 9.5v5h3.5l4.5 3.8V5.7L7.5 9.5H4Z"/><path d="m16 9 5 6M21 9l-5 6"/>',
@@ -1120,6 +1107,28 @@ function portraitSVG(key) {
     <path d="M43 66c4-2 10-2 14 0" stroke="${INK}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
     <path d="M35 39c3-2 7-2 10 0M55 39c3-2 7-2 10 0" stroke="${INK}" stroke-width="2.2" stroke-linecap="round" fill="none"/>
   ` + `</svg>`;
+}
+
+function absentMindedAlbertSVG() {
+  return `
+    <svg class="albert-svg" viewBox="0 0 72 56" role="img" aria-label="Albert Einstein sticking out his tongue">
+      <rect width="72" height="56" rx="4" fill="#c6532f"/>
+      <circle cx="36" cy="27" r="23" fill="#e3a43a" opacity=".55"/>
+      <path d="M8 56c2-10 12-15 28-15s26 5 28 15Z" fill="#13262c" stroke="${INK}" stroke-width="2"/>
+      <ellipse cx="36" cy="28" rx="16" ry="19" fill="#dfb083" stroke="${INK}" stroke-width="2"/>
+      <circle cx="23" cy="17" r="8" fill="#f5ecd8" stroke="${INK}" stroke-width="2"/>
+      <circle cx="36" cy="12" r="9" fill="#f5ecd8" stroke="${INK}" stroke-width="2"/>
+      <circle cx="49" cy="17" r="8" fill="#f5ecd8" stroke="${INK}" stroke-width="2"/>
+      <circle cx="15" cy="27" r="6" fill="#f5ecd8" stroke="${INK}" stroke-width="2"/>
+      <circle cx="57" cy="27" r="6" fill="#f5ecd8" stroke="${INK}" stroke-width="2"/>
+      <path d="M25 25c2-2 4-2 6 0M41 25c2-2 4-2 6 0" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="29" cy="27" r="1.5" fill="${INK}"/><circle cx="44" cy="27" r="1.5" fill="${INK}"/>
+      <path d="M36 27c-2 4-2 6 1 7" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M28 37c4-4 12-4 16 0-3 3-5 4-8 4s-5-1-8-4Z" fill="#f5ecd8" stroke="${INK}" stroke-width="1.8"/>
+      <path d="M34 39c1 6 3 8 5 0" fill="#d85b70" stroke="${INK}" stroke-width="1.4"/>
+      <path d="M12 10c4-4 8-4 12-2M48 8c4-2 8-1 11 2" fill="none" stroke="#f5ecd8" stroke-width="2.3" stroke-linecap="round"/>
+      <text x="64" y="12" text-anchor="end" font-family="Arial Narrow, Arial, sans-serif" font-size="12" font-weight="900" fill="${INK}">?!</text>
+    </svg>`;
 }
 
 /* ------------------------------ TITLE POSTER ----------------------------- */
@@ -2174,7 +2183,7 @@ const MAIN_FILES = [
       {
         id: "d", kind: "THE OPEN OFFICE", title: "An open door in the courtyard", frame: 2,
         text: "Take the oath. Then walk out to the courtyard, sit at a plain table, and hold the first President’s Open Hour immediately — for anyone who came: Jew, Arab, new immigrant, old pioneer, children who skipped school.",
-        fx: { state: 5, wonder: 6, peace: 2, heart: -3 },
+        fx: { state: 3, wonder: 3, peace: 1, heart: -5 },
         outcome: [
           "The Knesset ushers are horrified. The courtyard fills anyway: a Yemenite stonemason with a form he cannot read, a teacher from Jaffa, a boy who wants to know if the President has ever seen an atom, and an Arab farmer from the Galilee who has walked two days to ask about a confiscated grove.",
           "You sit for three hours without a prepared speech and answer every question as best you can, writing down the ones you cannot. Ben-Gurion watches from a window and says to an aide: “Well. Now we are in trouble.” But by evening the queues in the courtyard are being compared, favourably, to the queues for the Knesset cafeteria. The presidency has acquired a door.",
@@ -2242,7 +2251,7 @@ const MAIN_FILES = [
       {
         id: "d", kind: "THE ROOF FUND", title: "The roof fund", frame: 2,
         text: "Back the agreement — then pledge your presidential salary and a charity violin recital to a survivors’ housing fund, and demand that every German shipment carrying steel also carry books, laboratory equipment and scholarships.",
-        fx: { wonder: 7, state: 3, peace: 2, heart: -3 },
+        fx: { wonder: 4, state: 2, peace: 1, heart: -4 },
         outcome: [
           "You stand between the ship and the protesters and do not tell either side what it wants to hear. The goods are a debt, you say, and the dead cannot be paid — but the living can be housed. Then you sign over your salary to a roof fund, and announce a violin recital in Haifa with the proceeds going to the same place.",
           "The recital is not good. Your hands are cold and the hall is a warehouse with chairs. But the tickets sell out, and the first roof goes up in a transit camp before Rosh Hashanah. The government, embarrassed into virtue, adds a clause to the next shipment: every steel order must include schoolbooks and lab equipment. Begin’s paper calls it “a trick with good plumbing.” The plumbing works.",
@@ -2310,7 +2319,7 @@ const MAIN_FILES = [
       {
         id: "d", kind: "THE SCIENCE CORPS", title: "No miracles: a science corps", frame: 2,
         text: "Listen to the camp first. Then announce a Science Corps — teachers, nurses and engineers sent to the camps for a year, teaching in the morning and building in the afternoon, with a path into technical school for any child who wants it.",
-        fx: { wonder: 7, state: 4, heart: -3 },
+        fx: { wonder: 4, state: 2, heart: -4 },
         outcome: [
           "The idea is almost too practical to make headlines, and then it does. The first corps of sixty volunteers arrives before summer: teachers with chalk, engineers with tools, nurses who know how to listen. They do not “save” anyone; they hold classes in tents and build a proper schoolroom with their own hands. At night they argue about budgets and cockroaches.",
           "The boy who asked about relativity becomes the first pupil to win a place at the Technion. His mother tells a reporter: “They said it was temporary. The school is not temporary.” The government discovers that the scheme costs less than another round of speeches. The President’s reputation now rests, dangerously, on something that can be measured."
@@ -2377,7 +2386,7 @@ const MAIN_FILES = [
       {
         id: "d", kind: "THE OPEN CHANNEL", title: "A narrow reprisal and a back-channel", frame: 2,
         text: "Approve only a narrow strike on a military target. At the same time, send a private letter through the Hebrew University to Arab academics and notables in Jordan and Egypt, proposing secret talks on border incidents and a hotline.",
-        fx: { state: 4, peace: 6, wonder: 3, heart: -3 },
+        fx: { state: 3, peace: 3, wonder: 2, heart: -5 },
         outcome: [
           "The strike is small and ugly and over in twenty minutes: an army post, a weapons store, no village. Dayan calls it “the minimum that keeps the map from laughing at us.” The same week, a Hebrew University colleague carries a letter across the line to a Jordanian professor in East Jerusalem, and another to a Cairo economist.",
           "Six weeks later, three men meet in a Nicosia hotel under the name of a cultural conference. Nothing is signed. No communiqué is issued. But a telephone in the Prime Minister’s office is quietly connected to a number in Amman, and when the next fedayeen cell crosses the line, a warning comes before the raid — not always, not reliably, but sometimes.",
@@ -2513,7 +2522,7 @@ const MAIN_FILES = [
       {
         id: "d", kind: "THE COMMISSION", title: "A commission with open windows", frame: 2,
         text: "Appoint an independent commission — a retired judge, a scientist, a mother from the transit camps — with power to subpoena. Publish the report. Pardon the operatives who were used; prosecute the lie.",
-        fx: { wonder: 8, peace: 5, state: -3, heart: -3 },
+        fx: { wonder: 5, peace: 3, state: -4, heart: -4 },
         outcome: [
           "The commission hears testimony in public for six weeks. A mother from the ma’abarot asks the head of military intelligence why her son’s taxes paid for bombs in Cairo cinemas. The question is replayed on the radio for days. The report names names, spares the pawns and refuses to spare the planners.",
           "The Knesset survives a confidence vote by four votes. Ben-Gurion, in retirement at Sde Boker, calls it “the day we chose to be a state of laws rather than a tribe with secrets” — a sentence he will deny saying, and then repeat. No head of state has ever been so unpopular with the security services and so popular with schoolteachers. You are both, and you are still breathing."
@@ -2580,7 +2589,7 @@ const MAIN_FILES = [
       {
         id: "d", kind: "THE QUESTION BOX", title: "The question box", frame: 2,
         text: "Install a wooden question box in every school in the district — Jewish, Arab and kibbutz. Each week the President answers one hard question on the radio, with the child’s name read aloud. Ask the kibbutz teachers and the village teachers to choose the questions together.",
-        fx: { wonder: 8, peace: 4, state: 1, heart: -3 },
+        fx: { wonder: 6, peace: 3, state: 0, heart: -4 },
         outcome: [
           "The first question comes from Jaffa: “If God does not play dice, who does the throwing?” You answer for nine minutes without once using the word “God,” which annoys the religious papers and delights the children. The second question arrives from a village near Tel Or: “Why is the moon orange at home and white in my grandmother’s stories?”",
           "By spring the question boxes are refilled twice a week. Teachers report that children who would not read aloud will read a question aloud. The Minister of Education is heard to complain that the President has started “a parallel curriculum”; Dvora replies that it is the only curriculum with a waiting list. On the wall of her room, the furious bird now has a companion: a small, patient moon, painted orange."
@@ -2783,7 +2792,7 @@ const MAIN_FILES = [
       {
         id: "d", kind: "THE EINSTEIN CHARTER", title: "The Einstein Charter for War", frame: 2,
         text: "Support the government only if it publicly commits to three things: withdraw under an international force once peace is secured, spare civilians, and treat prisoners under the Geneva Conventions. Then fly to the front and read the charter to the troops yourself.",
-        fx: { state: 5, peace: 5, wonder: 6, heart: -4 },
+        fx: { state: 3, peace: 3, wonder: 3, heart: -5 },
         outcome: [
           "The Cabinet argues for two hours and accepts, with gritted teeth, because the President will otherwise go on the radio and they will have to explain why they refused. The charter is broadcast at seven. It is four sentences long: the army fights to secure a withdrawal, not an empire; civilians are not targets; prisoners are not trophies; the government accepts an international force when peace is secured.",
           "Dayan reads it aloud to his commanders with an expression of polite disbelief. Then something odd happens: the soldiers take it seriously. There are fewer burned houses than there might have been; an Egyptian prisoner is treated by an Israeli medic and photographed shaking the hand of the officer who captured him. When the UN demands withdrawal, Israel can leave with a record it does not have to be ashamed of. Victory is still followed by retreat. But the retreat is conducted by a country that kept its own rules."
@@ -3036,7 +3045,7 @@ const KIBBUTZ_SCENES = [
         {
           id: "d", kind: "THE WORKING MAN’S RECITAL", title: "The working man’s recital", frame: 2,
           text: "Play in the dining hall, but let the tower keep its plain name. Auction one violin lesson and two days of a professor’s time at the Sabbath table; split the proceeds between the Tel Or clinic and a school fund for the children’s house. Let the symbol work a double shift.",
-          fx: { wonder: 5, state: 2, heart: -1, table: 4, children: 4, solidarity: 2, gate: 1 },
+          fx: { wonder: 4, state: 1, heart: -2, table: 2, children: 2, solidarity: 1, gate: 0 },
           outcome: [
             "You play on Saturday night; the hat goes round; then the auction begins. A citrus merchant from Tiberias pays far too much for a violin lesson he will never take, and a widowed teacher from the children’s house wins two days of “a professor’s time” and announces she will use them to teach the older children how to build a cloud chamber.",
             "The tower keeps its number. The clinic gets its roof and its medicine cabinet; the children’s house gets a science shelf and a small fund with your name on it only in the ledger. “A symbol working a double shift” is how the secretary describes it in the minutes. You cannot think of a better job description."
@@ -3144,7 +3153,7 @@ const KIBBUTZ_SCENES = [
         {
           id: "d", kind: "THE QUESTION BOX", title: "The question box", frame: 2,
           text: "Give them neither the city nor a slogan. Install a wooden question box in the children’s house. Each Friday, answer one question on the kibbutz radio; train the older children to teach the younger ones. Ask the Arab school in the next village to send questions too.",
-          fx: { wonder: 6, state: 1, heart: -2, table: 1, children: 7, solidarity: 3, gate: 4 },
+          fx: { wonder: 4, state: 0, heart: -3, table: 0, children: 3, solidarity: 1, gate: 2 },
           outcome: [
             "The first question is: “If a train goes the speed of light, do the cows still need milking?” You answer by talking about clocks and cows for eleven minutes. The second is from a girl in the village school: “Why is the moon orange here and white in my grandmother’s stories?” You do not know, so you ask the children what they think, and they argue about dust and distance for an hour.",
             "By winter the Thursday question hour has a waiting list. The older children take turns teaching the younger ones; the librarian comes on Thursdays and stays until the bus; Dvora is promoted to “coordinator of questions,” a title the regional council refuses to recognize but the children love. The wooden box is refilled twice a week, and nobody has voted on whether it is modern."
@@ -3252,7 +3261,7 @@ const KIBBUTZ_SCENES = [
         {
           id: "d", kind: "THE SHARED WELL", title: "The shared well", frame: 2,
           text: "Run the fence on the far side of the orchard, and deepen the kibbutz well so both communities can draw water. Hire Abu Salim’s sons to build the stone channel; put a plaque on it with both names — in Hebrew and Arabic.",
-          fx: { state: 3, peace: 6, wonder: 5, heart: -1, table: 3, solidarity: 3, gate: 8 },
+          fx: { state: 2, peace: 3, wonder: 3, heart: -2, table: 1, solidarity: 1, gate: 2 },
           outcome: [
             "The channel is finished before the first rain. The plaque reads “Well of the Two Sons.” It is a small well, as wells go; the ceremony is attended by more chickens than dignitaries. Abu Salim’s eldest son shakes your hand and says his father was right about doors.",
             "When the next border alert comes, Abu Salim telephones the kibbutz before the regional council does. Dayan sends a one-line note: “Now I know why they call you a president.” The fence still stands on the far side of the orchard. Nobody has tried to cut it. The water is one metre higher on both sides."
@@ -3437,7 +3446,7 @@ const KIBBUTZ_SCENES = [
         {
           id: "d", kind: "THE OPEN LAB", title: "The open lab", frame: 2,
           text: "Put the lab under a joint civilian charter: kibbutz members, Hebrew University students, and teachers and farmers from the Arab villages. The first project is the shared aquifer — measure it together, publish the numbers in Hebrew, Arabic and English, and let the well serve both communities.",
-          fx: { wonder: 7, state: -2, peace: 6, heart: -2, table: 3, children: 3, solidarity: 3, gate: 8 },
+          fx: { wonder: 4, state: -3, peace: 3, heart: -3, table: 1, children: 1, solidarity: 1, gate: 3 },
           outcome: [
             "It takes a month to agree on the procedure and a week to drill the first test bore. The aquifer map is pinned in the dining hall, the village school and the regional council office. It shows what everyone suspected and nobody had measured: the kibbutz pump and the village well are drinking from the same underground lake.",
             "The Defence Ministry’s classified envelope is returned unopened. The US embassy sends a polite letter and then a grant. Tamar paints “OPEN” on the door in three languages and leaves the trefoil where it is. On Fridays, children from the village and the kibbutz take turns reading the Geiger counter. It clicks. They write down the number. The well rises a little; the arguments get much better."
@@ -4025,7 +4034,7 @@ const LEGACY_NOTES = [
       phase: "choice",
       stats: { heart: 68, state: 56, peace: 48, wonder: 62 },
       k: { table: 50, children: 52, solidarity: 55, gate: 42 },
-      reframed: false,
+      albertChosen: false,
       choice: null,
       history: [],
       unlocked: [],
@@ -4057,6 +4066,8 @@ const LEGACY_NOTES = [
     out.unlocked = Array.isArray(s.unlocked) ? s.unlocked.filter((id) => FACTS_BY_ID[id]) : [];
     out.visited = Array.isArray(s.visited) ? s.visited : [];
     out.scene = Math.max(0, Math.min(SCENES.length, Number(s.scene) || 0));
+    out.albertChosen = Boolean(s.albertChosen);
+    delete out.reframed;
     out.outhouseVisitor = s.outhouseVisitor || null;
     return out;
   }
@@ -4445,13 +4456,13 @@ const LEGACY_NOTES = [
     const st = ui.state;
     const isMeeting = type === "meeting";
     const headNo = isMeeting ? `KIBBUTZ TEL OR · EVENING MEETING · ${pad2(kscene.visitNo)} / 07` : `PRESIDENTIAL BRIEF · No. ${pad2(ev.fileNo)} / 12`;
-    const opts = ev.options.filter((o, i) => st.reframed || i < 3);
+    const opts = ev.options.filter((o) => o.frame !== 2);
     const optsHtml = opts.map((o, i) => {
       const letter = ["A", "B", "C", "D"][i] || "?";
-      return `<button class="option ${o.frame === 2 ? "second-frame" : ""}" data-action="choose" data-id="${o.id}" data-option-index="${i}">
+      return `<button class="option" data-action="choose" data-id="${o.id}" data-option-index="${i}">
           <span class="opt-letter">${letter}</span>
           <span class="opt-body">
-            <span class="opt-top"><span class="opt-kind">${o.kind}</span>${o.frame === 2 ? `<span class="frame-tag">${icon("rewind")} FRAME 2</span>` : ""}<span class="opt-key">${i + 1}</span></span>
+            <span class="opt-top"><span class="opt-kind">${o.kind}</span><span class="opt-key">${i + 1}</span></span>
             <span class="opt-title">${o.title}</span>
             <span class="opt-text">${o.text}</span>
             <span class="fx-preview">${fxPreview(o.fx)}</span>
@@ -4466,11 +4477,9 @@ const LEGACY_NOTES = [
         ${ev.deck ? `<p class="deck">${ev.deck}</p>` : ""}
         <div class="body">${ev.body.map((p) => `<p>${p}</p>`).join("")}</div>
         ${renderFactCard(ev.fact, { extraClass: "pre" })}
-        ${st.reframed
-          ? `<div class="reframe-box"><div class="reframe-head">${icon("rewind")} SECOND FRAME OF REFERENCE <span>${ev.reframe.attribution}</span></div><p>${ev.reframe.text}</p></div>`
-          : `<button class="reframe-btn" data-action="reframe"><span class="reframe-ico">${icon("rewind")}</span><span><b>CHANGE THE FRAME OF REFERENCE</b><small>Read the same file from another angle. A fourth response will appear.</small></span></button>`}
+        ${!st.albertChosen ? `<button class="albert-btn" data-action="albert">${absentMindedAlbertSVG()}<span><b>LET ABSENT-MINDED ALBERT DECIDE</b><small>No preview. No second opinion. He may be right.</small></span></button>` : ""}
         <div class="options">${optsHtml}</div>
-        <p class="options-note">${icon("info")} Arrows show the direction of an effect, not its size. Exact changes are filed after you decide. ${st.reframed ? "Frame 2 is open." : "You may reframe once before choosing."}</p>
+        <p class="options-note">${icon("info")} Arrows show the direction of an effect, not its size. Exact changes are filed after you decide. Albert’s choice is hidden until it is filed.</p>
       </article>`;
   }
 
@@ -4499,7 +4508,7 @@ const LEGACY_NOTES = [
         ${stamp}
         <div class="dossier-topline"><span class="file-no">${headNo} · OUTCOME</span><span class="dossier-date">${ev.dateline}</span></div>
         <div class="chosen-block">
-          <span class="chosen-kind">${choice.kind || "DECISION"}</span>
+          <span class="chosen-kind">${choice.frame === 2 ? "ALBERT'S FRAME" : choice.kind || "DECISION"}</span>
           <h2 class="chosen-title">${choice.title}</h2>
         </div>
         <div class="body outcome-body">${choice.outcome.map((p) => `<p>${p}</p>`).join("")}</div>
@@ -4854,7 +4863,8 @@ const LEGACY_NOTES = [
           <h4>Four dimensions</h4>
           <p><b>Heart</b> (body and spirit), <b>State</b> (confidence of the government, Knesset and army), <b>Peace</b> (calm on the borders) and <b>Wonder</b> (public imagination and moral authority). Choices move them. If any reaches zero, your term ends early. Arrows on the buttons show direction, not size; exact changes appear after you decide.</p>
           <h4>Change the frame of reference</h4>
-          <p>On every file and evening meeting you may click <b>Change the Frame of Reference</b> once. It reveals a second angle on the problem and opens a fourth response marked <b>Frame 2</b>. Frame 2 options are usually subtler and stronger, but they are not free.</p>
+          <h4>Absent-minded Albert</h4>
+          <p>On every file and evening meeting you may let Albert decide. His choice is hidden, commits immediately, and may be brilliant or regrettable. There is no preview and no second opinion.</p>
           <h4>Kibbutz Tel Or</h4>
           <p>Sabbaths are explored in two steps. First, click <b>two</b> places in the yard: each gives a short vignette and small changes to both the President and one of the kibbutz’s four values (<b>Table, Children, Solidarity, Open Gate</b>). Then ring the evening bell for a full decision with the members. On the fourth Sabbath, two glowing <b>BONUS</b> pins appear; they do not count toward your two places.</p>
           <h4>True-history cards</h4>
@@ -4965,7 +4975,7 @@ const LEGACY_NOTES = [
   function setupScene() {
     const st = ui.state;
     const sc = currentScene();
-    st.reframed = false;
+    st.albertChosen = false;
     st.choice = null;
     st.lastDeltas = null;
     st.visited = [];
@@ -4993,12 +5003,12 @@ const LEGACY_NOTES = [
     if (st.phase !== expectedPhase) return;
     const opt = ev.options.find((o) => o.id === id);
     if (!opt) return;
-    if (opt.frame === 2 && !st.reframed) return;
+    if (opt.frame === 2 && !st.albertChosen) return;
     applyFx(opt.fx);
     st.history.push({ s: sc.id, c: opt.id });
     st.choice = opt.id;
     st.phase = "outcome";
-    st.reframed = false;
+    st.albertChosen = false;
     const newly = unlockFact(ev.fact.id);
     saveState();
     syncMusic();
@@ -5008,6 +5018,16 @@ const LEGACY_NOTES = [
       showToast(`True-history card unlocked · ${st.unlocked.length}/${TOTAL_FACTS} in the Archive`, "fact");
       setTimeout(() => MidiAudio.sfx("chime"), 240);
     }
+  }
+
+  function chooseAlbert() {
+    const st = ui.state, sc = currentScene();
+    if (!st || !sc || st.albertChosen) return;
+    const ev = sc.kind === "file" ? sc : sc.meeting;
+    const expectedPhase = sc.kind === "file" ? "choice" : "meeting";
+    if (st.phase !== expectedPhase || !ev.options.some((o) => o.id === "d" && o.frame === 2)) return;
+    st.albertChosen = true;
+    chooseOption("d");
   }
 
   function enterEarlyVerdict() {
@@ -5130,7 +5150,7 @@ const LEGACY_NOTES = [
     const done = sc.hotspots.filter((x) => !x.free && st.visited.indexOf(x.id) !== -1).length;
     if (done < 2) return;
     st.phase = "meeting";
-    st.reframed = false;
+    st.albertChosen = false;
     st.choice = null;
     st.lastDeltas = null;
     saveState();
@@ -5223,19 +5243,7 @@ const LEGACY_NOTES = [
         showToast(`Saved ${key}.mid.`, "fact");
         break;
       }
-      case "reframe": {
-        const st = ui.state;
-        if (!st || st.reframed) break;
-        st.reframed = true;
-        saveState();
-        MidiAudio.sfx("page");
-        renderGameRoot({ keepScroll: true });
-        setTimeout(() => {
-          const opt = $(".option.second-frame", gameRoot);
-          if (opt && opt.scrollIntoView) opt.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }, 80);
-        break;
-      }
+      case "albert": chooseAlbert(); break;
       case "choose": chooseOption(el.dataset.id); break;
       case "next": doNext(); break;
       case "hotspot": openHotspot(el.dataset.id); break;
@@ -5272,7 +5280,7 @@ const LEGACY_NOTES = [
     if (key === "m" || key === "M") { toggleSound(); return; }
     if (ui.screen !== "game" || !ui.state) return;
     if (key === "a" || key === "A") { ui.modal = "archive"; renderModal(); return; }
-    if (key === "r" || key === "R") { const b = $('[data-action="reframe"]', gameRoot); if (b) b.click(); return; }
+    if (key === "r" || key === "R") { const b = $('[data-action="albert"]', gameRoot); if (b) b.click(); return; }
     if (["1", "2", "3", "4"].indexOf(key) !== -1) {
       const idx = Number(key) - 1;
       const btns = $$("button.option:not([disabled])", gameRoot);

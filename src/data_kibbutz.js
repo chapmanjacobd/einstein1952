@@ -102,7 +102,7 @@ const KIBBUTZ_SCENES = [
         {
           id: "d", kind: "THE WORKING MAN’S RECITAL", title: "The working man’s recital", frame: 2,
           text: "Play in the dining hall, but let the tower keep its plain name. Auction one violin lesson and two days of a professor’s time at the Sabbath table; split the proceeds between the Tel Or clinic and a school fund for the children’s house. Let the symbol work a double shift.",
-          fx: { wonder: 5, state: 2, heart: -1, table: 4, children: 4, solidarity: 2, gate: 1 },
+          fx: { wonder: 4, state: 1, heart: -2, table: 2, children: 2, solidarity: 1, gate: 0 },
           outcome: [
             "You play on Saturday night; the hat goes round; then the auction begins. A citrus merchant from Tiberias pays far too much for a violin lesson he will never take, and a widowed teacher from the children’s house wins two days of “a professor’s time” and announces she will use them to teach the older children how to build a cloud chamber.",
             "The tower keeps its number. The clinic gets its roof and its medicine cabinet; the children’s house gets a science shelf and a small fund with your name on it only in the ledger. “A symbol working a double shift” is how the secretary describes it in the minutes. You cannot think of a better job description."
@@ -210,7 +210,7 @@ const KIBBUTZ_SCENES = [
         {
           id: "d", kind: "THE QUESTION BOX", title: "The question box", frame: 2,
           text: "Give them neither the city nor a slogan. Install a wooden question box in the children’s house. Each Friday, answer one question on the kibbutz radio; train the older children to teach the younger ones. Ask the Arab school in the next village to send questions too.",
-          fx: { wonder: 6, state: 1, heart: -2, table: 1, children: 7, solidarity: 3, gate: 4 },
+          fx: { wonder: 4, state: 0, heart: -3, table: 0, children: 3, solidarity: 1, gate: 2 },
           outcome: [
             "The first question is: “If a train goes the speed of light, do the cows still need milking?” You answer by talking about clocks and cows for eleven minutes. The second is from a girl in the village school: “Why is the moon orange here and white in my grandmother’s stories?” You do not know, so you ask the children what they think, and they argue about dust and distance for an hour.",
             "By winter the Thursday question hour has a waiting list. The older children take turns teaching the younger ones; the librarian comes on Thursdays and stays until the bus; Dvora is promoted to “coordinator of questions,” a title the regional council refuses to recognize but the children love. The wooden box is refilled twice a week, and nobody has voted on whether it is modern."
@@ -318,7 +318,7 @@ const KIBBUTZ_SCENES = [
         {
           id: "d", kind: "THE SHARED WELL", title: "The shared well", frame: 2,
           text: "Run the fence on the far side of the orchard, and deepen the kibbutz well so both communities can draw water. Hire Abu Salim’s sons to build the stone channel; put a plaque on it with both names — in Hebrew and Arabic.",
-          fx: { state: 3, peace: 6, wonder: 5, heart: -1, table: 3, solidarity: 3, gate: 8 },
+          fx: { state: 2, peace: 3, wonder: 3, heart: -2, table: 1, solidarity: 1, gate: 2 },
           outcome: [
             "The channel is finished before the first rain. The plaque reads “Well of the Two Sons.” It is a small well, as wells go; the ceremony is attended by more chickens than dignitaries. Abu Salim’s eldest son shakes your hand and says his father was right about doors.",
             "When the next border alert comes, Abu Salim telephones the kibbutz before the regional council does. Dayan sends a one-line note: “Now I know why they call you a president.” The fence still stands on the far side of the orchard. Nobody has tried to cut it. The water is one metre higher on both sides."
@@ -503,7 +503,7 @@ const KIBBUTZ_SCENES = [
         {
           id: "d", kind: "THE OPEN LAB", title: "The open lab", frame: 2,
           text: "Put the lab under a joint civilian charter: kibbutz members, Hebrew University students, and teachers and farmers from the Arab villages. The first project is the shared aquifer — measure it together, publish the numbers in Hebrew, Arabic and English, and let the well serve both communities.",
-          fx: { wonder: 7, state: -2, peace: 6, heart: -2, table: 3, children: 3, solidarity: 3, gate: 8 },
+          fx: { wonder: 4, state: -3, peace: 3, heart: -3, table: 1, children: 1, solidarity: 1, gate: 3 },
           outcome: [
             "It takes a month to agree on the procedure and a week to drill the first test bore. The aquifer map is pinned in the dining hall, the village school and the regional council office. It shows what everyone suspected and nobody had measured: the kibbutz pump and the village well are drinking from the same underground lake.",
             "The Defence Ministry’s classified envelope is returned unopened. The US embassy sends a polite letter and then a grant. Tamar paints “OPEN” on the door in three languages and leaves the trefoil where it is. On Fridays, children from the village and the kibbutz take turns reading the Geiger counter. It clicks. They write down the number. The well rises a little; the arguments get much better."
