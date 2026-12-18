@@ -490,7 +490,6 @@
         <h2 class="dossier-title">${ev.title}</h2>
         ${ev.deck ? `<p class="deck">${ev.deck}</p>` : ""}
         <div class="body">${ev.body.map((p) => `<p>${p}</p>`).join("")}</div>
-        ${renderFactCard(ev.fact, { extraClass: "pre" })}
         <div class="options">${optsHtml}</div>
         ${!st.albertChosen ? `<button class="albert-btn" data-action="albert">${absentMindedAlbertSVG()}<span><b>LET ABSENT-MINDED ALBERT DECIDE</b><small>No undo.</small></span></button>` : ""}
       </article>`;
