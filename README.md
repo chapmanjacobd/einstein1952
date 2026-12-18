@@ -6,6 +6,19 @@
 
 A single self-contained HTML file: no external images, fonts, libraries, build step at runtime, or network requests. Open `einstein-1952.html` in a modern browser and play.
 
+## Screenshots
+
+<p align="center">
+  <img src="shots/01-letter.png" alt="The opening letter from Ben-Gurion" width="48%">
+  <img src="shots/02-first-dossier.png" alt="The first state dossier" width="48%">
+  <br>
+  <img src="shots/03-outcome.png" alt="A decision outcome" width="48%">
+  <img src="shots/04-kibbutz-hub.png" alt="The Kibbutz Tel Or hub" width="48%">
+  <br>
+  <img src="shots/05-vignette.png" alt="A kibbutz vignette" width="48%">
+  <img src="shots/06-meeting.png" alt="An evening meeting at the kibbutz" width="48%">
+</p>
+
 - **Built file:** `einstein-1952.html` (also at `~/html/games/einstein-1952.html` and `~/html/einstein/index.html`)
 - **Length:** 19 chapters, 22,000+ narrative words, 35 decisions per playthrough — comfortably 1–2 hours, plus the Archive and the viva.
 - **Interwoven threads:** 12 state files at the President's desk and 7 Sabbaths at Kibbutz Tel Or (30 field notes, 28 explorable vignettes, 2 bonus stops, and an evening meeting each visit). The kibbutz thread has 8,500+ narrative words of its own.
