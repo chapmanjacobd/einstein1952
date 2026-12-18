@@ -250,7 +250,7 @@
     const avg = vals.reduce((a, b) => a + b.v, 0) / vals.length;
     const low = vals.slice().sort((a, b) => a.v - b.v)[0];
     const visitedAny = st.history.some((h) => (SCENE_BY_ID[h.s] || {}).kind === "kibbutz");
-    if (!visitedAny) return "Tel Or goes on with its fences, its question box and its chickens. The President never managed to visit. The fish pond does not notice.";
+    if (!visitedAny) return "Tel Or goes on with its fences, its question box and its fields. The President never managed to visit. The fish pond does not notice.";
     if (vals.every((x) => x.v >= 65)) return "Tel Or enters the 1960s as one of the Galilee’s most unusual kibbutzim: its clinic is real, its question box is noisy, its table seats every kind of Sabbath, and its gate opens both ways. Visitors are told that the fish pond was designed by a President. It was not. He merely fell into it once, while thinking.";
     if (low.v < 45) {
       if (low.k === "table") return "Tel Or ends the decade tired and underfed. The dining hall is quiet; the old-timers eat at home. The arguments that once filled the yard have moved into small kitchens, where nobody has to share the soup.";
@@ -306,7 +306,7 @@
     const tick = TICKER.map((t) => `<span class="tick-item">${t}</span><span class="tick-star">✦</span>`).join("");
     const savedLine = save
       ? `Saved term: <b>${titleSaveLabel(save)}</b> · Archive <b>${(save.unlocked || []).length}/${TOTAL_FACTS}</b>. <button class="link-btn" data-action="archive">Read the archive</button>`
-      : `Alternate history, true facts and one chicken coop, all in one HTML file. Autosaves between chapters.`;
+      : `Alternate history, true facts and one laboratory in an old chicken coop, all in one HTML file. Autosaves between chapters.`;
 
     titleRoot.innerHTML = `
       <div class="title-screen">
@@ -328,7 +328,7 @@
             <h1 class="title-logo"><span class="tl-einstein">EINSTEIN</span><span class="tl-year">1952</span></h1>
             <p class="title-tagline">The Second President</p>
             <p class="title-lede">Chaim Weizmann is dead. David Ben-Gurion has sent the letter to Princeton. This time, the answer is <em>yes</em>.</p>
-            <p class="title-body">A presidency in twelve state files and seven Sabbaths at Kibbutz Tel Or — thirty field notes, a chicken coop with a trefoil on its door, and an evening meeting each time the bell rings. Answer the letters. Change the frame. Meet the chickens.</p>
+            <p class="title-body">A presidency in twelve state files and seven Sabbaths at Kibbutz Tel Or — thirty field notes, a chicken coop with a trefoil on its door, and an evening meeting each time the bell rings. Answer the letters. Change the frame. Stay for the meeting.</p>
             <div class="feature-chips">
               <span>19 chapters</span><span>7 kibbutz Sabbaths</span><span>30 field notes</span><span>21 true-history cards</span><span>4 original MIDI tracks</span>
             </div>
@@ -583,7 +583,6 @@
           </div>
           <button class="btn btn-amber bell-btn" data-action="ring-bell" ${ready ? "" : "disabled"} data-keynext="${ready ? "1" : ""}">${icon("bell")} ${bellLabel}</button>
         </div>
-        <p class="comic-footnote">${icon("info")} <b>Beneath a Galilee Sky.</b> Comic-book ink, rust, bad weather, power lines, and a chicken coop with a trefoil on the door.</p>
       </div>`;
   }
 
@@ -623,7 +622,7 @@
     const isOuthouse = h.special === "outhouse";
     const art = isOuthouse
       ? `<div class="outhouse-wrap">${OUTHOUSE_ART}<div class="adv-verbs"><span>PUSH</span><span>PULL</span><span>TALK TO</span><span>USE</span><span>GIVE</span><span class="verb-note">an interface from elsewhere</span></div></div>`
-      : `<div class="lab-art"><span class="art-halftone" aria-hidden="true"></span>${icon("flask", "big-ico")}${icon("trefoil", "big-trefoil")}<small>THE OLD CHICKEN COOP · EST. 1954 · POULTRY DEPT.</small></div>`;
+      : `<div class="lab-art"><span class="art-halftone" aria-hidden="true"></span>${icon("flask", "big-ico")}${icon("trefoil", "big-trefoil")}<small>THE OLD CHICKEN COOP · EST. 1954</small></div>`;
     const captions = h.caption.map((c) => `<div class="caption inline-cap">${c}</div>`).join("");
 
     if (st.bonusStage === "outcome") {

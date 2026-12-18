@@ -1,13 +1,13 @@
 /* ==========================================================================
    SABBATHS AT KIBBUTZ TEL OR — seven visits, each with a yard to explore
-   and an evening meeting. "Beneath a Galilee Sky."
+   and an evening meeting.
    ========================================================================== */
 const KIBBUTZ_SCENES = [
   {
     kind: "kibbutz", id: "k1", visitNo: 1, act: "ACT I — THE OATH", actShort: "I",
     title: "The First Sabbath", dateline: "DECEMBER 1952 · KIBBUTZ TEL OR, GALILEE",
     caption1: "KIBBUTZ TEL OR, GALILEE. DECEMBER 1952.",
-    caption2: "A government car has just deposited the President of Israel in the mud. The chickens do not vote.",
+    caption2: "A government car has just deposited the President of Israel in the mud.",
     hotspots: [
       {
         id: "k1-orchard", label: "ORCHARD", icon: "tree", x: 10, y: 72,
@@ -83,7 +83,7 @@ const KIBBUTZ_SCENES = [
           text: "Refuse both. “I came to work, not to be a monument. If you want a clinic, tax the oranges.”",
           fx: { wonder: -2, state: -1, heart: 1, solidarity: 3, table: -3 },
           outcome: [
-            "There is an uncomfortable silence. Then someone laughs, and the meeting moves on to the chicken feed. The tower keeps its number; the tickets are never printed; the clinic is postponed until the regional council finds the money two years later.",
+            "There is an uncomfortable silence. Then someone laughs, and the meeting moves on to the next item. The tower keeps its number; the tickets are never printed; the clinic is postponed until the regional council finds the money two years later.",
             "But the next morning nobody treats you like a monument. The cook saves you the good spade. The watchmaker shows you how to sharpen a hoe without cutting your thumb. You are simply another pair of hands, and your hands are not very good, and that is somehow restful."
           ],
           headline: "PRESIDENT TO KIBBUTZ: “I AM NOT A MONUMENT”"
@@ -320,7 +320,7 @@ const KIBBUTZ_SCENES = [
           text: "Run the fence on the far side of the orchard, and deepen the kibbutz well so both communities can draw water. Hire Abu Salim’s sons to build the stone channel; put a plaque on it with both names — in Hebrew and Arabic.",
           fx: { state: 2, peace: 3, wonder: 3, heart: -2, table: 1, solidarity: 1, gate: 2 },
           outcome: [
-            "The channel is finished before the first rain. The plaque reads “Well of the Two Sons.” It is a small well, as wells go; the ceremony is attended by more chickens than dignitaries. Abu Salim’s eldest son shakes your hand and says his father was right about doors.",
+            "The channel is finished before the first rain. The plaque reads “Well of the Two Sons.” It is a small well, and the ceremony is brief. Abu Salim’s eldest son shakes your hand and says his father was right about doors.",
             "When the next border alert comes, Abu Salim telephones the kibbutz before the regional council does. Dayan sends a one-line note: “Now I know why they call you a president.” The fence still stands on the far side of the orchard. Nobody has tried to cut it. The water is one metre higher on both sides."
           ],
           headline: "THE WELL OF TWO SONS: TEL OR SHARES ITS WATER"
@@ -333,7 +333,7 @@ const KIBBUTZ_SCENES = [
     kind: "kibbutz", id: "k4", visitNo: 4, act: "ACT II — THE TIGHTROPE", actShort: "II",
     title: "The Atomic Lab", dateline: "JANUARY 1954 · KIBBUTZ TEL OR, GALILEE",
     caption1: "KIBBUTZ TEL OR. JANUARY 1954. THE OLD CHICKEN COOP HAS A NEW SIGN.",
-    caption2: "Three magenta blades on a blue door: the trefoil has existed since 1946. The chickens have moved next door and are not happy.",
+    caption2: "Three magenta blades on a blue door: the trefoil has existed since 1946. The former coop is now a laboratory.",
     hotspots: [
       {
         id: "k4-orchard", label: "ORCHARD", icon: "tree", x: 10, y: 72,
@@ -348,8 +348,8 @@ const KIBBUTZ_SCENES = [
         id: "k4-kitchen", label: "KITCHEN", icon: "pot", x: 34, y: 70,
         title: "Atom Eggs",
         body: [
-          "The chickens were not consulted about their former coop. They have moved into a shed beside the kitchen and are laying as usual. The cook, Sarah, holds up an egg: “Is it radioactive?”",
-          "“Only if the chicken has been reading the bulletin,” you say. She laughs, then makes you hold the egg while she finishes the soup. You hold it carefully. It is an egg."
+          "The old coop has been cleared for equipment. The kitchen now shares a wall with the laboratory, and the cook, Sarah, wants to know whether the new instruments are safe.",
+          "You explain the safeguards and the limits of the experiment. She listens, then sends you back to the workbench with an extra bowl of soup."
         ],
         fx: { table: 2, solidarity: 2, heart: 1 }
       },
@@ -358,7 +358,7 @@ const KIBBUTZ_SCENES = [
         title: "The Cloud Chamber",
         body: [
           "You spend the afternoon building a cloud chamber with four children: dry ice, ethanol, a torch and a saucer. A white thread appears, then another. “That’s an electron,” you say. “Where does it come from?” asks a girl. “The sky,” you say. “Everything is falling through us.”",
-          "For a moment nobody speaks. Then a boy asks if they can put a mouse in it. You say no. He asks if they can put a chicken in it. You say definitely no."
+          "For a moment nobody speaks. Then a boy asks if they can put a mouse in it. You explain that the chamber is for particles, not animals, and he asks how the particles got there."
         ],
         fx: { children: 3, wonder: 2, heart: 1 }
       },
@@ -374,10 +374,10 @@ const KIBBUTZ_SCENES = [
       {
         id: "k4-lab", label: "ATOMIC LAB", icon: "flask", x: 53, y: 50, free: true, special: "lab",
         title: "The Chicken Coop Lab",
-        caption: ["KIBBUTZ TEL OR. THE OLD CHICKEN COOP. 2:15 P.M.", "The door says ☢ in three languages: Hebrew, Arabic and Chicken."],
+        caption: ["KIBBUTZ TEL OR. THE OLD CHICKEN COOP. 2:15 P.M.", "The door carries the trefoil in three languages: Hebrew, Arabic and English."],
         intro: [
-          "The lab smells of whitewash, soldering flux and, faintly, of chickens. On the bench: a Geiger counter, a rack of test tubes, a jar of soil and a banana someone has brought as a joke.",
-          "Tamar, the young physicist from the Weizmann Institute, hands you the probe. “We have ten minutes before the chickens stage a counter-revolution. Pick the first sample for the public notebook.”"
+          "The lab smells of whitewash and soldering flux. On the bench: a Geiger counter, a rack of test tubes, a jar of soil and a banana for the control sample.",
+          "Tamar, the young physicist from the Weizmann Institute, hands you the probe. “We have ten minutes before the next meeting. Pick the first sample for the public notebook.”"
         ],
         options: [
           {
@@ -453,7 +453,7 @@ const KIBBUTZ_SCENES = [
       kicker: "THE EVENING MEETING", title: "What Shall the Chicken Coop Be For?", dateline: "JANUARY 1954",
       body: [
         "After supper the lab’s future is debated. The Defence Ministry has sent a sealed envelope marked “Classified — eyes only.” The US embassy has sent a nicer envelope marked “Atoms for Peace — model project.” Abu Salim’s son has sent no envelope at all; he is sitting at the back of the dining hall with the question about the well.",
-        "The young physicist Tamar waits by the blackboard with a piece of chalk. The members look at you. The old chicken coop is warm from the people inside it, and smells faintly of both solder and poultry."
+        "The young physicist Tamar waits by the blackboard with a piece of chalk. The members look at you. The old coop is warm from the people inside it, and smells faintly of solder and whitewash."
       ],
       advisor: "ben",
       advice: "You have given the world a charter. Good. Now the world will send inspectors, journalists and a few real scientists. Keep the soldiers out of the chicken coop until we know what we have.",
@@ -475,7 +475,7 @@ const KIBBUTZ_SCENES = [
           text: "Hand the lab to the Defence Ministry. Let the best minds work with the best equipment, and let the neighbours ask their questions at the ballot box.",
           fx: { state: 6, wonder: -3, peace: -3, heart: -1, table: -1, children: -1, solidarity: 1, gate: -5 },
           outcome: [
-            "The Geiger counter moves to a guarded shed near Tel Aviv. The chickens return to their coop. Tamar goes with the equipment but stops publishing; she sends you a postcard at Passover with nothing on it but a trefoil and a question mark.",
+            "The Geiger counter moves to a guarded shed near Tel Aviv. Tamar goes with the equipment but stops publishing; she sends you a postcard at Passover with nothing on it but a trefoil and a question mark.",
             "The village well is still low. Abu Salim’s son leaves before the coffee. The kibbutz got its classification and lost its laboratory; the state got a file and lost a neighbour. It is not clear who won."
           ],
           headline: "TEL OR LAB GOES UNDERGROUND"
@@ -495,7 +495,7 @@ const KIBBUTZ_SCENES = [
           text: "Say yes to the embassy: a ribbon, a speech, a photograph of the President of Israel and the US Ambassador beside a chicken coop. Take the equipment and the grants; keep the research civilian.",
           fx: { state: 6, wonder: 4, peace: 1, heart: -2, table: -2, children: 1, solidarity: -1, gate: -2 },
           outcome: [
-            "The open day is a success. The ambassador makes a speech about “the atom’s better angels”; a brass band from Tiberias plays; the chickens are kept out of sight. The Americans donate a better counter and a small grant for a second lab assistant. The photographs are excellent.",
+            "The open day is a success. The ambassador makes a speech about “the atom’s better angels”; a brass band from Tiberias plays. The Americans donate a better counter and a small grant for a second lab assistant. The photographs are excellent.",
             "Abu Salim’s son stands outside the fence with his rope, watching the cars arrive. The lab has money now. It also has a gate, a ribbon and a schedule of visitors. Tamar pins the aquifer question to the wall where the ribbon was; it is still unanswered."
           ],
           headline: "ATOMS FOR PEACE COMES TO TEL OR"
