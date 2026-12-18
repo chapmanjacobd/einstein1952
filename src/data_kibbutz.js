@@ -11,7 +11,7 @@ const KIBBUTZ_SCENES = [
     hotspots: [
       {
         id: "k1-orchard", label: "ORCHARD", icon: "tree", x: 10, y: 72,
-        title: "A Tree with a Committee",
+        title: "Planting the Orchard",
         body: [
           "You are handed a spade and assigned to a row of young cypresses by the fish pond. A member named Rivka watches you dig. “The Jewish National Fund planted trees before there was a state,” she says. “Now we plant them because the state needs shade.”",
           "You ask who owns the orchard. She laughs: “Ask the orchard.” You work until your hands blister, and at lunch the cook gives you double bread without being asked."
@@ -29,7 +29,7 @@ const KIBBUTZ_SCENES = [
       },
       {
         id: "k1-children", label: "CHILDREN’S HOUSE", icon: "cradle", x: 62, y: 71,
-        title: "The Sleepers",
+        title: "The Children’s House at Night",
         body: [
           "At dusk you look through the window of the children’s house. Twenty children sleep in rows, not with their parents but with a night nurse who reads by a lamp. You ask if they are lonely.",
           "The nurse says, “They are never alone. That is not the same thing.” You write that sentence in your notebook, and later you cannot remember whether she said it or you did."
@@ -74,7 +74,7 @@ const KIBBUTZ_SCENES = [
           outcome: [
             "Tickets sell out in a day. The dining hall is so full that children sit on the window ledges. You play three short pieces with cold fingers and one wrong note that nobody mentions. The hat is passed; the hat is heavy; the clinic opens in the old laundry before spring.",
             "Everyone calls the tower “the Einstein.” The older members grumble that a water tank should have a number, not a personality. Then they line up for the clinic, and the grumbling becomes a kind of tribute.",
-            "You are tired and slightly ridiculous and very useful. It is not the worst combination."
+            "You are tired, slightly ridiculous and useful. The clinic gets its roof."
           ],
           headline: "EINSTEIN PLAYS TO PACKED DINING HALL; TOWER FUNDS CLINIC"
         },
@@ -130,7 +130,7 @@ const KIBBUTZ_SCENES = [
       },
       {
         id: "k2-infants", label: "INFANTS’ HOUSE", icon: "cradle", x: 34, y: 70,
-        title: "The Four A.M. Shift",
+        title: "The 04:00 Shift",
         body: [
           "You arrive at the infants’ house with a mop because the rotation sheet says so. A nurse hands you a bottle and a baby who is convinced the world is ending. You walk the length of the room singing a Brahms lullaby off-key.",
           "The baby stops. “Relativity,” you whisper. “Everything depends on who is holding you.” The nurse says you have a future in childcare. You say you are too old for a second career."
@@ -139,7 +139,7 @@ const KIBBUTZ_SCENES = [
       },
       {
         id: "k2-school", label: "SCHOOLROOM", icon: "school", x: 62, y: 71,
-        title: "A Coat That Does Not Fit Yet",
+        title: "Learning Hebrew",
         body: [
           "The older children have one teacher for twenty-nine of them and a borrowed librarian on Thursdays. A boy from Baghdad reads Hebrew aloud, then stops. “It is like a coat that does not fit yet,” he says.",
           "You tell him you are still trying on your Hebrew coat too. He looks at your wild hair and says, “Yours will never fit.” The class laughs; the boy laughs; he finishes the paragraph without stopping."
@@ -229,10 +229,10 @@ const KIBBUTZ_SCENES = [
     hotspots: [
       {
         id: "k3-workshop", label: "WORKSHOP", icon: "gear", x: 10, y: 72,
-        title: "A Tractor Named After Nobody",
+        title: "Tractor Repair",
         body: [
-          "The kibbutz mechanic, Yosef, is rebuilding a 1930s tractor with parts scavenged from a British army dump. He asks you to hold the lamp. “You know what a tractor is?” he says. “A horse that argues.”",
-          "You hand him a wrench and think about the unified field: everything is connected, but mostly by rust."
+          "The kibbutz mechanic, Yosef, is rebuilding a 1930s tractor with parts scavenged from a British army dump. He asks you to hold the lamp. “You know what a tractor is?” he says. “A horse with a maintenance schedule.”",
+          "You hand him a wrench and consider the unified field. The tractor supplies a simpler model: every subsystem is connected by rust."
         ],
         fx: { solidarity: 2, wonder: 1, heart: 1 }
       },
@@ -301,17 +301,17 @@ const KIBBUTZ_SCENES = [
           fx: { peace: 5, wonder: 3, state: -3, solidarity: -2, gate: 7, table: -1 },
           outcome: [
             "The first nights are tense. The volunteers drink a great deal of tea and see many imaginary figures among the trees. Nothing happens for a week. Then a cow gets loose, and Abu Salim’s grandsons bring it back before breakfast, and one of them stays to help fix the pump.",
-            "The regional council calls you naive. The army calls the kibbutz “a gap in the line.” The kibbutz keeps its shortcut. The olives are picked on time. Whether the gap is a vulnerability or the only reason the village has a reason to keep the peace is a question the map cannot answer."
+            "The regional council calls you naive. The army calls the kibbutz “a gap in the line.” The kibbutz keeps its shortcut and the olives are picked on time. The map cannot classify the gap: it is both a vulnerability and part of the mechanism keeping the peace."
           ],
           headline: "TEL OR LEAVES THE PATH OPEN"
         },
         {
           id: "c", kind: "THE ESCORTED GATE", title: "A gate with a guard",
-          text: "Build the fence, but keep a stile at the shortcut; villagers pass during daylight under the guard’s eye. It is not trust and not a wall — it is a routine.",
+          text: "Build the fence, but keep a stile at the shortcut; villagers pass during daylight under the guard’s eye. It is neither trust nor a wall. It is a controlled crossing.",
           fx: { state: 4, peace: 2, wonder: 0, heart: -1, solidarity: 3, gate: 3 },
           outcome: [
             "The stile works. The guard learns the names of the grandsons; the grandsons learn that the guard takes his tea without sugar. Old women stop bringing olives as gifts for a while, then start again. The padlock is still on the main gate; the stile is open from six to six.",
-            "Routine is not friendship, but it is not war either. The regional council calls it “a pragmatic compromise,” which is its highest praise. Abu Salim calls it “a fence that learned to bend a little.” You take that as a pass."
+            "Routine is not friendship, but it prevents the border from becoming an experiment in mutual suspicion. The regional council calls it “a pragmatic compromise,” its highest praise. Abu Salim calls it “a fence that learned to bend a little.” You record both assessments."
           ],
           headline: "A GATE WITH A GUARD AT TEL OR"
         },
@@ -400,10 +400,10 @@ const KIBBUTZ_SCENES = [
           },
           {
             id: "soil", label: "THE ORCHARD SOIL", title: "Start with the boring sample",
-            text: "A jar of soil from the lemon row. The reading will be unremarkable. That is the point.",
+            text: "A jar of soil from the lemon row. The control sample should be unremarkable. If it is not, the afternoon becomes longer.",
             fx: { table: 2, wonder: 1, solidarity: 1, gate: 1 },
             outcome: [
-              "The probe clicks at a slow, unhurried rate. The tracer has done its work invisibly; the soil is ordinary; that is the result. “Publish it,” you say. “Most truth is boring. That is how you can tell it from propaganda.”",
+              "The probe clicks at a slow, unhurried rate. The tracer has done its work invisibly; the soil is ordinary. “Publish it,” you say. “Most useful measurements are boring. That is how you know the instrument is working.”",
               "Tamar writes the boring result on the first page of the public notebook and tapes the notebook to the dining-hall noticeboard. By evening, three members have read it and one has corrected your handwriting in the margin."
             ]
           }
@@ -425,7 +425,7 @@ const KIBBUTZ_SCENES = [
             fx: { wonder: 2, heart: 1, gate: 1 },
             outcome: [
               "The visitor reads the letter twice, folds it into a pocket of its lab coat, and produces a violet calling card from somewhere that is probably not a pocket. “Right. If you ever need a favour from a person with a machine — and you will, everybody does — flush twice.”",
-              "It squeezes back into the outhouse. There is a sound like a bath emptying. The door closes. On the floor is the calling card, a faint smell of plums, and a grape-flavoured sweet. You put the card in your notebook. Nobody in Jerusalem will believe a word of this, which is probably for the best."
+              "It squeezes back into the outhouse. There is a sound like a bath emptying. The door closes. On the floor are the calling card, a faint smell of plums and a grape-flavoured sweet. You file the card in your notebook. No ministry in Jerusalem will accept this report, which reduces the paperwork burden."
             ]
           },
           {
@@ -476,7 +476,7 @@ const KIBBUTZ_SCENES = [
           fx: { state: 6, wonder: -3, peace: -3, heart: -1, table: -1, children: -1, solidarity: 1, gate: -5 },
           outcome: [
             "The Geiger counter moves to a guarded shed near Tel Aviv. Tamar goes with the equipment but stops publishing; she sends you a postcard at Passover with nothing on it but a trefoil and a question mark.",
-            "The village well is still low. Abu Salim’s son leaves before the coffee. The kibbutz got its classification and lost its laboratory; the state got a file and lost a neighbour. It is not clear who won."
+            "The village well is still low. Abu Salim’s son leaves before the coffee. The kibbutz has the classification and no laboratory; the state has a file and one fewer neighbour. The result is not a win for either side."
           ],
           headline: "TEL OR LAB GOES UNDERGROUND"
         },
@@ -534,7 +534,7 @@ const KIBBUTZ_SCENES = [
         title: "Couscous and Gefilte Fish",
         body: [
           "The kitchen smells of saffron and onions. The cook, a Ukrainian-born woman named Sonya, lifts a lid and sighs. “They put cinnamon in the fish,” she says, wounded.",
-          "You taste it. It is excellent. “Then we have two recipes,” you say. “That is one more than we had yesterday.” Sonya mutters something about professors and goes to find a larger pot."
+          "You taste it. It is excellent. “Then we have a second operating procedure,” you say. Sonya mutters something about professors and goes to find a larger pot."
         ],
         fx: { table: 2, gate: 1, wonder: 1 }
       },
@@ -641,7 +641,7 @@ const KIBBUTZ_SCENES = [
         id: "k6-lake", label: "THE LAKE", icon: "sail", x: 34, y: 70,
         title: "A Borrowed Boat",
         body: [
-          "A fishing boat named Rivka is tied to the jetty. You check the wind, the sail and the old plug in the hull. For an hour you are not a President; you are a point of mass moving across a curved surface, which is the only kind of holiday you have ever really trusted.",
+          "A fishing boat named Rivka is tied to the jetty. You check the wind, the sail and the old plug in the hull. For an hour the presidency is suspended while you test the boat’s stability. This is the closest thing you have to a holiday.",
           "When you come back, you are less tired than you were before you left. Yona pretends not to notice the wet shoes."
         ],
         fx: { heart: 2, wonder: 2 }
@@ -657,7 +657,7 @@ const KIBBUTZ_SCENES = [
       },
       {
         id: "k6-children", label: "CHILDREN’S HOUSE", icon: "cradle", x: 84, y: 67,
-        title: "The Story with No Ending",
+        title: "The Bird Problem",
         body: [
           "You read to the children from a book about a bird who flies to the moon. They stop you at every page to ask how the bird breathes. You do not know. “Then we will build a better bird,” says one.",
           "You close the book and let them design it. The designs involve many feathers, a great deal of jam and a small oxygen tank borrowed from the lab. You are not sure the jam is necessary. You are sure it is delicious."
@@ -701,7 +701,7 @@ const KIBBUTZ_SCENES = [
           text: "Tell the driver to go home. Sit by the bed; hold the old man’s hand; listen to the lake and the clock. Let the doctor come when the road is open.",
           fx: { heart: -3, wonder: 4, solidarity: 5, gate: 1 },
           outcome: [
-            "You sit. Mendel talks about a watch he made in Vilna in 1929, and a girl he did not marry, and the way the light came through the workshop window in the afternoon. Just before dawn he says, “Small gears, Mr. President. That is all we are. Small gears.”",
+            "You sit. Mendel talks about a watch he made in Vilna in 1929, a girl he did not marry and the light through the workshop window. Just before dawn he says, “I made watches, Mr. President. You learn which parts fail first.”",
             "He dies as the light comes. You are very tired. You are also, for the first time in months, not afraid. Yona finds you asleep in the chair with Mendel’s hand still in yours and does not wake you for an hour."
           ],
           headline: "THE PRESIDENT KEEPS THE NIGHT WATCH"
@@ -711,7 +711,7 @@ const KIBBUTZ_SCENES = [
           text: "Go to bed. Let Yona and the members do what they can. You cannot save everyone by ruining yourself.",
           fx: { heart: 5, wonder: -1, table: 1, solidarity: -2 },
           outcome: [
-            "You sleep badly, then well. In the morning Mendel is still alive, barely; he dies in the afternoon while you are drinking tea on the veranda. You feel the shape of the room where you were not. Yona does not scold you. That is worse.",
+            "You sleep badly, then well. In the morning Mendel is still alive, barely; he dies in the afternoon while you are drinking tea on the veranda. You were not in the room. Yona does not scold you. She records the time and lets the fact stand.",
             "Your pulse is steady. The Sabbath Clause holds. You have kept yourself alive for another season of decisions. Whether that is courage or prudence depends on who is keeping score, and tonight the scorekeeper is a watchmaker who has stopped ticking."
           ],
           headline: "PRESIDENT RESTS; TEL OR KEEPS ITS OWN VIGIL"
@@ -800,7 +800,7 @@ const KIBBUTZ_SCENES = [
           fx: { state: 3, wonder: 1, heart: -2, table: -1, children: 5, solidarity: 5, gate: 4 },
           outcome: [
             "The evacuees stay through the school year. The children’s house becomes a tower of blankets and quarrels; the older members double up; the kitchen cooks for forty more. The young members who wanted private plots stay too, most of them, and grumble while they dig.",
-            "The meeting ends with a work roster for the next day, which is how kibbutzim end all their revolutions. The border children go home in the spring with new Hebrew slang and a drawing of the water tower. Two families from the border town ask whether they can come back to live. One does."
+            "The meeting ends with a work roster for the next day. At Tel Or, implementation begins before the argument is fully over. The border children go home in spring with new Hebrew slang and a drawing of the water tower. Two families from the border town ask whether they can return. One does."
           ],
           headline: "TEL OR TAKES IN BORDER CHILDREN THROUGH THE SCHOOL YEAR"
         },

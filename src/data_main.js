@@ -100,7 +100,7 @@ const MAIN_FILES = [
         fx: { state: 4, peace: 2, wonder: 3, heart: -2 },
         outcome: [
           "You speak on the Haifa docks with the cranes still moving behind you. “This is not Germany’s pardon,” you say. “It is the murderers’ debt to people who are still alive. We will take what is owed. We will not call it peace.”",
-          "The stevedores nod. The survivor in the headscarf does not spit again. Ben-Gurion is relieved to have the ships blessed without a benediction; Begin’s newspaper calls you “a professor of moral bookkeeping.” The first pipes from the shipment reach a ma’abara before Passover. Nobody sings a hymn about it, which is probably right."
+          "The stevedores nod. The survivor in the headscarf does not spit again. Ben-Gurion is relieved to have the ships blessed without a benediction; Begin’s newspaper calls you “a professor of moral bookkeeping.” The first pipes from the shipment reach a ma’abara before Passover. No one treats it as a victory, which is an accurate assessment."
         ],
         headline: "EINSTEIN BACKS REPARATIONS — WITHOUT FORGIVENESS"
       },
@@ -168,7 +168,7 @@ const MAIN_FILES = [
         fx: { wonder: 4, state: 2, heart: -4 },
         outcome: [
           "The roof is corrugated tin and the sun makes it hot enough to fry an egg. You hold the nails while a Moroccan carpenter named Masoud swings the hammer, and you both nearly fall off when a plank shifts. The photograph — the President of Israel on a roof in his shirtsleeves, holding a nail like a candle — is on every front page the next morning.",
-          "Housing officials arrive by noon with a list of “urgent cases.” The clinic roof is repaired by evening. Your hands blister; your back lodges a formal complaint that lasts a week; the boy who asked about relativity tells his class that the President is “not so good at roofs, but he tries.” It is not a theory of time. It is a roof."
+          "Housing officials arrive by noon with a list of “urgent cases.” The clinic roof is repaired by evening. Your hands blister; your back lodges a formal complaint that lasts a week; the boy who asked about relativity tells his class that the President is “not so good at roofs, but he tries.” The result is less elegant than relativity: it is a repaired roof."
         ],
         headline: "EINSTEIN IN THE MUD: PRESIDENT MIXES WITH CAMP ROOFERS"
       },
@@ -266,7 +266,7 @@ const MAIN_FILES = [
         outcome: [
           "The strike is small and ugly and over in twenty minutes: an army post, a weapons store, no village. Dayan calls it “the minimum that keeps the map from laughing at us.” The same week, a Hebrew University colleague carries a letter across the line to a Jordanian professor in East Jerusalem, and another to a Cairo economist.",
           "Six weeks later, three men meet in a Nicosia hotel under the name of a cultural conference. Nothing is signed. No communiqué is issued. But a telephone in the Prime Minister’s office is quietly connected to a number in Amman, and when the next fedayeen cell crosses the line, a warning comes before the raid — not always, not reliably, but sometimes.",
-          "Nobody will ever put your name on that telephone. Ben-Gurion knows; Dayan knows; the border mothers know that the killing has thinned. It is not peace. It is a conversation where before there was only noise."
+          "Nobody will ever put your name on that telephone. Ben-Gurion knows; Dayan knows; the border mothers know that the killing has thinned. The border is not peaceful, but it now has a communication channel. That is an improvement over gunfire."
         ],
         headline: "A DOUBLE GAME ON THE BORDER: LIMITED RAID, SECRET CHANNEL"
       }
@@ -279,7 +279,7 @@ const MAIN_FILES = [
     deck: "Eisenhower has just proposed Atoms for Peace. In a closed room in Tel Aviv, a small group has a much less peaceful question for you.",
     body: [
       "On 8 December 1953, President Eisenhower told the UN General Assembly that the atom need not be only a sword. He proposed pooling fissile material for peaceful use and creating an international atomic agency. The world applauded. Here, a small circle of officials and scientists has read the speech and drawn a different conclusion: if the Arabs will someday have the bomb, Israel must have one first — or at least the reactor that could make one.",
-      "They want you. Not your signature; presidents do not sign secret appropriations. They want the most famous physicist on earth to chair a “Committee on the Atom,” lend his name, recruit young physicists, and tell the Cabinet where the line between wisdom and catastrophe lies. A folder on the table is marked “Negev — agricultural research.” It is not about agriculture.",
+      "They want you. Not your signature; presidents do not sign secret appropriations. They want the most famous physicist on earth to chair a “Committee on the Atom,” lend his name, recruit young physicists, and tell the Cabinet where the line between wisdom and catastrophe lies. A folder on the table is marked “Negev — agricultural research.” The contents are not agricultural.",
       "You have spent your life with the atom. You know what it does when it is frightened. You also know what it can do for a clinic, a field, a desert that needs water. Ben-Gurion watches you across the table. “Well, Professor?” he says. “Shall we be a normal country, or a foolish one?”"
     ],
     advisor: "ben",
@@ -334,7 +334,7 @@ const MAIN_FILES = [
         outcome: [
           "Ben-Gurion objects for exactly nine minutes. Then he understands what you are offering: not a promise to be weak, but a way to be strong without being alone. Your name on a transparent charter is worth more to the state, for now, than your name on a secret one. The Cabinet signs, with a codicil so vaguely worded that even you cannot tell whether it means anything.",
           "The first Open Notebook conference meets in Jerusalem in the spring: Israelis, two Egyptians, a Jordanian, a Danish inspector and a lot of coffee. Nothing is built yet. But a habit has been established — the habit of publishing before deciding. When the French later offer a reactor, the argument over whether to accept it will be held in public, in three languages, with the notebooks open.",
-          "You are tired in a way that feels honest. You have not made the atom safe. You have made it slightly harder to lie about."
+          "You are tired in a way that feels honest. The atom remains unsafe, but the decision is now harder to conceal."
         ],
         headline: "THE OPEN NOTEBOOK: EINSTEIN’S ATOM CHARTER"
       }
@@ -438,7 +438,7 @@ const MAIN_FILES = [
         fx: { wonder: 6, peace: 5, state: -3 },
         outcome: [
           "The Jaffa announcement makes the front page of every newspaper, and not only because the President of Israel is standing beside an Arab schoolgirl. The prize is small — a medal, a bookshelf, a week at the Hebrew University — but it is real. Entries arrive from Jaffa, from a kibbutz in the Galilee, from Nazareth.",
-          "The first winners measure the salt in the Jaffa air with a homemade instrument. The Minister of Education is not pleased to be upstaged in his own reform, and some newspapers call the prize “a political gesture.” It is a political gesture. It is also a science fair, and the children do not care about the difference."
+          "The first winners measure the salt in the Jaffa air with a homemade instrument. The Minister of Education is not pleased to be upstaged in his own reform, and some newspapers call the prize “a political gesture.” The prize is political. It is also a science fair; the children do not care which category wins."
         ],
         headline: "EINSTEIN ENDOWS PRIZE FOR JEWISH AND ARAB STUDENTS"
       },
@@ -448,7 +448,7 @@ const MAIN_FILES = [
         fx: { state: 4, wonder: 4, peace: 1, heart: -2 },
         outcome: [
           "You give the Minister his speech, with one alteration. “A nation does not live by genius alone,” you tell the teachers’ conference. “It lives by plumbers, nurses, mechanics, teachers and people who can read a contract. Put a workshop in every school and you will have more genius, not less.”",
-          "The Ministry announces a technical-equipment fund for forty schools. It is not enough and everybody knows it. But in Jaffa, a workshop replaces the broken cupboard at the back of Dvora’s room, and the furious bird on the blackboard acquires a small wooden perch. The children build it themselves."
+          "The Ministry announces a technical-equipment fund for forty schools. It does not cover the whole system. It does put forty workshops on the schedule, and in Jaffa one replaces the broken cupboard at the back of Dvora’s room. The children build a small wooden perch for the furious bird on the blackboard."
         ],
         headline: "“A WORKSHOP IN EVERY SCHOOL”: EINSTEIN BACKS TECHNICAL EDUCATION"
       },
@@ -525,7 +525,7 @@ const MAIN_FILES = [
         fx: { heart: 5, state: 1, wonder: -1 },
         outcome: [
           "The arrangement is awkward and vaguely unconstitutional; Israel’s presidency was not designed to be shared. But a respected judge is appointed to take on the ribbon-cuttings, the receptions and the endless visitors who want a photograph. You keep the red box, the Open Notebook and the letters that matter.",
-          "It is not martyrdom and it is not a cure. Your pulse steadies enough to be boring. Some people say the President has been quietly put out to pasture; others notice that the pasture is where the interesting questions are being asked. You live. That is the main result, and you decide it is enough."
+          "This is neither martyrdom nor treatment. Your pulse steadies enough to be boring. Some people say the President has been put out to pasture; others notice that the pasture contains the interesting questions. You live. That is the primary result."
         ],
         headline: "PRESIDENT SHARES DUTIES AFTER HEART WARNING"
       },
@@ -583,7 +583,7 @@ const MAIN_FILES = [
         fx: { peace: 8, wonder: 6, state: -5, heart: 1 },
         outcome: [
           "The speech is broadcast on Friday evening. In Cairo, Nasser calls it “the poetry of a naive old man,” but he does not reject it outright, and the Czech delivery schedule is quietly stretched. In Jerusalem, Ben-Gurion is furious: he wanted jets, not poetry. The French are puzzled; the Americans are intrigued.",
-          "Nothing is settled. The arms still come. But for a few weeks the two peoples look at each other through a slightly different window, and the foreign ministries of both countries discover that there is a telephone number they can use without losing face. A Cairo newspaper prints your words under the headline “THE OLD MAN’S PRAYER.” It is not a prayer. It is a delaying tactic for peace, which is sometimes the same thing."
+          "Nothing is settled. The arms still come. But for a few weeks the two peoples look at each other through a slightly different window, and both foreign ministries discover a telephone number they can use without losing face. A Cairo newspaper prints your words under the headline “THE OLD MAN’S PRAYER.” Operationally, it is a delay tactic for peace."
         ],
         headline: "EINSTEIN TO NASSER: “LET US NOT BUY COFFINS FROM THE SAME SALESMEN”"
       },
@@ -593,7 +593,7 @@ const MAIN_FILES = [
         fx: { state: 6, peace: 2, wonder: -3, heart: -2 },
         outcome: [
           "The French offer Mystère jets within two months; the Americans send sympathetic notes and a promise to “review the balance.” You say little in public and nothing at all about the shipments. Ben-Gurion is pleased; Dayan is relieved; the newspapers call you “the silent President.”",
-          "The arms race continues, but Israel is not alone in it. When the next border crisis comes, there is a French spare-part pipeline and an American telephone line. It is not a moral victory. It is a country that will live to argue another day, which — as Ben-Gurion likes to say — is the first duty of a state."
+          "The arms race continues, but Israel is not alone in it. When the next border crisis comes, there is a French spare-parts pipeline and an American telephone line. This is not a moral victory. It is a survivable operating position, which Ben-Gurion considers the first duty of a state."
         ],
         headline: "ISRAEL TURNS TO PARIS FOR ARMS AS NASSER BUYS SOVIET JETS"
       },
@@ -739,7 +739,7 @@ const MAIN_FILES = [
         outcome: [
           "Ben-Gurion calls it “a kibbutz for foreigners” and then, to everyone’s surprise, does not veto it. The package is worked out in six weeks: Israel withdraws; UNEF takes the border; a civilian laboratory opens in a former British officers’ club in Gaza with a Danish hydrologist, two Egyptian nurses, an Israeli engineer and an American payroll.",
           "The first bore is drilled before the last Israeli truck crosses the border. The water is brackish; the second bore is better. The laboratory becomes the largest civilian employer in Gaza within two years and the only place where Israelis and Gazans are required to share a coffee pot. Nasser tolerates it because it feeds people. The US tolerates it because it costs less than a carrier group.",
-          "It is fragile. It is political. It is also the first thing anyone has built in Gaza in a decade that is not a fortification. You fly home with a jar of Gaza well-water on your lap, and you do not need to taste it to know it is a beginning."
+          "The laboratory is fragile and political, but it is the first thing anyone has built in Gaza in a decade that is not a fortification. You fly home with a jar of Gaza well-water on your lap. The sample is a beginning, whether or not anyone labels it one."
         ],
         headline: "THE GAZA LABORATORY: SCIENCE STATION TO OUTLAST WITHDRAWAL"
       }
@@ -806,7 +806,7 @@ const MAIN_FILES = [
         fx: { wonder: 9, peace: 4, heart: 2, state: 1 },
         outcome: [
           "The first Roundtable meets in December in a converted citrus packing house: physicists and farmers, a Danish hydrologist, a Jaffa teacher, an Arab engineer from Nazareth, four kibbutzniks from Tel Or, and a nine-year-old named Miriam who is invited to ask the opening question. You open with her letter. “A term is a period of time,” you say. “This is ours.”",
-          "Then you do the hardest thing a famous man can do: you step down. The Roundtable is endowed, chartered, and given the right to publish whatever it finds. The Knesset grumbles; the newspapers mourn; Ben-Gurion calls it “the only committee you ever joined that can survive you.” You go back to sailing, violin and the uncorrected proofs of a paper you have been not-quite-finishing for thirty years.",
+          "Then you do the most difficult administrative act available to a famous man: you step down. The Roundtable is endowed, chartered, and given the right to publish whatever it finds. The Knesset grumbles; the newspapers mourn; Ben-Gurion calls it “the only committee you ever joined that can survive you.” You return to sailing, violin and the uncorrected proofs of a paper you have been postponing for thirty years.",
           "The Roundtable outlasts every government that tried to close it. It meets every December. There is always an empty chair at the table, with a small card that reads: “For the next question.”"
         ],
         headline: "THE JERUSALEM ROUNDTABLE: EINSTEIN’S LAST GREAT EXPERIMENT"
